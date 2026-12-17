@@ -68,11 +68,11 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 
 | Category | FP Program (Session 01) | Additive Slurry FP (Session 02) |
 |---|---|---|
-| Documents reviewed | Round 0: D01–D12 + D18 đã trích xuất (Master); chờ Session 01 phân tích | Round 1 xong (`docs/S02_Round1_Additive.md` @ claude/session1-additive 5411ba2): D13, D14 (chỉ OCR – bản gốc bị network chặn), D18, D20; D15–D17 chưa truy cập |
-| Key findings | *Chưa tổng hợp – chờ báo cáo round 1* | (HOYA data, n nhỏ 1–2 MC, không thống kê) Ultrasonic mức 6 & circulation 0.1 µm: Prate +5–11%, AOI/OSA tốt hơn; hiệu ứng circulation giảm 8.6%→5.1% khi lên 2 MC |
+| Documents reviewed | Round 1 viết xong (`docs/S01_Round1_FP_Program.md`, **chưa push – chờ người dùng duyệt**); đang sửa baseline sang Ref D20 | Round 1 xong (`docs/S02_Round1_Additive.md` @ claude/session1-additive 5411ba2): D13, D14 (chỉ OCR – bản gốc bị network chặn), D18, D20; D15–D17 chưa truy cập |
+| Key findings | (sơ bộ, chờ bản sửa theo D20) W19 vs W20 không lặp lại được (1 pad life/lần) → hiệu ứng Revo/Rota chưa xác định; 4/4 nguồn PP ủng hộ có sub step, thời lượng không nhất quán; D12 trùng kết quả D11 → không phải bằng chứng độc lập | (HOYA data, n nhỏ 1–2 MC, không thống kê) Ultrasonic mức 6 & circulation 0.1 µm: Prate +5–11%, AOI/OSA tốt hơn; hiệu ứng circulation giảm 8.6%→5.1% khi lên 2 MC |
 | Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref HPG1 = D20; speed: pad life < 40 h 15/11, > 40 h 15/8 (người dùng xác nhận) | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
 | Research gaps | *Chờ round 1* | D13 confounding nhiệt độ/bay hơi; đơn vị ultrasonic chưa rõ; chưa phân biệt silica aggregate vs BaSO4 (giả thuyết); patent pH ≥ 8 vs HOYA pH 2 |
-| New research ideas | *Chờ round 1* | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
+| New research ideas | P1 offline: mediation qua SR, SectorMax OD theo pad life, side A/B removal; P2 tách A×B 2×2; P3 Revo/Rota, multi-step (đề xuất – chưa duyệt) | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
 | Proposed experiments | *Chưa đề xuất* | *Chưa đề xuất* |
 | Priority | — | R1 P1, R2 P1, R3 P2, R4 P2, R5 P3 (đề xuất của Session 02 – Master chưa duyệt) |
 | Research status | 🟡 Round 1 đang chạy; Ref = D20, speed theo pad life đã xác nhận | 🟢 Round 1 xong; chờ D15–D17, spec ultrasonic, trạng thái roll-out D18, PDF patent |
