@@ -174,15 +174,15 @@ for r in range(5,5+N):
 
 # ---------- R6_Swap ----------
 ws=wb.create_sheet("R6_Swap")
-title(ws,"R6 — Slurry swap at #20 (A: continue old slurry; B: fresh slurry per Ref, restart count at #1 = D1-a)","docs/S02_R6_Run_Sheet.md. Một dòng = một disk. Cùng MC, cùng pad < 50 h; crossover AB/BA; program KHÓA = Ref (không +1.5 min). ≥ 2 disk/batch. Cờ NG dùng spec ở Ref_PR_bins!B31:B32.")
+title(ws,"R6 — Slurry swap at #20 (A: continue old slurry; B: fresh slurry per Ref, restart count at #1 = D1-a)","docs/S02_R6_Run_Sheet.md. Một dòng = một disk. Cùng MC, cùng pad < 50 h; crossover AB/BA; program KHÓA = Ref hiện hành của MC (slurry #1 600 kg/−0.5 min; #2–30 650 kg, bảng 3 tier; không +1.5 min). ≥ 2 disk/batch; ghi cả baseline #18–20. Cờ NG dùng spec ở Ref_PR_bins!B31:B32.")
 cols=[("Row_ID",None),("Date",None),("Time","hh:mm"),("MC",None),("Pad_ID",None),("Pad_lot",None),("Pad_life_h","Giờ liên tục"),("Pad_tier","Tự tính"),
-("Sequence","AB / BA"),("Period","1 / 2"),("Branch","A / B"),("Window_batch","1–10 sau điểm #20"),("Slurry_life_#","A: 21–30; B: 1–10 (D1-a)"),("Batch_#",None),
+("Sequence","AB / BA"),("Period","1 / 2"),("Branch","A / B"),("Window_batch","−2..0 = baseline #18–20; 1–10 = sau điểm #20"),("Slurry_life_#","A: 21–30; B: 1–10 (D1-a)"),("Batch_#",None),
 ("Program_ID",None),("Code50_min","Thời gian code 50 thực"),("Weight_kg",None),("Speed_LowUp","15/11 hoặc 15/8"),("Last_dressing","Ngày/giờ hoặc dresser min"),
 ("Plate_T_before_C",None),("Plate_T_after_C",None),("Slurry_T_before_C",None),("Slurry_T_after_C",None),("Microxam_#",None),
 ("Disk_pos","IN / OUT"),("ExDO_A_nm","Side A"),("ExDO_B_nm","Side B"),("ExDO_mean_nm","Tự tính = trung bình 2 side"),
 ("DubOff_A_nm",None),("DubOff_B_nm",None),("NG_LSL_A","Tự tính"),("NG_LSL_B","Tự tính"),("NG_USL_A","Tự tính"),("NG_USL_B","Tự tính"),("NG_LSL_disk","Tự tính: 1 nếu side nào < LL"),
 ("FPSR_um","Stock removal"),("FPSR_resolution_um","Độ phân giải thiết bị (vd 0.1)"),("SR_um_batch",None),("PR_um_min","Tự tính = SR/code 50"),
-("R1_sample_ID","Nếu có lấy mẫu"),("Excluded_YN","Theo quy tắc §5.5"),("Exclusion_reason",None),("Notes",None)]
+("R1_sample_ID","Nếu có lấy mẫu"),("Excluded_YN","Theo quy tắc §5.5"),("Exclusion_reason",None),("Analysis_set","Tự tính: Baseline (#18–20) / Early (1–3) / Primary (4–10)"),("Notes",None)]
 idx={h:i+1 for i,(h,_) in enumerate(cols)}
 def r6(h,r): return f"{L(idx[h])}{r}"
 LL="Ref_PR_bins!$B$31"; UL="Ref_PR_bins!$B$32"
@@ -192,7 +192,8 @@ form={idx["Pad_tier"]:lambda r:f'=IF({r6("Pad_life_h",r)}="","",IF({r6("Pad_life
       idx["NG_LSL_A"]:ng("ExDO_A_nm","<",LL), idx["NG_LSL_B"]:ng("ExDO_B_nm","<",LL),
       idx["NG_USL_A"]:ng("ExDO_A_nm",">",UL), idx["NG_USL_B"]:ng("ExDO_B_nm",">",UL),
       idx["NG_LSL_disk"]:lambda r:f'=IF(AND({r6("NG_LSL_A",r)}="",{r6("NG_LSL_B",r)}=""),"",MAX({r6("NG_LSL_A",r)},{r6("NG_LSL_B",r)}))',
-      idx["PR_um_min"]:lambda r:f'=IF(OR({r6("SR_um_batch",r)}="",{r6("Code50_min",r)}="",{r6("Code50_min",r)}=0),"",{r6("SR_um_batch",r)}/{r6("Code50_min",r)})'}
+      idx["PR_um_min"]:lambda r:f'=IF(OR({r6("SR_um_batch",r)}="",{r6("Code50_min",r)}="",{r6("Code50_min",r)}=0),"",{r6("SR_um_batch",r)}/{r6("Code50_min",r)})',
+      idx["Analysis_set"]:lambda r:f'=IF({r6("Window_batch",r)}="","",IF({r6("Window_batch",r)}<=0,"Baseline",IF({r6("Window_batch",r)}<=3,"Early","Primary")))'}
 ex={idx["Row_ID"]:"EX-R6-001",idx["Date"]:"2027-01-05",idx["MC"]:"MC-xxx",idx["Pad_ID"]:"PAD-xxx",idx["Pad_life_h"]:30,idx["Sequence"]:"AB",idx["Period"]:2,idx["Branch"]:"B",
     idx["Window_batch"]:1,idx["Slurry_life_#"]:1,idx["Speed_LowUp"]:"15/11",idx["Disk_pos"]:"OUT",idx["FPSR_resolution_um"]:0.1,idx["Excluded_YN"]:"N",idx["Notes"]:"VÍ DỤ ĐỊNH DẠNG – không phải dữ liệu đo"}
 dvs=[]
