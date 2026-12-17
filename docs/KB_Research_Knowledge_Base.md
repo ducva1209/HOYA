@@ -1,0 +1,86 @@
+# Research Knowledge Base – FP Program & Additive Slurry FP (HOGV)
+
+> Quản lý bởi: **HOYA FP R&D – Tổng (Master)**. Cập nhật: 2026-12-17 (Round 0 – tiếp nhận tài liệu).
+> Nguyên tắc: ưu tiên dữ liệu HOYA; không tạo số liệu; giữ đơn vị/điều kiện/nguồn; tách rõ **Fact (dữ liệu HOYA)** / **Hypothesis** / **New idea** / **External ref**. Không biến giả thuyết thành kết luận. Tài liệu gốc giữ nguyên.
+
+## 1. Cấu trúc session
+
+| Session | Vai trò | Branch | Phạm vi |
+|---|---|---|---|
+| **Tổng (Master)** | Research Project Manager: phân loại tài liệu, giao task, tổng hợp, duy trì KB này | `claude/optimistic-franklin-31hzij` | Toàn bộ |
+| **Session 01 – FP Program Research** | Program FP/PP (weight, speed, Revo/Rota, sub step, multi-step) → Edge (DO/ExDO/ROR), FPSR, OD rough, OSA/scratch do program, capacity | `claude/session2-fp-program` *(tên branch lịch sử bị đảo)* | Nhóm 1 + Common |
+| **Session 02 – Additive Slurry FP Research** | Chemistry slurry SiO2 FP (pH 2–4): additive, muối (SO4/NO3), dispersion, slurry life, filtration/ultrasonic | `claude/session1-additive` *(tên branch lịch sử bị đảo)* | Nhóm 2 + Common |
+
+Quy tắc độc lập & trao đổi chéo:
+1. Mỗi session con chỉ kết luận trong phạm vi của mình; khi phát hiện vấn đề thuộc phạm vi kia → ghi vào mục "Cross-topic request" trong báo cáo round, **Master** chuyển tiếp.
+2. Không session nào sửa file của session khác hay tài liệu gốc (`docs/input/`, `docs/kb/Drive_*`).
+3. Mỗi số liệu dẫn ra phải kèm mã tài liệu (D01…D19 hoặc file cụ thể) + slide/bảng.
+
+## 2. Quy trình tiếp nhận tài liệu (Intake SOP)
+
+1. **Nhận** (Drive link / upload) → ghi vào Inventory (mục 3) với mã Dxx, ngày, định dạng.
+2. **Kiểm tra truy cập**: đọc được / đọc được nhưng không có text / không đọc được (.ppt, ảnh scan…) → báo người dùng **tên file cụ thể**, không giả định đã đọc.
+3. **Trích xuất trung thực** vào `docs/kb/` (text, bảng, caption biểu đồ; ghi rõ phần chỉ là ảnh).
+4. **Phân loại**: FP Program / Additive / Common. Tiêu chí: biến độc lập là thông số máy/program → FP Program; biến độc lập là thành phần/xử lý slurry → Additive; tài liệu ảnh hưởng cả hai (slurry life, circulation, chất lượng chung) → Common.
+5. **Kiểm tra tương đương điều kiện**: item (H10-GD7S / HPG1), process (PP/RS-P vs FP/RS-F), factory (V1/V2, VA/VB), MC type (Hamai/Fuso), cỡ mẫu (MC, batch, pad life), thời điểm.
+6. **Giao task** cho session con (send_message), kèm câu hỏi cụ thể.
+7. **Tổng hợp round** (mục 5) → cập nhật bảng tracking (mục 4).
+
+## 3. Document Inventory – Drive folder `1RSz11WmptKqVcoPPll4E0PDPfb_OHIcK` (19 file, không có thư mục con)
+
+| Mã | File | Định dạng | Nội dung chính | Phân loại | Trạng thái |
+|---|---|---|---|---|---|
+| D01 | W12 – Optimize RS-P condition improve Ex Dub off (Adjust Sub step) | pptx | Sub step theo slurry life (HPG1 RS-P) – không cải thiện ExDO variation | FP Program | ✅ Đã đọc |
+| D02 | W17 – PP up weight 650 kg (capacity 1.4M PJ) | pptx | 600→650 kg H10-GD7S, capacity vs ExDO | FP Program | ✅ |
+| D03 | W19 – RS-P Ex Dub off (Speed–Revo–Rota) | pptx | Revo/Rota 4/4, 4/−2, 2/−4 | FP Program | ✅ |
+| D04 | W20 – RS-P Revo/Rota | pptx | Lặp lại 4/4 – không rõ xu hướng | FP Program | ✅ |
+| D05 | W49 – Optimize RS-P program edge (multi-step) | pptx | Main/sub step, multi-step HPG1 | FP Program | ✅ |
+| D06 | W49 – PP H10 Zero sky-jump (sub step) | pptx | Định nghĩa ExDO, factor table, sub step slurry 1–5 | FP Program | ✅ |
+| D07 | W23 – PP H10 VA up weight 650 kg | pptx | Capacity VA vs VB; cooling In→Out; 650 kg | FP Program | ✅ |
+| D08 | W10 – Optimize speed to improve OD rough @FP – 5MC | pptx | Speed 15/8, 10/6; bảng điều kiện V1 vs V2 | FP Program | ✅ |
+| D09 | W15 – Optimize speed condition 2 step | pptx | Program 2 step speed (simulation + test) | FP Program | ✅ |
+| D10 | W51 – Optimize polishing speed 2 step condition | pptx | 2 step mass test: +1.9 B, SectorMax OD +11% | FP Program | ✅ |
+| D11 | W25 – Optimize speed condition at FPVB | pptx | Giảm tốc đột ngột ở bước cuối → OSA/disk dính | FP Program | ✅ |
+| D12 | W25 – 4M Optimize speed condition at FPVB | pptx | Bản 4M (tham chiếu HPG1) | FP Program | ✅ |
+| D13 | W51 FP – Study effect of ultrasonic in slurry | pptx | Ultrasonic 3/6/9 – dispersion, Prate, AOI | Additive (slurry treatment) | ✅ |
+| D14 | Patent NaNO3 & Na2SO4 (US 8,349,042 B2) | pdf | Asahi Glass – colloidal silica **pH ≥ 8** + muối điều chỉnh potential | Additive (external ref) | ⚠️ Đọc được, OCR xáo trộn – cần đối chiếu bản gốc |
+| D15 | W3 – replacing SO4 by NO3 | **ppt** | (chưa biết) | Additive (theo tên file – chưa xác nhận) | ❌ Không truy cập được |
+| D16 | W42 – FP NaNO3 slurry 5MC | **ppt** | (chưa biết) | Additive (theo tên file – chưa xác nhận) | ❌ Không truy cập được |
+| D17 | 181001 – 2nd test new slurry recipe FP | **ppt** | (chưa biết) | Additive (theo tên file – chưa xác nhận) | ❌ Không truy cập được |
+| D18 | W40 FP – New circulation slurry concept (update 2MC) | pptx | Tuần hoàn liên tục qua filter 1 / 0.1 µm | **Common** | ✅ |
+| D19 | New technology to up FP polishing rate | pptx | (connector trả về rỗng – có thể toàn ảnh) | Common (tạm) | ⚠️ Không có text |
+
+Chi tiết trích xuất: [`docs/kb/Drive_1RSz_Document_Digest.md`](kb/Drive_1RSz_Document_Digest.md).
+Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `docs/02_RS-F_ExDO_FPSR_Report_Review.md`, `docs/S1_Additive_SiO2_FP_Slurry.md`, `docs/input/RS-F_New_Polishing_program_v20.pptx`.
+
+### Lưu ý tương đương điều kiện (để các session kiểm tra – chưa phải kết luận)
+- D01–D07 là **PP/RS-P**, không phải FP; chỉ dùng làm tham chiếu cơ chế cho FP.
+- Item khác nhau: HPG1 (D01, D03–D05, D12 tham chiếu) vs H10-GD7S (D02, D06–D11).
+- Factory/line khác nhau: V1 vs V2 (D08), VA vs VB (D07, D11).
+- Cỡ mẫu nhỏ: nhiều test 1 MC / 1 pad life / 2 batch (D01, D03, D04, D05, D07, D09, D13, D18).
+- Đơn vị ultrasonic trong D13 không nhất quán (mV vs V).
+- D14 là patent ngoài ở **pH kiềm** – khác pH 2–4 của HOYA FP.
+
+## 4. Research Tracking Table
+
+| Category | FP Program (Session 01) | Additive Slurry FP (Session 02) |
+|---|---|---|
+| Documents reviewed | Round 0: D01–D12 + D18 đã trích xuất (Master); chờ Session 01 phân tích | Round 0: D13, D14, D18 trích xuất; D15–D17 chưa truy cập; chờ Session 02 phân tích |
+| Key findings | *Chưa tổng hợp – chờ báo cáo round 1* | *Chưa tổng hợp – chờ báo cáo round 1* |
+| Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref program chưa thống nhất (câu hỏi Session 01) | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
+| Research gaps | *Chờ round 1* | *Chờ round 1* |
+| New research ideas | *Chờ round 1* | *Chờ round 1* |
+| Proposed experiments | *Chưa đề xuất* | *Chưa đề xuất* |
+| Priority | — | — |
+| Research status | 🟡 Đã giao tài liệu, đang chờ phân tích + chờ người dùng trả lời câu hỏi Ref program | 🟡 Đã giao tài liệu, chờ phân tích + chờ file .ppt convert |
+
+## 5. Mẫu tổng hợp cuối mỗi round
+1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
+
+Mỗi research idea phải có: Title, Background, Mechanism, Hypothesis, Experimental design, Independent/Dependent variables, Expected results, Benefits, Risks, Priority.
+
+## 6. Open items (cần người dùng)
+1. Convert sang .pptx/Google Slides: **D15 W3 (SO4→NO3), D16 W42 (NaNO3 5MC), D17 181001 (new slurry recipe)**.
+2. D19 "New technology to up FP polishing rate": gửi bản có text hoặc ảnh slide.
+3. (Từ Session 01) Program Ref chuẩn là bản trong deck v20 (550 kg, 4/15) hay file 13.Aug.2026 (650/170 kg)?
+4. D12: xác nhận bảng nào là Current / New ở bước 8 (8/10 vs 4/8).
