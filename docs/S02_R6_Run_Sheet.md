@@ -35,6 +35,13 @@ Bảng code 50 Ref phụ thuộc slurry life #. Sau khi swap, nhánh B có thể
 
 **Người dùng đã chốt D1-a**: nhánh B đếm lại slurry life từ #1 và dùng bảng code 50 Ref như một slurry mới bình thường. D1-b không dùng.
 
+**Hệ quả của D1-a (estimand):**
+- Nhánh B chạy code 50 của slurry #1–10 (4.5 → 6.5 min, ngắn hơn), còn nhánh A chạy code 50 của #21–30 (7.5 → 8.5 min).
+- ⇒ Hiệu ứng ước lượng là **"thay slurry theo quy trình thường quy"** (slurry mới + bảng thời gian tương ứng), **không phải hiệu ứng thuần của slurry**.
+- Bắt buộc ghi **FPSR** và **t code 50 thực** theo batch làm covariate.
+- Diễn giải ExDO tách khỏi FPSR dựa trên kết quả Ref-only của S01: độ dốc ExDO theo slurry # không đổi khi đưa FPSR vào model, và ExDO không phụ thuộc FPSR ở mức disk (W50). Đây là [CF – W50] nhưng FPSR chỉ có độ phân giải 0.1 µm, nên độ dốc có thể bị kéo về 0.
+- Nếu B > A mà FPSR(B) < FPSR(A), kết luận "slurry" càng mạnh. Nếu B > A chỉ ở các batch có FPSR khác biệt lớn, phải báo cáo thận trọng.
+
 ### 2.3 Crossover và đơn vị thí nghiệm
 - **Đơn vị thí nghiệm** = một cửa sổ 10 batch sau #20 trên một slurry life (A hoặc B), trên một MC và một pad.
 - **Crossover trong cùng pad:** mỗi MC chạy 2 period liên tiếp trên **cùng pad** (pad < 50 h trong cả hai period):
@@ -63,28 +70,35 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 - Theo D1-a, slurry mới có ExDO cao ở slurry #1 (23.35 nm, roll-off). Vì vậy Δ thực tế có thể lớn hơn ở batch đầu cửa sổ.
 - **Margin có ý nghĩa thực tế** (M1) do PE Manager chốt (§6). Nếu M1 > Δ ước lượng thì R6 cần nhiều mẫu hơn.
 
-### 3.2 Độ biến động (σ)
-- **σ_disk** (ExDO, đơn vị = disk, trung bình 2 side): chưa có giá trị trong điều kiện cố định. Std toàn quá trình HPG1 là **9.5–11.7 nm** (`02` §3.1, §3.6; gồm mọi MC và slurry life) → dùng **σ ≈ 10 nm** làm cận trên **[ASSUMPTION]**.
-- **σ_MC, σ_batch (ICC):** **chưa có — cần σ_batch/σ_MC từ S01** (mixed model trên W50 Ref-only).
+### 3.2 Độ biến động (σ) — từ S01 (W50 Ref-only) [CF – S01, qua Master]
+- **Phạm vi:** W50 Ref, 01-Aug → 14-Sep-2026, 4 MC, pad < 50 h, ExDO = trung bình side A/B theo disk, slurry #20–30.
+- **Thống kê:** n = 87 disk / 77 batch / 4 MC; mean 15.0 nm; **σ_MC = 0.76 nm**; **σ_resid = 9.48 nm**; **ICC_MC = 0.01**.
+- **σ_batch chưa tách được** vì phần lớn batch chỉ đo 1 disk ⇒ R6 cần **≥ 2 disk/batch**.
+- σ giữa 2 side ≈ 6.1 nm. Đây là lý do dùng trung bình 2 side làm đơn vị đo.
+- (Trước khi có số của S01, bản trước dùng σ ≈ 10 nm từ Std toàn quá trình `02`. Số mới nhất quán với cận trên đó.)
 
-### 3.3 Công thức
-- Bỏ qua cụm (nếu ICC ≈ 0), số disk mỗi nhánh với α = 0.05 hai phía và power 80%:
-  `n_disk/nhánh = 2 (z₀.₉₇₅ + z₀.₈)² σ² / Δ² = 15.7 σ² / Δ²`
+### 3.3 Công thức và bảng n theo Δ
+- Hai nhóm độc lập, α = 0.05 hai phía, power 80%:
+  `n_disk/nhánh = 2 (z₀.₉₇₅ + z₀.₈)² σ² / Δ² = 15.7 σ² / Δ²`, với **σ = 9.48 nm**.
 
-| Δ (nm) | n_disk/nhánh (σ = 10 nm) | Với k = 4 disk/batch × 10 batch/cửa sổ = 40 disk/cửa sổ → số cửa sổ/nhánh |
-|---|---|---|
-| 7.2 (cận trên) | 31 | 1 |
-| **4.4 (điểm)** | **81** | **3** (làm tròn lên) |
-| 1.6 (cận dưới) | 613 | 16 |
+| Δ (nm) | n_disk/nhánh | Số cửa sổ/nhánh với 40 disk/cửa sổ (k = 4 × 10 batch) | Ghi chú |
+|---|---|---|---|
+| 3 | 157 | 4 | |
+| 4.4 | 73 | 2 | Điểm ước lượng từ độ dốc W50 (§3.1) |
+| 5 | 57 | 2 | |
+| 8 | 22 | 1 | |
+| ____ (= M1 do PE Manager chốt) | 15.7 × 9.48² / M1² | ⌈n / 40⌉ | **Δ để trống cho PE Manager** |
 
-- **Hiệu chỉnh cụm:** disk trong cùng batch, cùng MC không độc lập. Design effect DE = 1 + (m − 1)·ICC, với m = số disk/cửa sổ. Số cửa sổ thực tế = số trên × DE. **ICC cần từ S01.**
-- Thiết kế crossover trong cùng MC/pad loại phần lớn σ_MC khỏi so sánh A–B. Vì vậy ICC liên quan chủ yếu là **giữa các batch trong cùng cửa sổ**.
+- **Hiệu chỉnh cụm:**
+  - ICC_MC = 0.01 ⇒ hiệu ứng cụm theo MC không đáng kể. Thiết kế crossover cùng MC/pad loại thêm phần σ_MC.
+  - **ICC theo batch chưa biết.** Design effect DE = 1 + (k − 1)·ICC_batch, với k = số disk/batch. Ví dụ k = 4: DE = 1.3 nếu ICC_batch = 0.1, và DE = 2.5 nếu ICC_batch = 0.5. Nhân số cửa sổ ở bảng trên với DE.
+  - ICC_batch sẽ ước lượng được ngay từ các batch đầu của R6, vì có ≥ 2 disk/batch.
 
-### 3.4 Đề xuất tối thiểu (tạm, chờ σ từ S01)
-- **4 MC** (2 sequence AB + 2 sequence BA) × **2 period** = **8 cửa sổ** (4 A + 4 B), mỗi cửa sổ 10 batch, k = 4 disk/batch (2 IN / 2 OUT theo QC flow `02` §3.3/S4).
-  - Cho 160 disk/nhánh. Đủ phát hiện Δ ≈ 4.4 nm nếu DE ≤ ~2 (ICC giữa batch thấp).
-- Nếu σ/ICC từ S01 lớn hơn: tăng số MC (ưu tiên) trước khi tăng disk/batch.
-- **k = 4 disk/batch là [ASSUMPTION]** dựa trên tần suất QC hiện có (4 pcs). Nếu đo nhiều hơn được thì ghi đủ.
+### 3.4 Đề xuất tối thiểu
+- **4 MC** (2 sequence AB + 2 sequence BA) × **2 period** = **8 cửa sổ** (4 A + 4 B), 10 batch/cửa sổ, **k = 4 disk/batch** (2 IN / 2 OUT; tối thiểu 2).
+  - Cho **160 disk/nhánh** ⇒ phát hiện được **Δ ≈ 3.0 nm** nếu ICC_batch ≈ 0, hoặc **≈ 4.2 nm** nếu DE = 2. Mức này bao được điểm ước lượng 4.4 nm.
+- Nếu PE Manager chốt M1 nhỏ hơn mức phát hiện trên: tăng số MC (ưu tiên) trước khi tăng disk/batch.
+- **k = 4 là [ASSUMPTION]** theo tần suất QC hiện có. QC cần xác nhận (§7).
 
 ## 4. Khung lịch (người dùng/PE điền MC và ngày)
 > Ràng buộc: **không chạy trên MC đang chạy Phase 3 của S01 trong cùng thời gian** (Master chuyển lịch Phase 3). Pad < 50 h trong cả 2 period. Không trùng MC đang chạy test khác (R1-only có thể chung).
@@ -106,11 +120,12 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 
 ## 5. Checklist vận hành
 ### 5.1 Trước run
-- [ ] MC không thuộc lịch Phase 3 của S01 trong cùng thời gian (Master xác nhận).
+- [ ] MC không thuộc lịch Phase 3 của S01 trong cùng thời gian. S01 không có lịch tương lai. Phase 3 **đã chạy** trên 2PL-246/254/255/256 (01-Oct → 19-Nov-2026: 600 kg −0.5 min @#1; +1.5 min code 50 @#20–30).
+- [ ] **Xác nhận với người dùng: các MC 2PL-246/254/255/256 hiện chạy Ref hay P3.** Nếu dùng các MC này cho R6, phải đưa về Ref trước run và ghi ngày đổi.
 - [ ] Pad hour đủ để 2 period kết thúc < 50 h. Ghi Pad_ID, dresser life, dressing gần nhất.
-- [ ] Program = Ref (P1/P2 15/11, P3 15/8 theo tier; step 08 8/10; 650/170 kg; Revo/Rota 2/−3). **Không đổi program trong run.**
+- [ ] **KHÓA program = Ref** suốt R6 (P1/P2 15/11, P3 15/8 theo tier; step 08 8/10; 650/170 kg; Revo/Rota 2/−3; code 50 theo bảng 3 tier, **không** +1.5 min @#20–30, **không** 600 kg −0.5 min @#1 của Phase 3). Program không được confound với swap.
 - [ ] Bảng code 50 Ref 3 tier in sẵn tại máy. Nhánh B: đếm lại slurry #1 sau swap (D1-a).
-- [ ] Thông báo QC tăng tần suất đo ExDO: **k disk/batch** (đề xuất 4: 2 IN / 2 OUT) cho batch #21–30 (A) hoặc B1–B10 (B). Thêm #18–20 làm baseline trước swap.
+- [ ] Thông báo QC tăng tần suất đo ExDO: **k disk/batch** (đề xuất 4: 2 IN / 2 OUT; **tối thiểu 2** để tách σ_batch) cho batch #21–30 (A) hoặc B1–B10 (B). Thêm #18–20 làm baseline trước swap.
 - [ ] Chuẩn bị dụng cụ lấy mẫu R1 (chai sạch, nhãn Sample_ID, màng 0.1 µm, sổ ghi thời gian).
 - [ ] Template `R6_Swap` và `R1_Sampling` sẵn sàng (bản làm việc, không đưa raw lên repo public).
 
@@ -123,7 +138,9 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 - [ ] Chạy batch B1 với code 50 của slurry 1 theo tier pad (D1-a). Từ B1, refill H2SO4 5 mL/batch như Ref.
 
 ### 5.3 Trong cửa sổ 10 batch (cả hai nhánh)
-- [ ] Ghi theo batch vào `R6_Swap`: MC, Pad_ID, pad hour, Branch, Period, slurry life # (A: 21–30; B: B1–B10), code 50, SR, ExDO từng disk (side A/B, IN/OUT), nhiệt độ slurry và plate.
+- [ ] Ghi vào `R6_Swap` (một dòng = một disk; danh sách biến theo S01):
+  - **Theo disk:** ExDO side A/B (trung bình tự tính), Dub off A/B, NG USL/LSL theo side (tự tính), FPSR (kèm độ phân giải), vị trí IN/OUT.
+  - **Theo batch:** ngày/giờ, MC, slurry # (A: 21–30; B: 1–10), Window_batch 1–10, pad life (h liên tục), Pad_ID/lot, program ID, **t code 50 thực**, weight, speed, dressing gần nhất, nhiệt độ plate và slurry trước/sau, Microxam #, SR batch.
 - [ ] Lấy mẫu R1 tại #25 / B5 và #30 / B10.
 - [ ] Ghi mọi bất thường (dừng máy, đổi pad, lỗi đo, refill khác thường). **Không loại dữ liệu khi chưa có quy tắc loại trừ đã định trước** (§5.5).
 
@@ -144,8 +161,15 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 
 ## 6. Phân tích và Go/No-Go mở gate screening
 ### 6.1 Mô hình
-- `ExDO_disk ~ Branch + Period + pad_hour + (1|MC) + (1|MC:Period:Batch)`, chỉ dùng cửa sổ 10 batch. Thêm FPSR làm covariate trong phân tích phụ (vì D1-a khác thời gian code 50).
-- NG LSL: GLMM logistic cùng cấu trúc; hoặc so tỷ lệ theo cặp MC.
+- **Mô hình chính** (kết hợp đề xuất S01 và S02; định trước):
+  `ExDO_disk ~ Branch × Window_batch + pad_hour + Period + (1|MC) + (1|batch)`, chỉ dùng cửa sổ 10 batch (Window_batch = 1–10 sau điểm #20).
+  - **Kiểm định chính (Y1):** hiệu ứng Branch trung bình trên cửa sổ (B − A), kèm **CI 95%**.
+  - **Kiểm định đồng chính (S01):** tương tác **Branch × Window_batch**, tức độ dốc ExDO theo batch khác nhau giữa hai nhánh. Cho biết hồi phục là **bền** hay chỉ **tạm thời**.
+- **Phân tích phụ:**
+  - thêm FPSR và t code 50 thực làm covariate (bắt buộc do D1-a);
+  - GLMM binomial cho NG LSL theo disk (cùng cấu trúc random);
+  - phân tích theo side A/B riêng.
+- Báo cáo mọi ước lượng kèm CI. Không chỉ báo p-value.
 - PR theo batch: cùng mô hình, chỉ để mô tả (B được kỳ vọng cao hơn).
 - R1: marker (LPC, Ba/S trong cặn, SI, silica hòa tan) theo nhánh và batch; kiểm tra marker có đổi cùng chiều với ExDO hay không.
 
@@ -161,8 +185,8 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 | # | Dữ liệu | Từ ai |
 |---|---|---|
 | 1 | ~~Chốt D1~~ — **đã chốt D1-a** (2026-12-17) | Người dùng |
-| 2 | σ_batch, σ_MC, ICC của ExDO (W50 Ref-only) | S01 (qua Master) |
-| 3 | Lịch Phase 3 của S01 (MC × tuần) | Master |
+| 2 | ~~σ_MC, ICC~~ — **đã có** (σ_MC 0.76, σ_resid 9.48, ICC_MC 0.01). σ_batch: ước lượng từ R6 (≥ 2 disk/batch) | S01 |
+| 3 | S01 không có lịch tương lai; **xác nhận 2PL-246/254/255/256 đang chạy Ref hay P3**; MC và ngày cho R6 | Người dùng |
 | 4 | Margin M1, M2, mức dừng NG | PE Manager |
 | 5 | Tần suất đo ExDO khả thi (k disk/batch) | QC |
 | 6 | Quy trình thay slurry thường quy có bước rửa/dressing không | Production (WS GVW04-I008) |

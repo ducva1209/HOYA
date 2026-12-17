@@ -52,7 +52,7 @@ rows=[
 ("Sheet R1_Sampling","Một dòng = một mẫu slurry (một MC × một slurry life # × một lần lấy). Gồm đo tại chỗ, PSD/LPC, dịch lọc (ICP, IC, silica hòa tan) và cặn trên màng."),
 ("Sheet R1_Decision","Tiêu chí BaSO4 và aggregation cho từng mẫu. Cột kết luận tự tính từ các cờ Y/N."),
 ("Sheet R2_Lab","Ultrasonic lab, 4 arm: A0 Ref / A1 US + làm mát / A2 US không làm mát / A3 gia nhiệt không US. Lượng nước bù và % solid tự tính."),
-("Sheet R6_Swap","Slurry swap tại #20 (A: tiếp tục slurry cũ; B: slurry mới). PR và cờ NG ExDO tự tính theo spec."),
+("Sheet R6_Swap","Slurry swap tại #20 (A: tiếp tục slurry cũ; B: slurry mới, đếm lại từ #1 – D1-a). Một dòng = một disk; ExDO trung bình 2 side, cờ NG theo side và theo disk, PR tự tính. Biến ghi theo yêu cầu S01."),
 ("Sheet Batch_PR","Dữ liệu batch để tính PR = SR / thời gian code 50, kèm tier pad life và bin slurry life tự tính."),
 ("Sheet Ref_PR_bins","Bảng code 50 Ref hiện hành và P.rate chuẩn hóa (1 MC) có nguồn. Tỷ số thực tế / cần tự tính (Report §5.2)."),
 ("Spec ExDO","LL −15 nm, UL 40 nm (data sheet Microxam, docs/02 §2.2). Sửa ở sheet Ref_PR_bins nếu spec đổi."),
@@ -174,34 +174,45 @@ for r in range(5,5+N):
 
 # ---------- R6_Swap ----------
 ws=wb.create_sheet("R6_Swap")
-title(ws,"R6 — Slurry swap at #20 (A: continue old slurry, B: fresh slurry, Ref recipe incl. PC2508C-X3)","Report §6.3. Cùng MC, cùng pad; crossover giữa MC; code 50 theo bảng Ref. Cờ NG dùng spec ở Ref_PR_bins!B31:B32.")
-cols=[("Row_ID",None),("MC",None),("Pad_ID",None),("Pad_life_h",None),("Pad_tier","Tự tính"),("Branch","A / B"),("Period","Thứ tự crossover"),
-("Slurry_life_#","Theo đếm của nhánh A (#20–30)"),("Batch_#",None),("Disk_pos","IN/OUT…"),("Side","A/B (Microxam)"),
-("Code50_min",None),("SR_um",None),("PR_um_min","Tự tính"),("ExDO_nm",None),("NG_LSL","Tự tính"),("NG_USL","Tự tính"),
-("Slurry_temp_C",None),("Plate_temp_C",None),("R1_sample_ID","Nếu có lấy mẫu"),("Notes",None)]
+title(ws,"R6 — Slurry swap at #20 (A: continue old slurry; B: fresh slurry per Ref, restart count at #1 = D1-a)","docs/S02_R6_Run_Sheet.md. Một dòng = một disk. Cùng MC, cùng pad < 50 h; crossover AB/BA; program KHÓA = Ref (không +1.5 min). ≥ 2 disk/batch. Cờ NG dùng spec ở Ref_PR_bins!B31:B32.")
+cols=[("Row_ID",None),("Date",None),("Time","hh:mm"),("MC",None),("Pad_ID",None),("Pad_lot",None),("Pad_life_h","Giờ liên tục"),("Pad_tier","Tự tính"),
+("Sequence","AB / BA"),("Period","1 / 2"),("Branch","A / B"),("Window_batch","1–10 sau điểm #20"),("Slurry_life_#","A: 21–30; B: 1–10 (D1-a)"),("Batch_#",None),
+("Program_ID",None),("Code50_min","Thời gian code 50 thực"),("Weight_kg",None),("Speed_LowUp","15/11 hoặc 15/8"),("Last_dressing","Ngày/giờ hoặc dresser min"),
+("Plate_T_before_C",None),("Plate_T_after_C",None),("Slurry_T_before_C",None),("Slurry_T_after_C",None),("Microxam_#",None),
+("Disk_pos","IN / OUT"),("ExDO_A_nm","Side A"),("ExDO_B_nm","Side B"),("ExDO_mean_nm","Tự tính = trung bình 2 side"),
+("DubOff_A_nm",None),("DubOff_B_nm",None),("NG_LSL_A","Tự tính"),("NG_LSL_B","Tự tính"),("NG_USL_A","Tự tính"),("NG_USL_B","Tự tính"),("NG_LSL_disk","Tự tính: 1 nếu side nào < LL"),
+("FPSR_um","Stock removal"),("FPSR_resolution_um","Độ phân giải thiết bị (vd 0.1)"),("SR_um_batch",None),("PR_um_min","Tự tính = SR/code 50"),
+("R1_sample_ID","Nếu có lấy mẫu"),("Excluded_YN","Theo quy tắc §5.5"),("Exclusion_reason",None),("Notes",None)]
 idx={h:i+1 for i,(h,_) in enumerate(cols)}
 def r6(h,r): return f"{L(idx[h])}{r}"
+LL="Ref_PR_bins!$B$31"; UL="Ref_PR_bins!$B$32"
+def ng(side,cmp,lim): return lambda r:f'=IF({r6(side,r)}="","",IF({r6(side,r)}{cmp}{lim},1,0))'
 form={idx["Pad_tier"]:lambda r:f'=IF({r6("Pad_life_h",r)}="","",IF({r6("Pad_life_h",r)}<=20,"≤20 h",IF({r6("Pad_life_h",r)}<=40,"20–40 h",">40 h")))',
-      idx["PR_um_min"]:lambda r:f'=IF(OR({r6("SR_um",r)}="",{r6("Code50_min",r)}="",{r6("Code50_min",r)}=0),"",{r6("SR_um",r)}/{r6("Code50_min",r)})',
-      idx["NG_LSL"]:lambda r:f'=IF({r6("ExDO_nm",r)}="","",IF({r6("ExDO_nm",r)}<Ref_PR_bins!$B$31,1,0))',
-      idx["NG_USL"]:lambda r:f'=IF({r6("ExDO_nm",r)}="","",IF({r6("ExDO_nm",r)}>Ref_PR_bins!$B$32,1,0))'}
-ex={1:"EX-R6-001",2:"MC-xxx",3:"PAD-xxx",4:30,6:"B",7:1,8:21,9:1,10:"OUT",11:"A",21:"VÍ DỤ ĐỊNH DẠNG – không phải dữ liệu đo"}
-dvb=DataValidation(type="list",formula1='"A,B"',allow_blank=True); dvb.add(f"F5:F{4+N}")
-table(ws,cols,ex,form,validations=[dvb])
-for r in range(5,5+N): ws.cell(row=r,column=idx["PR_um_min"]).number_format="0.000"
-# summary
+      idx["ExDO_mean_nm"]:lambda r:f'=IF(AND({r6("ExDO_A_nm",r)}="",{r6("ExDO_B_nm",r)}=""),"",AVERAGE({r6("ExDO_A_nm",r)},{r6("ExDO_B_nm",r)}))',
+      idx["NG_LSL_A"]:ng("ExDO_A_nm","<",LL), idx["NG_LSL_B"]:ng("ExDO_B_nm","<",LL),
+      idx["NG_USL_A"]:ng("ExDO_A_nm",">",UL), idx["NG_USL_B"]:ng("ExDO_B_nm",">",UL),
+      idx["NG_LSL_disk"]:lambda r:f'=IF(AND({r6("NG_LSL_A",r)}="",{r6("NG_LSL_B",r)}=""),"",MAX({r6("NG_LSL_A",r)},{r6("NG_LSL_B",r)}))',
+      idx["PR_um_min"]:lambda r:f'=IF(OR({r6("SR_um_batch",r)}="",{r6("Code50_min",r)}="",{r6("Code50_min",r)}=0),"",{r6("SR_um_batch",r)}/{r6("Code50_min",r)})'}
+ex={idx["Row_ID"]:"EX-R6-001",idx["Date"]:"2027-01-05",idx["MC"]:"MC-xxx",idx["Pad_ID"]:"PAD-xxx",idx["Pad_life_h"]:30,idx["Sequence"]:"AB",idx["Period"]:2,idx["Branch"]:"B",
+    idx["Window_batch"]:1,idx["Slurry_life_#"]:1,idx["Speed_LowUp"]:"15/11",idx["Disk_pos"]:"OUT",idx["FPSR_resolution_um"]:0.1,idx["Excluded_YN"]:"N",idx["Notes"]:"VÍ DỤ ĐỊNH DẠNG – không phải dữ liệu đo"}
+dvs=[]
+for h,lst in [("Branch","A,B"),("Sequence","AB,BA"),("Period","1,2"),("Disk_pos","IN,OUT"),("Excluded_YN","Y,N")]:
+    d=DataValidation(type="list",formula1=f'"{lst}"',allow_blank=True); d.add(f"{L(idx[h])}5:{L(idx[h])}{4+N}"); dvs.append(d)
+table(ws,cols,ex,form,validations=dvs)
+for r in range(5,5+N):
+    ws.cell(row=r,column=idx["PR_um_min"]).number_format="0.000"; ws.cell(row=r,column=idx["ExDO_mean_nm"]).number_format="0.00"
 s0=6+N
-ws.cell(row=s0,column=1,value="Tóm tắt (mô tả; phân tích chính dùng mixed model, Report §6.3)").font=Font(name=F,bold=True,size=10)
-heads=["Branch","n ExDO","Mean ExDO (nm)","NG LSL rate","Mean PR (µm/min)"]
+ws.cell(row=s0,column=1,value="Tóm tắt mô tả (không loại dòng Excluded = Y ở đây; phân tích chính: mixed model, Run Sheet §6)").font=Font(name=F,bold=True,size=10)
+heads=["Branch","n disk (ExDO_mean)","Mean ExDO_mean (nm)","NG LSL rate (disk)","Mean PR (µm/min)"]
 for j,h in enumerate(heads,1):
     c=ws.cell(row=s0+1,column=j,value=h); c.font=HF; c.fill=HDR; c.border=B
-rng=lambda h:f"{L(idx[h])}$6:{L(idx[h])}${4+N}"   # excludes example row 5
+rng=lambda h:f"{L(idx[h])}$6:{L(idx[h])}${4+N}"
 for i,bname in enumerate(["A","B"],2):
     r=s0+i
     ws.cell(row=r,column=1,value=bname).font=NF
-    ws.cell(row=r,column=2,value=f'=COUNTIFS({rng("Branch")},A{r},{rng("ExDO_nm")},"<>")')
-    ws.cell(row=r,column=3,value=f'=IFERROR(AVERAGEIFS({rng("ExDO_nm")},{rng("Branch")},A{r}),"")').number_format="0.00"
-    ws.cell(row=r,column=4,value=f'=IFERROR(SUMIFS({rng("NG_LSL")},{rng("Branch")},A{r})/B{r},"")').number_format="0.0%"
+    ws.cell(row=r,column=2,value=f'=COUNTIFS({rng("Branch")},A{r},{rng("ExDO_mean_nm")},"<>")')
+    ws.cell(row=r,column=3,value=f'=IFERROR(AVERAGEIFS({rng("ExDO_mean_nm")},{rng("Branch")},A{r}),"")').number_format="0.00"
+    ws.cell(row=r,column=4,value=f'=IFERROR(SUMIFS({rng("NG_LSL_disk")},{rng("Branch")},A{r})/B{r},"")').number_format="0.0%"
     ws.cell(row=r,column=5,value=f'=IFERROR(AVERAGEIFS({rng("PR_um_min")},{rng("Branch")},A{r}),"")').number_format="0.000"
     for j in range(2,6): ws.cell(row=r,column=j).fill=CALC; ws.cell(row=r,column=j).border=B; ws.cell(row=r,column=j).font=NF
 
