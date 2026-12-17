@@ -87,3 +87,6 @@ Mỗi research idea phải có: Title, Background, Mechanism, Hypothesis, Experi
 2. D19 "New technology to up FP polishing rate": gửi bản có text hoặc ảnh slide.
 3. ~~Program Ref chuẩn?~~ → Người dùng chỉ định Ref HPG1 = D20/D21 (`docs/kb/HPG1_Ref_Condition.md`). Speed đã xác nhận: pad life < 40 h → 15/11, > 40 h → 15/8. Còn chờ: PC2508C-X3 vs PC2506C, pH 2 vs 2–4.
 4. D12: xác nhận bảng nào là Current / New ở bước 8 (8/10 vs 4/8).
+5. (Session 02, addendum §8 @ 385f0ba) Kết quả bảng Test 2 trong D20 ("GD7S + PC2508C-X3", 4 MC) và TDS của PC2508C-X3 / PC2506C.
+6. "Circulator stop 10 s" + outlet 0.1 µm trong Ref D20: circulation D18 đã được áp dụng vào Ref chưa (nếu rồi, hiệu ứng D18 đã nằm trong baseline)?
+7. Nhiệt độ inlet joban/slurry tank 17.0 °C ghi "VB": có áp dụng cho V1 không?
