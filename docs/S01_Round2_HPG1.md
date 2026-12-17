@@ -253,3 +253,53 @@ Khi tính cả 2:10 ở 650 kg (bước 04 và M32), mức suy giảm PR theo sl
 7. Có GR&R Microxam #208/#209/#301/#303 không?
 8. ~~"Time mài gốc" trong D20 gồm những step nào?~~ → **Người dùng xác nhận trực tiếp: chỉ M code 50** (§4; thay thế bản trước ghi "toàn bộ program").
 9. Mốc "3.5 min / 4.5 min / 5.5 min" trong các test HPG1 slurry #1 (`02` §3.4) là thời gian code 50 hay tổng program?
+
+---
+
+## 6. Cập nhật sau đính chính: Ref hiện hành theo 3 tier pad life và P.rate thực đo
+
+**Nguồn:** Master chuyển (KB da1139f), gồm (i) ảnh Ref hiện hành người dùng gửi, (ii) raw `Sum_HPG1_V7.xlsm`, sheet P.rate, Ref, 1 MC 2PL-254. **Session 01 chưa tự đối chiếu bản gốc.**
+
+### 6.1 Thời gian code 50 theo tier [Fact – theo Master]
+| Tier pad life | Slurry 1 | 2–6 | 7–11 | 12–19 | 20–24 | 25–30 | Trung bình | Speed step 03–07 |
+|---|---|---|---|---|---|---|---|---|
+| ≤ 20 h (P1) | 4.5 | 6 | 6.5 | 7 | 7.5 | 8 | 6.95 | 15/11 |
+| 20–40 h (P2) | 4.5 | 5.5 | 6 | 6.5 | 7 | 7.5 | 6.47 | 15/11 |
+| > 40 h (P3) | 4.5 | 6.5 | 7 | 7.5 | 8 | 8.5 | 7.43 | 15/8 |
+
+- Step 08 là 8/10 ở mọi tier.
+- Ref hiện hành **khác D20** ở hai điểm: slurry 1 = 4.5 min (D20: 6.5), và có 3 tier thay vì 2.
+- ⇒ Mọi phép bù code 50 phải tính **theo tier × bin**. Bảng PR_rel trong §4 (tính trên D20) được thay bằng 6.2.
+
+### 6.2 PR_rel thực đo [Fact – theo Master; 1 MC, SR phân giải 0.1 µm, đếm theo slip]
+| Tier | 1 | 2–6 | 7–11 | 12–19 | 20–24 | 25–30 |
+|---|---|---|---|---|---|---|
+| ≤ 20 h | 1.15 | 1 | 0.88 | 0.83 | 0.78 | 0.74 |
+| 20–40 h | 1.17 | 1 | 0.90 | 0.82 | 0.80 | 0.71 |
+| > 40 h | 1.22 | 1 | 0.93 | 0.87 | 0.83 | 0.74 |
+
+**Đối chiếu với bảng thời gian** [phép tính trên các số ở trên; Hypothesis]:
+- P.rate được định nghĩa = SR / thời gian code 50. Nếu SR không đổi giữa các bin, PR_rel phải bằng t50(2–6) / t50(bin).
+- Bin 25–30, tier ≤ 20 h: 6/8 = 0.75 so với thực đo 0.74 → phù hợp với SR gần như không đổi ở cuối slurry life.
+- Bin slurry 1: 6/4.5 = 1.33 so với thực đo 1.15 → SR ở slurry 1 **thấp hơn** bin 2–6 khoảng 14% (1.15/1.33). Tương tự cho tier 20–40 h (5.5/4.5 = 1.22 so với 1.17) và tier > 40 h (6.5/4.5 = 1.44 so với 1.22).
+- Kết quả này cần đối chiếu với `02`. Báo cáo W37 (HPG1) ghi SR slurry #1 **cao hơn** target 14.9% *trước* khi giảm weight/time. Ref hiện hành dùng 4.5 min ở slurry 1, nên có thể chính là kết quả của action đó.
+- ⇒ **Cần kiểm tra trên nhiều MC trước khi kết luận.** Chỉ có 1 MC, và SR phân giải 0.1 µm là thô so với chênh lệch cần thấy.
+
+### 6.3 Logic bù code 50 (dạng dùng trực tiếp P.rate thực đo)
+- Ký hiệu: t50 = thời gian code 50; t_f = thời gian cố định có removal; r = tốc độ removal thực.
+  - P = SR / t50 = r · (t50 + t_f) / t50 ⇒ r = P · t50 / (t50 + t_f).
+- Giữ SR_target với PR mới r_treat(tier, bin): **t50_new = SR_target / r_treat − t_f**.
+- t_f: dùng 2:10 (các bước 650 kg) theo giả định (b) ở §4. Kiểm tra độ nhạy với t_f = 2:34 (mọi bước có quay).
+- Ràng buộc như §4, kiểm tra **theo từng tier**. Lưu ý tier > 40 h chạy 15/8 (P.rate thấp hơn, OD rough).
+- Đầu vào S02 cần cho mỗi treatment: r_treat hoặc P_treat theo **tier × bin**, đo trên ≥ 2 MC.
+
+### 6.4 Đầu vào bổ sung (Master chuyển, 2026-12-17)
+- **Mốc 3.5 / 4.5 / 5.5 min ở `02` §3.4 là thời gian code 50** (người dùng xác nhận qua Master). Tổng program tương ứng = mốc + 2:49. Câu hỏi §5 #9 đã có câu trả lời. Ràng buộc "3.5 min → HMS Wq xấu" là ràng buộc trên **code 50**.
+- **S02 [SH; 1 MC 2PL-254; SR phân giải 0.1 µm]:**
+  - Tỷ lệ "P.rate thực / PR_rel cần để bù đủ" ở các bin 7–11 → 25–30 nằm trong khoảng 0.95–1.02 ở cả 3 tier. ⇒ Bảng code 50 hiện hành **bù gần đủ** cho mức PR giảm theo slurry life.
+  - Riêng slurry 1, tỷ lệ là 0.85–0.96 ⇒ SR ở slurry 1 có thể thấp hơn bin 2–6 khoảng 4–15%. Phù hợp với 6.2.
+- **Hệ quả cho P1-1 [Hypothesis]:**
+  - Nếu SR ở cuối slurry life đã được giữ gần target, nhưng ExDO vẫn giảm sau slurry #20 trong giai đoạn Ref hiện hành, thì phần giảm ExDO cuối life **không giải thích được chỉ bằng FPSR**. Khi đó cần thêm thành phần "shape" do slurry/pad (vd pad clogging làm đổi phân bố áp lực).
+  - Kiểm định trong P1-1: thêm `slurry#` (hoặc spline) **sau khi đã có SR** trong model. Hệ số còn lại khác 0 là chỉ báo của thành phần shape.
+  - Dữ liệu cần: ExDO theo slurry life trong giai đoạn Ref hiện hành (07–11/2026) cùng với SR theo batch. Theo S02, sheet DO của `Sum_HPG1_V7` có 1,308 giá trị (Ref 776 / Test 532) → cần trích dạng **tổng hợp theo tier × bin** (không đưa dữ liệu cấp slip vào repo).
+  - W37 (`02`) thuộc Ref cũ (slurry 1 = 6.5 min) → không dùng trực tiếp làm baseline cho Ref hiện hành.
