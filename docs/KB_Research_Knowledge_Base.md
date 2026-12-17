@@ -43,7 +43,7 @@ Quy tắc độc lập & trao đổi chéo:
 | D11 | W25 – Optimize speed condition at FPVB | pptx | Giảm tốc đột ngột ở bước cuối → OSA/disk dính | FP Program | ✅ |
 | D12 | W25 – 4M Optimize speed condition at FPVB | pptx | Bản 4M (tham chiếu HPG1) | FP Program | ✅ |
 | D13 | W51 FP – Study effect of ultrasonic in slurry | pptx | Ultrasonic 3/6/9 – dispersion, Prate, AOI | Additive (slurry treatment) | ✅ |
-| D14 | Patent NaNO3 & Na2SO4 (US 8,349,042 B2) | pdf | Asahi Glass – colloidal silica **pH ≥ 8** + muối điều chỉnh potential | Additive (external ref) | ⚠️ Đọc được, OCR xáo trộn – cần đối chiếu bản gốc |
+| D14 | Patent NaNO3 & Na2SO4 (US 8,349,042 B2) | pdf | Asahi Glass – colloidal silica **pH ≥ 8** + muối điều chỉnh potential | Additive (external ref) | ✅ Đã xác minh bản gốc (Session 02, d351d55) – xem đính chính trong digest |
 | D15 | W3 – replacing SO4 by NO3 | **ppt** | (chưa biết) | Additive (theo tên file – chưa xác nhận) | ❌ Không truy cập được |
 | D16 | W42 – FP NaNO3 slurry 5MC | **ppt** | (chưa biết) | Additive (theo tên file – chưa xác nhận) | ❌ Không truy cập được |
 | D17 | 181001 – 2nd test new slurry recipe FP | **ppt** | (chưa biết) | Additive (theo tên file – chưa xác nhận) | ❌ Không truy cập được |
@@ -87,7 +87,7 @@ Mỗi research idea phải có: Title, Background, Mechanism, Hypothesis, Experi
 2. D19 "New technology to up FP polishing rate": gửi bản có text hoặc ảnh slide.
 3. ~~Program Ref chuẩn?~~ → Người dùng chỉ định Ref HPG1 = D20/D21 (`docs/kb/HPG1_Ref_Condition.md`). Speed đã xác nhận: pad life < 40 h → 15/11, > 40 h → 15/8. Còn chờ: PC2508C-X3 vs PC2506C, pH 2 vs 2–4.
 4. D12: xác nhận bảng nào là Current / New ở bước 8 (8/10 vs 4/8).
-5. (Session 02, addendum §8 @ 385f0ba) Kết quả bảng Test 2 trong D20 ("GD7S + PC2508C-X3", 4 MC) và TDS của PC2508C-X3 / PC2506C.
+5. (Session 02, addendum §8 @ 385f0ba) Kết quả bảng Test 2 trong D20 ("GD7S + PC2508C-X3", 4 MC) và TDS của PC2508C-X3 / PC2506C. *Người dùng xác nhận (qua Session 02): HPG1 hiện dùng PC2508C-X3; quan hệ với PC2506C chưa rõ.*
 6. "Circulator stop 10 s" + outlet 0.1 µm trong Ref D20: circulation D18 đã được áp dụng vào Ref chưa (nếu rồi, hiệu ứng D18 đã nằm trong baseline)?
 7. Nhiệt độ inlet joban/slurry tank 17.0 °C ghi "VB": có áp dụng cho V1 không?
 

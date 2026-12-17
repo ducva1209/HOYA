@@ -90,6 +90,17 @@
 - Ví dụ (đọc được, cần xác minh): NaNO3 0.1 mol/L → rate 0.102 µm/min; Na2SO4 → 0.088 µm/min; không muối (Comp. 1) → 0.072 µm/min.
 - **Khác biệt điều kiện quan trọng:** patent ở **pH kiềm ≥ 8**, còn slurry FP HOYA chạy acid pH 2–4 (theo docs/01) → **không được chuyển kết quả sang HOYA khi chưa test**.
 
+> **Đính chính D14 (2026-12-17, Session 02 đã đối chiếu bản gốc Google Patents; `docs/S02_Round1_Additive.md` §3 @ d351d55):**
+> - Tên: "Polishing liquid and polishing method". Asahi Glass, inventor K. Miyatani, priority JP 2008-10-01, cấp 2013-01-08.
+> - **NaNO3/Na2SO4 không nằm trong claim được cấp.**
+>   - 8 claim bảo hộ polyether polyamine / polyalkylene polyamine + acid (HCl / H2SO4 / HNO3 / HNO2 / amidosulfuric), tỷ lệ mol acid/polymer 0.6–1.4, pH ≥ 8.
+>   - Muối chỉ xuất hiện trong mô tả và ví dụ (0.01–0.4 mol/L).
+> - Claim 6: ζ của glass là "−90 mV or more". Digest OCR ghi "≤ −90 mV" là **sai**.
+> - Ví dụ: pH 9.1–9.9; glass silicate Na/K/Mg **không có Ba**; pad FAM12B; 12 kPa; n = 1 mỗi điều kiện.
+>   - Rate: NaNO3 0.1 M 0.102 µm/min; Na2SO4 0.1 M 0.088; không muối 0.072 (ST-XL 50 nm 12%).
+>   - Với hạt 30 nm, NaNO3 làm rate **giảm**.
+> - Phần Summary mô tả vấn đề: silica acid + glass chứa kiềm thổ → elution → coagulation/gel. Patent không có data cho phần này.
+
 ### D15 · W3 – replacing SO4 by NO3 · **.ppt – KHÔNG TRUY CẬP ĐƯỢC** (unsupported mime type)
 ### D16 · W42 – FP NaNO3 slurry 5MC · **.ppt – KHÔNG TRUY CẬP ĐƯỢC**
 ### D17 · 181001 – 2nd test new slurry recipe FP · **.ppt – KHÔNG TRUY CẬP ĐƯỢC**

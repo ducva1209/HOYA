@@ -38,7 +38,7 @@
 | F8 | Circulation 0.1 µm: Prate +8.6% (1 MC) → +5.1% (2 MC); AOI/OSA O; DO/ExDO Δ | D18 | FP | L/M |
 | F9 | Ultrasonic mức 6: Prate +8.75%, AOI map risky O; mức 9: slurry dry, AOI X; nhiệt độ 25 → 31 °C | D13 | FP | L |
 | F10 | Ref HPG1 đã có outlet filter 0.1 µm và "circulator stop 10 s"; đã có PC2508C-X3; pH 2; refill H2SO4 5 mL/batch | D20 | FP HPG1 | (tài liệu điều kiện) |
-| F11 | Patent US 8,349,042 B2 dùng pH ≥ 8. Bản gốc chưa xác minh (network chặn) | D14 | [External] | — |
+| F11 | Patent US 8,349,042 B2: claim chỉ bảo hộ polyamine + acid ở pH ≥ 8; NaNO3/Na2SO4 chỉ có trong ví dụ (pH 9–10, glass không có Ba, n = 1). Đã xác minh bản gốc | D14 | [External] | — |
 
 ## 3. Unexplained issues / Research gaps
 - **G1 – Thiếu dữ liệu kết quả FP HPG1:**
@@ -112,7 +112,7 @@ Ghi nhiệt độ slurry và plate làm covariate trong mọi test.
 - Chuyển các câu hỏi cho người dùng (mục 8).
 
 ## 8. Cần người dùng
-1. Convert **D15–D17** (.ppt) sang .pptx; gửi lại **D19** dạng có text/ảnh; upload **PDF gốc** patent US8349042B2.
+1. Convert **D15–D17** (.ppt) sang .pptx; gửi lại **D19** dạng có text/ảnh; ~~PDF patent~~ (đã xác minh).
 2. Raw data **HPG1**:
    - ExDO/DO theo batch/disk/side, kèm pad life, slurry #, MC, SR;
    - kết quả Test 1/2 trong D20;
