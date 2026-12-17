@@ -207,3 +207,33 @@ Không suy diễn nội dung từ tên file. Khi có D15 (W3 SO4→NO3), D16 (W4
 3. Spec thiết bị ultrasonic của D13: công suất W, tần số kHz, vị trí lắp, thể tích xử lý; giải thích "3/6/9" là mV hay V.
 4. D13: số batch/pad life mỗi điều kiện; cột nhiệt độ nào ứng với Ref/Test.
 5. D18: trạng thái roll-out hiện tại của circulation 0.1 µm (MC nào đang chạy) → dùng cho R1.
+
+---
+
+## 8. Addendum — So sánh với baseline HPG1 Ref (D20/D21, `docs/kb/HPG1_Ref_Condition.md`, Master)
+> D20 (`20250701 HPG1 condition (15,11).xlsx`) là điều kiện HPG1 chuẩn do người dùng chỉ định. Các mục Master còn chờ xác nhận (PC2508C-X3 so với PC2506C; pH 2 so với 2–4; speed P7/P8) **không** được giả định ở đây.
+
+### 8.1 Baseline slurry HPG1 [CF – D20]
+- SIH-18PH 19% (4.275 kg/lần); Na2SO4 10% dùng 0.50%; citric 0.65% + Na3PO4 0.65%.
+- **Additive PC2508C-X3: 15 mL/tank 9 kg.**
+- Chỉnh về **pH 2** bằng H2SO4 5%; refill H2SO4 5% **5 mL/batch**.
+- Life 30 batch (9 L); flow 1.6 ± 0.3 L/min.
+- Filter tại máy: inlet 1 µm, outlet 0.1 µm. Filter additive 0.04 µm.
+- Ghi "Circulator stop 10 s".
+
+### 8.2 Hệ quả cho các nhận định Round 1
+| # | Mục Round 1 | Điều chỉnh khi đối chiếu D20 | Nhãn |
+|---|---|---|---|
+| 1 | S1 Lab REF (§8.1) và R2/R3/R5 | **REF của HPG1 đã chứa PC2508C-X3.** Mọi lab/machine test cho HPG1 phải dùng REF có PC2508C-X3 ở đúng mức 15 mL/9 kg. Additive mới được đánh giá **trong nền** PC2508C-X3 (khả năng tương tác/tương kỵ là biến mới) | [CF] về công thức; tương tác: [EV] |
+| 2 | Shortlist S1 (Rank 3 "PC2506C") | Chưa biết PC2508C-X3 và PC2506C có phải hai chất khác nhau không → **giữ tách riêng**. Cần TDS/SDS cho **cả hai** | [EV] |
+| 3 | D20 bảng Test 2 "giống GD7S + PC2508C-X3" (4 MC, pad > 40 h) | Cho thấy PC2508C-X3 là thành phần **khác** giữa slurry HPG1 và GD7S. Kết quả của test này (nếu có) là dữ liệu nội bộ trực tiếp nhất về additive cho HPG1 → cần lấy | [CF] về thiết kế; kết quả: chưa có |
+| 4 | R3 (SO4 → NO3) | Với HPG1, nguồn SO4²⁻ gồm Na2SO4 0.50% của dung dịch 10% **và** H2SO4 5% (chỉnh về pH 2 + refill 5 mL/batch × 30 batch). Refill liên tục đồng nghĩa với cung cấp SO4²⁻ liên tục theo slurry life. Điều này củng cố nhận định "đổi riêng Na2SO4 không loại hết sulfate" | [CF] về công thức; ảnh hưởng BaSO4: [SH] |
+| 5 | R4 (Si(OH)4 theo pH) | HPG1 chạy **pH 2**, vùng mà theo Iler (L19) polymer hóa silica hòa tan chậm nhất ⇒ với HPG1, giả thuyết Si(OH)4 của D13 có cơ sở **yếu hơn**. R4 giữ cho các item pH 3–4 (nếu pH 2–4 được xác nhận cho item khác) | [SH – cần đối chiếu trang Iler] |
+| 6 | D18 (circulation) | Ref hiện tại đã có outlet filter 0.1 µm và ghi "Circulator stop 10 s". **Chưa rõ** concept tuần hoàn liên tục của D18 (Sep-2024) đã được áp dụng vào Ref (Jul-2025) hay chưa. Nếu đã áp dụng, hiệu ứng +5–9% của D18 đã nằm trong baseline, và R1 phải so sánh với trạng thái trước đó qua dữ liệu lịch sử | [EV] – cần xác nhận |
+| 7 | D13 (ultrasonic, nhiệt độ) | Baseline nhiệt độ HPG1: RO mixing 23.5 ± 0.5 °C; plate trước slurry #1 23.5 ± 0.5 °C; full contact 22 °C; inlet joban & slurry tank 17.0 °C (ghi "VB"). Mức D13 Test 3 (31 °C) cao hơn rõ so với các mức này ⇒ confounding nhiệt độ ở §1.2 càng quan trọng. R2 phải giữ nhiệt độ slurry theo spec D20 | [CF] về spec; ảnh hưởng: [EV] |
+| 8 | Filter additive 0.04 µm | Mọi additive polymer mới (sulfonate, nonionic) cho HPG1 nếu đi theo đường additive sẽ qua 0.04 µm ⇒ thêm **filterability qua 0.04 µm** vào lab acceptance (bổ sung S1 §9.5) | [CF] về hệ lọc; filterability: [EV] |
+
+### 8.3 Câu hỏi bổ sung (gửi Master/người dùng)
+1. PC2508C-X3: TDS/SDS, chức năng; có phải cùng họ với PC2506C không. Kết quả test "GD7S + PC2508C-X3" trong D20/D21.
+2. "Circulator stop 10 s" có phải là kết quả áp dụng D18 không? Những MC nào đang chạy tuần hoàn liên tục?
+3. Slurry tank 17.0 °C (ghi "VB") có áp dụng cho V1 HPG1 không?

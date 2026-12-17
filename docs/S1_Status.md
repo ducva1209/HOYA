@@ -35,7 +35,7 @@ Không có nồng độ nào được đề xuất. Dose lấy theo D_sat, tỷ 
 ## 4. Thông tin còn thiếu
 | Ưu tiên | Thông tin |
 |---|---|
-| P1 | TDS/SDS: SIH-18PH, DGS-G0901, PC2506C, Actos, EFFECT G-AD18-HY; lý do và dữ liệu áp dụng PC2506C cho N105Z |
+| P1 | TDS/SDS: SIH-18PH, DGS-G0901, PC2506C, **PC2508C-X3 (có trong HPG1 Ref D20, 15 mL/9 kg)**, Actos, EFFECT G-AD18-HY; lý do và dữ liệu áp dụng PC2506C cho N105Z |
 | P1 | ICP ion + SEM/EDX theo slurry life (đầu vào Phase 1; quyết định giả thuyết BaSO4) |
 | P1 | Kết quả đánh giá citric acid mới (Judgment 7–12 Sep, 10–12 Aug) |
 | P1 | Công thức pha chính xác theo item và SOP mixing; nghĩa "19%" (% slurry gốc hay % solid) |
