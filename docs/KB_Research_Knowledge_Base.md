@@ -151,3 +151,10 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
 - **Dữ liệu cần:**
   - SR theo batch;
   - removal của các step cố định ở đầu và cuối life (có thể nằm trong `Data Simulation Test.xlsx`, chưa đọc).
+
+## 9. R6 – Slurry swap @#20 (Round 2, người dùng duyệt lên lịch 2026-12-17)
+- Run Sheet: `docs/S02_R6_Run_Sheet.md` @ claude/session1-additive d60e415 (owner protocol S02; góp ý mô hình/program S01). Master synthesis: `docs/R2_Round2_Master_Synthesis.md` (d0c6372).
+- Đã chốt (người dùng): D1-a (nhánh B đếm lại từ slurry #1, bảng code 50 Ref thường quy); 2PL-246/254/255/256 đang chạy Ref; Ref slurry #1 = 600 kg, code 50 −0.5 min.
+- Estimand: "thay slurry theo quy trình thường quy" (slurry mới + bảng thời gian #1–10), không phải hiệu ứng thuần slurry.
+- Thiết kế tối thiểu (đề xuất S02): 4 MC × 2 period, AB/BA, pad < 50 h (ưu tiên < 40 h), 4 disk/batch; tập chính B4–B10 vs #24–30 (112 disk/nhánh) → Δ phát hiện 3.6–4.5 nm (ICC_batch 0–0.2) [tính toán, giả định σ 9.48 nm từ W50 Ref].
+- Còn chờ người dùng/PE Manager: MC/tuần; ngày chuyển P3 → Ref; M1/M2 (Δ, margin); k disk/batch; GR&R Microxam trước R6; bước rửa khi thay slurry.
