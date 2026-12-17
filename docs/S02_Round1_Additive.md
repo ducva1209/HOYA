@@ -241,3 +241,70 @@ Không suy diễn nội dung từ tên file. Khi có D15 (W3 SO4→NO3), D16 (W4
 ### 8.4 Cập nhật từ Master (người dùng xác nhận)
 - Ref HPG1 speed: pad life < 40 h → 15/11; pad life > 40 h → 15/8 **[CF – người dùng xác nhận qua Master]**.
 - Hệ quả: khi phân tích hoặc thiết kế test slurry treatment (D13, D18, R1, R2, R5), **phân tầng theo pad life < 40 h / > 40 h**, vì speed đổi theo pad life và là covariate của PR, AOI và OSA. Trong machine test, ghép cặp Test/Ref trong cùng tầng pad life.
+
+---
+
+## 9. Addendum — Trả lời cross-topic từ Session 01 (X1–X4, qua Master)
+> Không tạo số liệu mới. Mọi số liệu trích từ D08–D13, D18, D20, `01`, `02`. Mức bằng chứng: **Data-backed** = có test HOYA (ghi cỡ mẫu); **Association** = chỉ là tương quan quan sát trong bảng factor; **Hypothesis** = cơ chế đề xuất, chưa có dữ liệu.
+
+### 9.1 X1 — D18 circulation: phân vai
+- **Session 02 (cơ chế slurry):**
+  - pha nào bị filter 0.1 µm giữ lại (R1);
+  - PSD/LPC theo thời gian dừng tuần hoàn;
+  - silica aggregate hay kết tủa/debris;
+  - tương tác với PC2508C-X3 và filter 0.04 µm.
+- **Session 01 (hệ quả edge/FPSR):**
+  - vì sao SR +5.8–8.7% mà DO/ExDO Δ;
+  - quy tắc bù time/weight để giữ FPSR trong 0.70–0.85 µm.
+- **Giao diện:** Session 02 cung cấp *PR(slurry life)* của slurry đã xử lý; Session 01 dùng nó làm đầu vào để tính FPSR. Không chạy test của hai session trên cùng MC cùng lúc.
+
+### 9.2 X2 — Định lượng slurry aging làm covariate chung
+**Nguyên tắc:**
+- Dùng các đại lượng **độc lập với response** (PR, SR, ExDO) để tránh vòng lặp. PR chỉ dùng làm chỉ số *chức năng* trong phân tích riêng, không dùng làm covariate cho chính PR.
+- Không gộp thành một chỉ số tổng hợp cho đến khi có dữ liệu chứng minh các đại lượng tương quan với nhau.
+
+| Tier | Đại lượng | Nguồn sẵn có | Ghi chú |
+|---|---|---|---|
+| 0 – đã ghi trong vận hành | **Slurry # (1–30)** | Mọi data sheet; D20 P-time theo slurry life | Proxy cơ bản. Không có đơn vị vật lý |
+| 0 | **Tổng thời gian polish tích lũy trên slurry** = Σ P-time từ slurry #1 | P-time theo slurry life (D20: 6.5 → 8 min) + log batch | Phản ánh lượng glass đã bị lấy đi tốt hơn slurry # khi P-time thay đổi theo life |
+| 0 | **Tổng removal tích lũy** = Σ (SR × số disk × diện tích) | SR từng batch (QC flow) | Proxy trực tiếp nhất cho lượng ion và debris glass đưa vào slurry [SH]. Cần số disk/batch và OD/ID |
+| 0 | **Thể tích H2SO4 refill tích lũy** | D20: 5 mL/batch (cố định); `01`: 3–13 mL/batch tùy item | Nếu refill cố định thì chỉ là hàm của slurry #. Có thông tin chỉ khi refill theo pH thực tế |
+| 0 | pH trước refill | Kiểm tra mỗi 4 h (`01`) | Tốc độ tiêu thụ H⁺ ~ tốc độ leach/phản ứng [SH] |
+| 0 | Thời gian từ khi pha (h), số lần/tổng thời gian dừng tuần hoàn | Log tank; D18 (dừng tuần hoàn làm PSD tăng) | Slurry hủy sau 2 ngày (`01`) |
+| 1 – đo rẻ, cần thêm | Conductivity, turbidity, LPC > 0.5 µm, solid % | Chưa có dữ liệu hệ thống; D13/D18 có PSD rời rạc | Đề xuất đo ở slurry #1, 5, 10, 15, 20, 25, 30 (S1 Part 10) |
+| 2 – lab | ICP (Ba, Ca, Mg, Al, Na, Si), SO4²⁻, silica hòa tan, SEM/EDX filter/pad | W37 đang làm (`02` §3.8); R1, R4 | Dùng để chọn proxy Tier 0/1 tốt nhất |
+
+**Đề xuất:**
+- (1) Trước mắt dùng **slurry #** cộng **removal tích lũy** (nếu tính được) làm covariate, phân tầng theo pad life < 40 h / > 40 h.
+- (2) Sau R1, hồi quy Tier 2 theo Tier 0 để chọn proxy vận hành rẻ nhất có tương quan cao nhất với ion và LPC.
+- (3) Mô hình chung cho cả hai session: `Y ~ Treatment + aging_proxy + pad_life_stratum + Treatment×aging_proxy + (1|MC)`.
+
+### 9.3 X3 — Taxonomy defect ↔ giả thuyết nguồn
+| Defect / chỉ số | Mô tả (theo báo cáo) | Nguồn: program | Nguồn: slurry | Ghi chú |
+|---|---|---|---|---|
+| **OSA – scratch / rubbing** | Scratch và rubbing trên bề mặt | **Data-backed:** D11/D12 giảm tốc đột ngột ở bước cuối 15→4 rpm; đổi sang 8/10 → OSA giảm ~55–80% (Line 1/2/4, AOI 117k–371k pcs) | **Data-backed, n nhỏ:** D18 circulation → OSA O (1–2 MC) | Hai nguồn đều có bằng chứng → phân loại OSA theo **hình thái** (rubbing/dính joban → program; scratch ngẫu nhiên tăng theo slurry life → slurry) [Hypothesis] |
+| Disk dính joban trên | 6% → 24% khi pad > 40 h | **Data-backed:** D11 (24% → 14% khi đổi speed bước cuối) | Hypothesis: màng slurry mỏng, sức căng bề mặt (D11) – liên quan đến tính chất slurry nhưng chưa test | — |
+| **AOI map risky – whole / half surface** | Micro pit sâu ~6.3 nm, rộng ~0.57 µm; tiny scratch (D13) | Không có test program nào báo cáo ảnh hưởng | **Data-backed, n nhỏ:** D13 ultrasonic mức 6 O, mức 9 X (1 MC); D18 circulation 0.1 µm O (1–2 MC). **Association:** tăng theo slurry life × pad life (D18: 0.69% → 11.57% ở pad 80–100 h) | Nguồn chính được xem là slurry [Hypothesis có dữ liệu ủng hộ]; tương tác với pad life chưa tách được |
+| **OD rough / HMS OD / SectorMax OD** | Rough vùng OD, chủ yếu Top side (D08) | **Data-backed:** D08 speed 15/8, 10/6 (2 MC) cải thiện; D09 áp dụng 15/8 cho pad > 40 h: NG ~5.4% → 0%; D10 2-step tăng SectorMax OD +11% | **Association:** D08 bảng factor "slurry life tăng từ slurry 10 khi pad > 60 h"; không có test slurry | Nguồn chính là program/pad [Data-backed]; slurry chỉ là tương quan |
+| Nanowaviness / NW, MW | — | — | **Data-backed, n nhỏ:** D18 O (2 MC); refresh @#15 NW/MW −2.9% (`02` §3.8, 1 MC) | Slurry [Hypothesis có dữ liệu ủng hộ] |
+| SS0 | — | — | D13 O (mức 6, 1 MC) | Định nghĩa SS0 cần xác nhận |
+| Z-channel / scratch HLAO (deck v20) | — | Chưa phân tích trong Round 1 | Chưa phân tích | Cần Session 01 cung cấp định nghĩa |
+
+**Đề xuất chung:**
+- Mỗi data sheet defect ghi kèm slurry #, pad life (< 40 / > 40 h), MC, program version.
+- Defect nào có cả hai nguồn khả dĩ (OSA) cần phân loại theo hình thái (ảnh AOI/OSA) trước khi gán nguyên nhân.
+
+### 9.4 X4 — Chuyển kết quả additive giữa HPG1 và GD7S
+| Khác biệt | HPG1 | GD7S | Nguồn | Hệ quả cho additive |
+|---|---|---|---|---|
+| Glass | Chứa Ba, Ca, Mg (W37) | Thành phần chưa có trong repo | `02` §3.9 | Giả thuyết BaSO4/ion chỉ áp dụng cho HPG1 cho tới khi có thành phần GD7S. Additive vai trò inhibitor/sequestrant **không chuyển** sang GD7S nếu không có cơ sở |
+| Slurry | Ref có **PC2508C-X3** 15 mL/9 kg; pH 2 | D20 Test 2 ghi "GD7S + PC2508C-X3" ⇒ slurry GD7S có vẻ không có PC2508C-X3 (cần xác nhận); pH GD7S chưa ghi trong D20 | D20; `01` | REF khác nhau → kết quả additive phải test riêng trên từng REF |
+| P-time | Trung bình 7.02 min (D20); ~7.02 (D12) | ~6.5 min (D12) | D12, D20 | Aging proxy theo removal tích lũy khác nhau ở cùng slurry # |
+| SR / ExDO | SR +4.2%, ExDO +31.4% so với GD7S (cùng target 0.8 µm) | — | `02` §3.1 | Độ nhạy ExDO với PR khác nhau → cùng ΔPR do additive cho hệ quả edge khác nhau (thuộc Session 01) |
+| Speed theo pad life | < 40 h 15/11; > 40 h 15/8 (người dùng xác nhận) | H10: 15/11, 15/8 khi pad > 40 h (`01`) | Master; `01` | Tương tự, nhưng vẫn phân tầng |
+| OSA | D12: GD7S tham chiếu HPG1 vì HPG1 có OSA tốt hơn | — | D12 | Baseline defect khác nhau → effect size không so sánh trực tiếp |
+
+**Quy tắc chuyển giao [đề xuất]:**
+- (1) Kết quả lab hóa keo (PSD, LPC, filterability trong slurry tươi M1) có thể dùng chung **chỉ khi** REF giống nhau (abrasive, buffer, pH, additive nền).
+- (2) Kết quả trên used slurry (M2) và trên máy **không chuyển** giữa item; phải test lại ít nhất ở mức lab M2 với slurry đã dùng của item đích.
+- (3) Ghi rõ item trong mọi kết luận.
