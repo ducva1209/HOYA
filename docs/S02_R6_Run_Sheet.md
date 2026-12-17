@@ -25,7 +25,7 @@
 | **A – Continue** | Tiếp tục slurry cũ đến #30 (vận hành Ref bình thường) | Đối chứng |
 | **B – Swap** | Sau batch #20: xả slurry cũ, thay **slurry mới 9 L theo công thức Ref D20** (SIH-18PH 19%, citric 0.65% + Na3PO4 0.65%, Na2SO4 10% dùng 0.50%, **PC2508C-X3 15 mL/9 kg**, chỉnh pH 2 bằng H2SO4 5%), rồi chạy 10 batch | Cửa sổ so sánh = 10 batch ngay sau điểm #20, **cùng pad, cùng khoảng pad hour** với nhánh A |
 
-### 2.2 Thời gian code 50 cho nhánh B — ⚠️ cần người dùng chốt (D1)
+### 2.2 Thời gian code 50 cho nhánh B — ✅ ĐÃ CHỐT D1-a (người dùng, 2026-12-17)
 Bảng code 50 Ref phụ thuộc slurry life #. Sau khi swap, nhánh B có thể dùng một trong hai cách:
 
 | Lựa chọn | Code 50 nhánh B | Ưu điểm | Nhược điểm |
@@ -33,7 +33,7 @@ Bảng code 50 Ref phụ thuộc slurry life #. Sau khi swap, nhánh B có thể
 | **D1-a (đề xuất)** | Đếm lại slurry life từ #1 (slurry mới) và dùng bảng Ref như một slurry mới bình thường (slurry 1 = 4.5 min, 2–6 = …, theo tier pad) | Đúng thao tác production "thay slurry"; FPSR nằm trong vùng đã quen; không tạo điều kiện mới | Nhánh B so với A khác cả slurry lẫn thời gian code 50 → phải so ExDO **cùng pad hour**, và dùng FPSR làm covariate |
 | D1-b | Giữ thời gian code 50 của #21–30 (bảng Ref) dù slurry đã mới | Chỉ khác nhau ở slurry | Slurry mới có PR cao hơn ~30% (P.rate 1 MC) mà vẫn chạy thời gian cuối life → FPSR có thể vượt 0.85 µm. Đây là tổ hợp **chưa từng chạy** |
 
-Run sheet này viết theo **D1-a**. Nếu chọn D1-b, chỉ đổi cột code 50 của nhánh B; phần còn lại giữ nguyên.
+**Người dùng đã chốt D1-a**: nhánh B đếm lại slurry life từ #1 và dùng bảng code 50 Ref như một slurry mới bình thường. D1-b không dùng.
 
 ### 2.3 Crossover và đơn vị thí nghiệm
 - **Đơn vị thí nghiệm** = một cửa sổ 10 batch sau #20 trên một slurry life (A hoặc B), trên một MC và một pad.
@@ -109,7 +109,7 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 - [ ] MC không thuộc lịch Phase 3 của S01 trong cùng thời gian (Master xác nhận).
 - [ ] Pad hour đủ để 2 period kết thúc < 50 h. Ghi Pad_ID, dresser life, dressing gần nhất.
 - [ ] Program = Ref (P1/P2 15/11, P3 15/8 theo tier; step 08 8/10; 650/170 kg; Revo/Rota 2/−3). **Không đổi program trong run.**
-- [ ] Bảng code 50 Ref 3 tier in sẵn tại máy (nhánh B theo D1-a hoặc D1-b đã chốt).
+- [ ] Bảng code 50 Ref 3 tier in sẵn tại máy. Nhánh B: đếm lại slurry #1 sau swap (D1-a).
 - [ ] Thông báo QC tăng tần suất đo ExDO: **k disk/batch** (đề xuất 4: 2 IN / 2 OUT) cho batch #21–30 (A) hoặc B1–B10 (B). Thêm #18–20 làm baseline trước swap.
 - [ ] Chuẩn bị dụng cụ lấy mẫu R1 (chai sạch, nhãn Sample_ID, màng 0.1 µm, sổ ghi thời gian).
 - [ ] Template `R6_Swap` và `R1_Sampling` sẵn sàng (bản làm việc, không đưa raw lên repo public).
@@ -120,7 +120,7 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 - [ ] **Không** dressing hay clean pad thêm ngoài quy trình thay slurry thường quy. Nếu quy trình có bước rửa thì ghi rõ, và áp dụng y hệt cho lần thay slurry cuối life của nhánh A.
 - [ ] Pha slurry mới 9 L đúng công thức Ref (D20), đúng thứ tự pha và lọc theo WS; ghi lot, pH sau chỉnh, nhiệt độ.
 - [ ] **Lấy mẫu C0** (slurry mới trước batch 1).
-- [ ] Chạy batch B1 với code 50 theo D1 đã chốt. Từ B1, refill H2SO4 5 mL/batch như Ref.
+- [ ] Chạy batch B1 với code 50 của slurry 1 theo tier pad (D1-a). Từ B1, refill H2SO4 5 mL/batch như Ref.
 
 ### 5.3 Trong cửa sổ 10 batch (cả hai nhánh)
 - [ ] Ghi theo batch vào `R6_Swap`: MC, Pad_ID, pad hour, Branch, Period, slurry life # (A: 21–30; B: B1–B10), code 50, SR, ExDO từng disk (side A/B, IN/OUT), nhiệt độ slurry và plate.
@@ -160,7 +160,7 @@ Protocol aliquot (pH, conductivity, DLS + LPC, % solid, ICP, IC, silica hòa tan
 ## 7. Dữ liệu cần trước khi chạy
 | # | Dữ liệu | Từ ai |
 |---|---|---|
-| 1 | **Chốt D1** (code 50 nhánh B: D1-a đề xuất, hay D1-b) | Người dùng / PE |
+| 1 | ~~Chốt D1~~ — **đã chốt D1-a** (2026-12-17) | Người dùng |
 | 2 | σ_batch, σ_MC, ICC của ExDO (W50 Ref-only) | S01 (qua Master) |
 | 3 | Lịch Phase 3 của S01 (MC × tuần) | Master |
 | 4 | Margin M1, M2, mức dừng NG | PE Manager |
