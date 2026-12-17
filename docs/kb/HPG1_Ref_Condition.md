@@ -110,4 +110,4 @@
   | Trung bình | 6.95 | 6.47 | 7.43 |
 
 - Khác D20 (một bảng chung 6.5/6/6.5/7/7.5/8, TB 7.02) và khác cột thứ ba của D21 (TB 5.5). Chưa rõ thời điểm chuyển từ D20 sang bảng này.
-- Còn mở: mốc 3.5 / 4.5 / 5.5 min trong `docs/02` §3.4 là code 50 hay tổng program (câu hỏi của Session 01).
+- Mốc 3.5 / 4.5 / 5.5 min trong `docs/02` §3.4 = **thời gian code 50** (người dùng xác nhận 2026-12-17).
