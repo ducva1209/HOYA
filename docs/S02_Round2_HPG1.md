@@ -183,7 +183,7 @@ Tách hiệu ứng **dispersion thật** của ultrasonic khỏi (a) tăng nhi�
 | D18 / D13 | Prate +5.1~8.6% (circulation) / +8.75~10.95% (ultrasonic) | FP; **item chưa xác nhận** | Chưa dùng cho HPG1 khi chưa biết item |
 
 ### 3.2 Chỉ số PR tương đối **suy ra** từ D20 (không phải dữ liệu đo)
-> ⚠️ **Đã được thay bằng §7** sau khi người dùng xác nhận "Time mài gốc" là thời gian **toàn bộ program**. Bảng dưới đây tương ứng với kịch bản B ở §7 (mọi step đều có hiệu quả như nhau), là kịch bản kém thực tế nhất. Giữ lại để truy vết.
+> ✅ **Hiệu lực lại theo §8** ("Time mài gốc" = chỉ code 50): bảng dưới là PR_rel tính trên thời gian code 50.
 **Điều kiện để chỉ số hợp lệ (đều chưa xác nhận):**
 - (a) SR thực tế ở mọi bin bằng target;
 - (b) "Time mài gốc" là thời gian của phần polish quyết định removal;
@@ -243,6 +243,7 @@ Mô hình đề xuất: `PR ~ s(slurry_life) + pad_stratum + (1|MC)`, cho ra **P
 ---
 
 ## 7. Addendum — Tính lại PR theo slurry life (người dùng xác nhận "Time mài gốc" = toàn bộ program)
+> ⚠️ **SUPERSEDED bởi §8.** Người dùng đã đính chính: "Time mài gốc" = **chỉ code 50**. Các kịch bản A/C dưới đây không còn hiệu lực.
 
 ### 7.1 Dữ kiện [CF]
 - "Time mài gốc" (P-time D20 theo slurry life, trung bình 7.02 min) = **thời gian của toàn bộ program**, không chỉ code 50 (người dùng xác nhận qua Master, 2026-12-17).
@@ -299,3 +300,69 @@ Giả định chung: SR mỗi batch = target 0.8 µm (W37 cho thấy cuối life
   - S1 Rank 5 (nonionic polymer, "liên quan OSA/Z-channel HLAO");
   - bảng taxonomy Round 1 §9.3.
 - Cả hai chỗ chỉ là liên hệ chủ đề, không dùng số liệu. Đối với HPG1, Rank 5 giữ nguyên ưu tiên thấp, và **liên hệ với v20 không được dùng làm lý do ưu tiên**.
+
+---
+
+## 8. Addendum — Đính chính "Time mài gốc" và dữ liệu P.rate thực tế (HPG1)
+
+### 8.1 Đính chính [CF – người dùng xác nhận qua Master, 2026-12-17]
+- "Time mài gốc" của HPG1 = **chỉ thời gian M code 50**, không phải toàn bộ program. §7 bị thay thế (superseded).
+- D20: tổng program = code 50 + 2:49; thời gian ở 650 kg = code 50 + 2:10.
+- PR_rel suy ra từ bảng P-time D20 [Hypothesis, chưa có SR đo]:
+  - tính trên thời gian code 50 (S02, §3.2): 0.92 / 1.00 / 0.92 / 0.86 / 0.80 / 0.75;
+  - tính trên thời gian ở 650 kg (S01): 0.94 / 1.00 / 0.94 / 0.89 / 0.84 / 0.80.
+  - Dải hợp lý nằm giữa hai cách tính, tùy phần removal của các step cố định 650 kg.
+
+### 8.2 Ref hiện hành (ảnh người dùng gửi, qua Master) [CF]
+Bảng code 50 (min) theo pad life × slurry life:
+
+| Pad life | Slurry 1 | 2–6 | 7–11 | 12–19 | 20–24 | 25–30 |
+|---|---|---|---|---|---|---|
+| ≤ 20 h | 4.5 | 6 | 6.5 | 7 | 7.5 | 8 |
+| 20–40 h | 4.5 | 5.5 | 6 | 6.5 | 7 | 7.5 |
+| > 40 h | 4.5 | 6.5 | 7 | 7.5 | 8 | 8.5 |
+
+- Program P1/P2 step 03–07 = 15/11; P3 = 15/8; step 08 = 8/10.
+- Slurry 1 hiện là **4.5 min**, khác D20 (6.5 min). Ref đã thay đổi so với D20 ở điểm này.
+
+### 8.3 P.rate thực tế (Master trích từ raw `Sum_HPG1_V7.xlsm`, sheet P.rate, nhóm Ref) [CF – 1 MC, chưa kiểm định]
+- P.rate = SR / "Polishing time" (≈ thời gian code 50). MC 2PL-254, 2026-07-01 → 2026-11-13. Chuẩn hóa về bin 2–6.
+- **Raw data không có trong repo** (repo public; không commit raw).
+
+| Pad life | Slurry 1 | 2–6 | 7–11 | 12–19 | 20–24 | 25–30 |
+|---|---|---|---|---|---|---|
+| ≤ 20 h | 1.15 | 1 | 0.88 | 0.83 | 0.78 | 0.74 |
+| 20–40 h | 1.17 | 1 | 0.90 | 0.82 | 0.80 | 0.71 |
+| > 40 h | 1.22 | 1 | 0.93 | 0.87 | 0.83 | 0.74 |
+
+- **Giới hạn:** 1 MC; SR độ phân giải 0.1 µm (≈ 12% của target 0.8 µm); đếm theo slip; chưa có khoảng tin cậy.
+
+### 8.4 So sánh PR thực tế với mức bù của bảng code 50 (phép chia trên số liệu §8.2–8.3; không phải số liệu mới)
+Nếu bảng code 50 bù **đúng** sự suy giảm PR để giữ SR không đổi, thì PR_rel "cần" = t50(2–6) / t50(bin). Tỷ số **thực tế/cần** < 1 nghĩa là bù thiếu (SR thấp hơn bin 2–6); > 1 nghĩa là bù dư.
+
+| Pad life | | Slurry 1 | 7–11 | 12–19 | 20–24 | 25–30 |
+|---|---|---|---|---|---|---|
+| ≤ 20 h | PR_rel cần | 1.33 | 0.92 | 0.86 | 0.80 | 0.75 |
+| | thực tế/cần | **0.86** | 0.95 | 0.97 | 0.98 | 0.99 |
+| 20–40 h | PR_rel cần | 1.22 | 0.92 | 0.85 | 0.79 | 0.73 |
+| | thực tế/cần | **0.96** | 0.98 | 0.97 | 1.02 | 0.97 |
+| > 40 h | PR_rel cần | 1.44 | 0.93 | 0.87 | 0.81 | 0.76 |
+| | thực tế/cần | **0.85** | 1.00 | 1.00 | 1.02 | 0.97 |
+
+**Diễn giải (1 MC, độ phân giải SR thô ⇒ mức [SH]):**
+1. **PR của HPG1 giảm ~26–29% từ bin 2–6 đến bin 25–30** ở cả ba tier pad life. Đây là dữ liệu đo đầu tiên cho HPG1 về suy giảm PR theo slurry life. Nó trùng khoảng với PR_rel suy ra từ P-time (0.75–0.80).
+2. Ở slurry 7–30, bảng code 50 hiện hành **bù gần đủ** (thực tế/cần ≈ 0.95–1.02). SR được giữ gần mức bin 2–6 chính là nhờ **kéo dài thời gian khoảng 33%** (6 → 8 min).
+   - ⇒ Mục tiêu additive cho HPG1 cần được phát biểu lại: **phục hồi PR cuối life để giảm thời gian bù (capacity)** và **ổn định chất lượng** (ExDO, AOI). Không chỉ để "giữ SR" nữa.
+3. Hệ quả cho cơ chế ExDO (chuyển Session 01): nếu SR cuối life được bù gần đủ mà ExDO vẫn giảm sau slurry #20 (W37), thì ExDO cuối life **không chỉ do FPSR**. Có thể có hiệu ứng "shape" từ trạng thái slurry/pad (ví dụ pad clogging làm thay đổi phân bố áp lực) [SH]. Điều này phù hợp với việc refresh @#15 cải thiện ExDO variation (`02` §3.8).
+   - Lưu ý: dữ liệu W37 thuộc giai đoạn trước, khi Ref còn khác (slurry 1 = 6.5 min). Cần kiểm tra lại ExDO theo life trên giai đoạn 07–11/2026.
+4. **Slurry 1:** PR cao hơn bin 2–6 (1.15–1.22), nhưng thấp hơn mức cần cho 4.5 min (1.22–1.44) ⇒ SR slurry 1 có thể thấp hơn bin 2–6 khoảng 4–15% [SH]. Đây là hướng giảm SR ở slurry 1 có chủ đích (Phase 1 ExDO, `02` §3.4–3.6).
+5. Tier 20–40 h có code 50 ngắn hơn tier ≤ 20 h ở mọi bin, nhưng PR_rel gần giống ⇒ PR tuyệt đối có thể khác giữa các tier. Cần PR tuyệt đối (không chuẩn hóa) để biết.
+
+### 8.5 Cập nhật cho R1/R2
+- **R1:** các điểm lấy mẫu #1, 5, 10, 15, 20, 25, 30 khớp với các bin có PR giảm. Ghép marker R1 với P.rate theo batch của **cùng MC** (ưu tiên 2PL-254 nếu được chỉ định, để có lịch sử P.rate).
+- **R2/R5 và mọi slurry treatment:** đánh giá theo **PR tuyệt đối theo bin** và **tổng thời gian code 50 trên một slurry life** (capacity), phân tầng theo 3 tier pad life của Ref hiện hành.
+- **Dữ liệu cần thêm:** P.rate của ≥ 2 MC khác (để có biến động giữa MC); SR với độ phân giải cao hơn 0.1 µm nếu có; ExDO theo slurry life cùng giai đoạn 07–11/2026.
+
+### 8.6 Lưu ý về repo
+- Repo `ducva1209/hoya` hiện **public** (kiểm tra qua GitHub API ngày 2026-12-17). Theo yêu cầu của Master, Session 02 **không push** thêm cho đến khi người dùng quyết định visibility.
+- Commit này chỉ nằm local trên branch `claude/session1-additive`.
