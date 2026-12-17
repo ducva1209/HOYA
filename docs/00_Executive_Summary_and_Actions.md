@@ -19,19 +19,26 @@
 2. **Trade-off trung tâm "dispersion ↔ polishing rate":** với ceria, removal glass dựa trên phản ứng bề mặt Ce–O–Si ("chemical tooth") [L R1, R2]. Phụ gia hấp phụ lên ceria để tạo dispersion (phosphate, carboxylate) có thể **che chắn chính các site này** và tạo lực đẩy tĩnh điện hạt–glass → **dispersion tốt hơn nhưng RR có thể giảm** [H, phù hợp với dữ liệu CMP R5, R7]. ⇒ Mục tiêu là "dispersion đủ ở dose tối thiểu", không phải tối đa.
 3. **H2O2 không có cơ chế trực tiếp cho glass FP:** glass silicate không có "đích oxy hóa"; tác động duy nhất là thay đổi redox bề mặt ceria — tài liệu còn mâu thuẫn về hướng tác động [L R5, R6]; H2O2 lại không bền trong slurry ceria [K]. ⇒ ưu tiên thấp nhất.
 4. **Edge formation trong DSP = contact mechanics (pad sinking, tập trung ứng suất cạnh) × kinematics (phân bố vận tốc tương đối)** [K][L R12, R13]. Quan hệ pressure–dub-off **không đơn điệu** [L R13] → cần DOE, không thể suy ra từ lý thuyết.
-5. **Kinematics:** khi tốc độ tự quay của carrier bằng tốc độ platen, vận tốc tương đối đồng đều trên carrier [K]; trong DSP không thể thỏa cho cả hai platen → mặt trên/dưới có thể khác profile. FPSR (nếu là tỷ số tốc độ) có thể tác động **hình dạng** removal với ảnh hưởng capacity nhỏ hơn pressure/time [H] — có thể mô phỏng trước khi test máy, **sau khi có định nghĩa FPSR**.
+5. **Kinematics:** khi tốc độ tự quay của carrier bằng tốc độ platen, vận tốc tương đối đồng đều trên carrier [K]; trong DSP không thể thỏa cho cả hai platen → mặt trên/dưới có thể khác profile. Tỷ số tốc độ có thể tác động **hình dạng** removal [H]. Tuy nhiên báo cáo nội bộ ghi nhận đổi speed gây OD rough [D].
+7. **Cập nhật từ báo cáo nội bộ RS-F** (chi tiết: [`02_RS-F_ExDO_FPSR_Report_Review.md`](02_RS-F_ExDO_FPSR_Report_Review.md)):
+   - **FPSR = FP Stock Removal (µm)**, target 0.80, cửa sổ 0.70–0.85 µm cho ExDO 15–25 nm [D].
+   - **ExDO** = Ex OD Dub-off (nm, Microxam, spec −15…40). ExDO giảm theo slurry life (giảm nhanh sau slurry #20) và tăng theo pad life. Slurry là factor chính [D].
+   - Giảm weight slurry #1 từ 650 → 600 kg: ExDO Cpk 0.52 → 0.63, NG USL 7.13% → 4.93%, SR −6~8% [D], vẫn xa target Cpk 1.33.
+   - Giảm weight nhưng bù time giữ SR: ExDO không đổi ⇒ **FPSR là driver chính** [D, n nhỏ → cần lặp lại].
+   - Cơ chế đề xuất: Ba/Ca/Mg từ glass HPG1 tạo kết tủa (BaSO4) làm clogging pad, khiến PR giảm theo slurry life [H].
 6. **Pressure, time, speed đều thay đổi lượng removal** → phải tách hiệu ứng "lượng" và "hình dạng" (DO chuẩn hóa theo removal hoặc giữ removal target cố định).
 
 ### Hướng nghiên cứu tiềm năng
 - A: Dose-response của SHMP và Actos (sau khi có TDS) theo cơ sở **mg active/g abrasive**, có REF-pH và REF-IS để tách hiệu ứng pH/ionic strength.
 - B: Historical data mining (mixed model) → screening DOE 2^(4−1) Res IV có center points và blocking → RSM 2–3 factor → validation đa máy/đa pad life.
-- B: Mô hình kinematics FPSR (offline, chi phí thấp) để sàng lọc mức FPSR trước khi test.
+- B: Mixed model ExDO ~ FPSR + slurry life + pad life + (1|MC) trên dữ liệu per-batch sẵn có; giữ FPSR trong 0.70–0.85 µm theo slurry life (weight/time schedule, slurry refresh).
+- B: Mô hình kinematics tỷ số tốc độ (offline) — ưu tiên thấp hơn vì speed gây OD rough.
 
 ### Rủi ro kỹ thuật chính
 - Phụ gia làm giảm RR → mất capacity; tạo defect/residue mới; flocculation do Ca2+ hoặc overdose; thủy phân SHMP theo slurry life.
 - Kết luận sai từ correlation lịch sử (reverse causality, confounding pad life/machine).
 - Sai số đo ExDO/DO lớn hơn hiệu ứng cần phát hiện (chưa có MSA).
-- Thay đổi FPSR/speed vượt giới hạn cơ khí, gây vỡ disk/carrier.
+- Thay đổi speed/weight vượt giới hạn cơ khí, gây vỡ disk/carrier; giảm FPSR < 0.70 µm gây ski-jump và surface xấu [D].
 
 ### Đề xuất ưu tiên
 1. Xác nhận abrasive FP + dispersant có sẵn trong slurry + định nghĩa DO/ExDO/FPSR (không tốn chi phí, chặn rủi ro định hướng sai).
@@ -66,11 +73,11 @@
 ### Topic B
 | # | Task | Objective | Required input | Method | Expected output | Priority | Dependency |
 |---|---|---|---|---|---|---|---|
-| B-1 | Chốt định nghĩa DO, ExDO, edge profile, FPSR | Tránh hiểu sai | Spec đo, manual máy | Review + hỏi maker/QA | Glossary chính thức | **P1** | — |
+| B-1 | Chốt recipe đo ExDO/Dub off/ROR (Microxam) và cách tính FP stock removal | FPSR = FP Stock Removal (µm), ExDO = Ex OD Dub-off (nm) đã xác định từ báo cáo; còn thiếu định nghĩa hình học | Recipe Microxam, QC flow | Hỏi QA/QC | Glossary chính thức | **P1** | — |
 | B-2 | MSA (Gage R&R) ExDO/DO | Biết khả năng phân biệt | Thiết bị đo, mẫu | Crossed Gage R&R | %GRR, ndc; σ_measurement | **P1** | B-1 |
 | B-3 | Thu thập current condition & safe limits | Biết vùng thử nghiệm cho phép | Program hiện hành, maker spec | Review + maintenance | Bảng giới hạn an toàn | **P1** | — |
 | B-4 | Historical data analysis | Sinh giả thuyết, ước lượng σ | Dữ liệu mục C | B4 (cleaning, mixed model) | Danh sách factor nghi ngờ, σ_batch, variance components | P1 | B-1 |
-| B-5 | Mô hình kinematics FPSR | Dự đoán ảnh hưởng FPSR lên phân bố vận tốc | Kích thước & tốc độ máy (B3.1) | Mô phỏng quỹ đạo, v_rel | Đường cong removal dự đoán theo FPSR | P2 | B-1, B-3 |
+| B-5 | Mô hình kinematics **tỷ số tốc độ** (không phải FPSR) | Dự đoán ảnh hưởng speed ratio lên phân bố vận tốc Up/Down | Kích thước & tốc độ máy (B3.1) | Mô phỏng quỹ đạo, v_rel | Đường cong removal dự đoán | P3 (speed gây OD rough [D]) | B-1, B-3 |
 | B-6 | OFAT safety check | Xác nhận level an toàn | B-3 | Run đơn lẻ ở mức cực | Xác nhận level DOE | P2 | B-3 |
 | B-7 | Screening DOE | Factor quan trọng | B-2, B-4, B-6 | 2^(4−1) Res IV + center, blocking | Pareto of effects | P2 | B-6 |
 | B-8 | Optimization DOE (RSM) | Operating window | B-7 | FCCD/BBD | Response surface, desirability | P3 | B-7 |
@@ -104,11 +111,11 @@
 5. **Kiểm tra nước pha & ion đa hóa trị** (Ca2+, Mg2+ trong DI/nước bù; ion leach từ glass trong slurry đã dùng) — yếu tố gây flocculation với SHMP/PAA.
 
 ## B. TOP 5 IMMEDIATE ACTIONS — TOPIC B
-1. **Chốt định nghĩa và phương pháp đo DO, ExDO, edge profile, FPSR** (manual máy, maker, QA).
+1. **Chốt recipe đo ExDO/Dub off (Microxam) và phương pháp đo stock removal (FPSR)** — FPSR đã xác định là FP stock removal (µm), ExDO là Ex OD Dub-off (nm); còn thiếu định nghĩa hình học và cách tính SR.
 2. **Gage R&R cho ExDO/DO** — nếu %GRR cao, ưu tiên cải thiện đo trước DOE.
-3. **Trích xuất historical data** (danh sách mục C) và chạy phân tích B4: variance components (machine vs batch), pad-life trend, mixed model.
-4. **Lập bảng current condition + safe limits** cho pressure, time, speed, FPSR với maintenance/maker.
-5. **Xây mô hình kinematics** (v_rel theo B1.3) cho máy FP với các mức FPSR khả dĩ → dự đoán phân bố vận tốc vùng OD/ID edge trước khi tốn giờ máy.
+3. **Phân tích per-batch ExDO vs FPSR** (`Sum HPG1.xlsm`, `Tendency ExDO.xlsx`): mixed model, mediation slurry life → SR → ExDO, điểm gãy slurry #20; kiểm chứng cửa sổ 0.70–0.85 µm bằng tolerance interval.
+4. **Lặp test "600 kg + time bù giữ SR" trên ≥ 3 MC** (TOST) để xác nhận FPSR là driver; dùng các mức đã chạy an toàn (600–650 kg, 4.5–5.5 min).
+5. **Phase 2 – ski-jump cuối đời slurry:** mở rộng slurry refresh 4.5 L @#15 lên ≥ 3 MC, đo ion Ba/Ca/Mg, SO4²⁻, PSD theo slurry life, SEM/EDX pad.
 
 ## C. DANH SÁCH DỮ LIỆU BẠN CẦN CUNG CẤP
 
@@ -124,7 +131,8 @@
 
 **Topic B — FP program & edge**
 - Định nghĩa & phương pháp đo DO, ExDO, edge profile; thiết bị đo; spec.
-- Machine: maker/model, số máy, cấu hình gear, kích thước (B3.1), định nghĩa FPSR.
+- Machine: maker/model, số máy, cấu hình gear, kích thước (B3.1).
+- Recipe Microxam ExDO/Dub off; phương pháp đo stock removal (FPSR); số liệu đứng sau cửa sổ FPSR 0.70–0.85 µm; kết quả SEM/EDX và ion theo slurry life (xem 02 §6).
 - Program hiện hành (theo step): pressure/weight, time, tốc độ các trục, FPSR; lịch sử thay đổi program.
 - Pad: loại, độ dày, hardness/compressibility, pad life policy, dressing method & frequency.
 - Carrier: vật liệu, độ dày, carrier life.

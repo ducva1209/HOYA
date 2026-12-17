@@ -8,10 +8,10 @@ Các chỉ tiêu và thông số dưới đây là **thuật ngữ nội bộ/đ
 
 | Thuật ngữ | Cần xác nhận |
 |---|---|
-| **DO** | Dub-off (roll-off) được đo thế nào: điểm tham chiếu (radius), vùng đo, đơn vị, OD và/hoặc ID edge, mặt trên/mặt dưới |
-| **ExDO** | Định nghĩa chính xác ("extended" DO? DO ở vùng ngoài hơn? chỉ số tổng hợp?), thuật toán tính, thiết bị đo |
+| **DO** | Dub-off (roll-off) được đo thế nào: điểm tham chiếu (radius), vùng đo, đơn vị, OD và/hoặc ID edge, mặt trên/mặt dưới. *Cập nhật (02 §2.3): báo cáo 4M có 'OD edges – Dub off', chưa có định nghĩa/số liệu* |
+| **ExDO** | **Đã xác nhận một phần (02 §2.2) [D]:** Ex (Extra) **OD** Dub-off, đơn vị nm, đo bằng **Microxam** tại FVI/Final-CL, side A/B; spec UL 40 / ARUL 38 / ARLL −10 / LL −15. ExDO (+) cao = roll-off, thấp/âm = ski-jump. **Còn thiếu:** bán kính tham chiếu, thuật toán fit |
 | **Edge profile** | Thiết bị (optical profiler, interferometer, stylus), vị trí đo (số điểm theo góc), filter, chỉ số đặc trưng (ski-jump, roll-off height/length, slope) |
-| **FPSR** | Định nghĩa toán học, các trục/gear liên quan (upper platen, lower platen, sun gear, internal gear), đơn vị, khoảng cài đặt, máy model nào |
+| **FPSR** | **Đã xác nhận (02 §2.1) [D]: FPSR = FP Stock Removal (µm)**, target 0.80 µm, cửa sổ thực nghiệm 0.70–0.85 µm (báo cáo W37). **Không phải tỷ số tốc độ.** Còn thiếu: phương pháp đo SR (điểm đo, máy đo, trung bình disk/batch) |
 | **Pressure/Weight** | Load tổng hay áp suất danh nghĩa (kPa); có profile ramp-up/ramp-down theo step? |
 | **Polishing time** | Tổng hay theo từng step trong program |
 
@@ -120,8 +120,10 @@ Liên hệ với gear (planetary, bán kính pitch r_sun, r_int; tốc độ ω_
 | 7–8. Pad/machine | Tương tác với pad groove, độ phẳng platen [H] |
 | 9. Capacity | Speed cao → RR cao → time ngắn |
 
-### D. FPSR
-Xem chi tiết B3. Do định nghĩa chưa biết, ảnh hưởng được phân tích theo cơ chế kinematics tổng quát: nếu FPSR là một **tỷ số tốc độ**, nó chủ yếu thay đổi **phân bố** v_rel (hình dạng removal) hơn là **giá trị trung bình** — do đó có tiềm năng tác động edge profile với ảnh hưởng capacity nhỏ hơn pressure/time [H].
+### D. FPSR (= FP Stock Removal) và tỷ số tốc độ
+**Cập nhật theo báo cáo nội bộ (xem `02_RS-F_ExDO_FPSR_Report_Review.md`):** FPSR là **lượng stock removal tại FP (µm)**, là *kết quả* của pressure × time × PR (slurry life, pad life). Dữ liệu W37/4M cho thấy ExDO tăng theo FPSR. Cửa sổ thực nghiệm 0.70–0.85 µm cho ExDO 15–25 nm [D]. Khi giảm weight nhưng bù time để giữ SR, ExDO **không đổi** [D, 1 MC] ⇒ pressure tác động ExDO chủ yếu **thông qua** FPSR [H, cần lặp lại].
+
+Phần phân tích kinematics bên dưới (B3, chỉ số κ) **giữ nguyên nhưng đổi vai trò:** đó là phân tích **tỷ số tốc độ upper/lower** (một factor riêng), **không phải FPSR**. Tỷ số tốc độ chủ yếu thay đổi **phân bố** v_rel hơn là giá trị trung bình [H]. Lưu ý: W37 ghi nhận thay đổi speed gây **OD Rough defect** [D].
 
 ### Nonlinear effects, interactions, trade-off
 | Loại | Ví dụ khả dĩ [H] |
@@ -133,6 +135,15 @@ Xem chi tiết B3. Do định nghĩa chưa biết, ảnh hưởng được phân
 ---
 
 ## B3. Nghiên cứu chuyên sâu FPSR
+
+> **Cập nhật:** FPSR = FP Stock Removal (µm). Mục B3.0 dưới đây là kế hoạch đúng cho FPSR. Các mục B3.1–B3.2 gốc (viết khi chưa có định nghĩa) **áp dụng cho tỷ số tốc độ upper/lower/carrier**, đọc "FPSR" ở đó là "speed ratio".
+
+### B3.0 FPSR (stock removal) ↔ ExDO — kế hoạch dựa trên dữ liệu nội bộ
+1. **Định lượng quan hệ ExDO–FPSR** từ dữ liệu per-batch (`Sum HPG1.xlsm`, `Tendency ExDO.xlsx`): mixed model `ExDO ~ SR + slurry_life + pad_life + weight + (1|MC)`, mediation (slurry life → SR → ExDO), segmented regression quanh slurry #20 [E].
+2. **Kiểm chứng cửa sổ 0.70–0.85 µm:** báo cáo chưa nêu n và khoảng tin cậy. Cần tính tolerance interval của ExDO theo từng bin SR [E].
+3. **Tách "lượng" và "áp lực":** lặp test 600 kg + time bù (SR = Ref) trên ≥ 3 MC, đánh giá bằng TOST [E]. Nếu tương đương, FPSR là biến điều khiển duy nhất cần tối ưu.
+4. **Giữ FPSR trong cửa sổ theo slurry life:** weight thấp ở slurry đầu (đã roll-out), bù ở slurry cuối hoặc slurry refresh @#15 (đã test 1 MC) [E].
+5. **Ràng buộc chất lượng của từng "công cụ" đạt FPSR:** time ngắn → HMS Wq xấu; speed → OD rough; weight 600 kg → Ra/Rq tăng nhẹ (cần đánh giá theo spec) [D].
 
 ### B3.1 Dữ liệu cần thiết để xây dựng mô hình FPSR
 | # | Dữ liệu | Mục đích |
