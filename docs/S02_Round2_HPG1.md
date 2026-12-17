@@ -183,6 +183,7 @@ Tách hiệu ứng **dispersion thật** của ultrasonic khỏi (a) tăng nhi�
 | D18 / D13 | Prate +5.1~8.6% (circulation) / +8.75~10.95% (ultrasonic) | FP; **item chưa xác nhận** | Chưa dùng cho HPG1 khi chưa biết item |
 
 ### 3.2 Chỉ số PR tương đối **suy ra** từ D20 (không phải dữ liệu đo)
+> ⚠️ **Đã được thay bằng §7** sau khi người dùng xác nhận "Time mài gốc" là thời gian **toàn bộ program**. Bảng dưới đây tương ứng với kịch bản B ở §7 (mọi step đều có hiệu quả như nhau), là kịch bản kém thực tế nhất. Giữ lại để truy vết.
 **Điều kiện để chỉ số hợp lệ (đều chưa xác nhận):**
 - (a) SR thực tế ở mọi bin bằng target;
 - (b) "Time mài gốc" là thời gian của phần polish quyết định removal;
@@ -238,3 +239,63 @@ Mô hình đề xuất: `PR ~ s(slurry_life) + pad_stratum + (1|MC)`, cho ra **P
 4. T_ref slurry: tank 17.0 °C "VB" có áp dụng cho V1 HPG1 không?
 5. Thành phần glass HPG1 (và một item không chứa Ba, nếu có) để thiết kế đối chứng C3.
 6. Raw data SR/P-time theo batch HPG1 (§3.3).
+
+---
+
+## 7. Addendum — Tính lại PR theo slurry life (người dùng xác nhận "Time mài gốc" = toàn bộ program)
+
+### 7.1 Dữ kiện [CF]
+- "Time mài gốc" (P-time D20 theo slurry life, trung bình 7.02 min) = **thời gian của toàn bộ program**, không chỉ code 50 (người dùng xác nhận qua Master, 2026-12-17).
+  - Kiểm tra chéo: trung bình có trọng số theo số batch của mỗi bin = (6.5×1 + 6×5 + 6.5×5 + 7×8 + 7.5×5 + 8×6)/30 = 210.5/30 = **7.02 min**, khớp với D20.
+- Các step cố định trong program D20 (§2 của `HPG1_Ref_Condition.md`):
+
+| Step | M code | Time | Load (kg) | Speed Low/Up |
+|---|---|---|---|---|
+| 01 | 08 | 0:10 | 100 | 0/0 (Revo/Rota 2/−3) |
+| 02 | 10 | 0:01 | 100 | 0/0 |
+| 03 | 03 | 0:10 | 100 | 15/8 |
+| 04 | 00 | 0:10 | 650 | 15/11 (P7) / 15/8 (P8) |
+| 06 | 32 | 2:00 | 650 | 15/11 / 15/8 |
+| 07 | 09 | 0:10 | 170 | 15/11 / 15/8 |
+| 08 | 11 | 0:04 | 100 | 8/10 |
+| 09–11 | 05/55/30 | 0:04 tổng | 100 | 0/0 |
+
+- Tổng thời gian cố định = 169 s = **2.82 min**, trong đó ở **650 kg** = 130 s = **2.17 min** (step 04 + code 32).
+- Thời gian code 50 suy ra: t50 = P-time − 2.82 min ⇒ 3.68 / 3.18 / 3.68 / 4.18 / 4.68 / 5.18 min cho các bin 1 / 2–6 / 7–11 / 12–19 / 20–24 / 25–30.
+
+### 7.2 Mô hình và kịch bản (ước lượng, không phải số đo)
+Giả định chung: SR mỗi batch = target 0.8 µm (W37 cho thấy cuối life **không** đạt ⇒ mọi kịch bản đều **đánh giá thấp** mức suy giảm ở bin cuối [SH]). Tham chiếu = bin 2–6.
+
+| Kịch bản | Giả định về removal ở step cố định | Công thức PR_rel(bin) |
+|---|---|---|
+| **A** | Removal của step cố định **không đổi theo bin** (hoặc ≈ 0). Toàn bộ thay đổi nằm ở code 50 | t50(ref) / t50(bin) |
+| **C** | PR suy giảm **đồng đều** ở mọi step tải 650 kg. Step tải thấp (100/170 kg) và step 0 rpm không đóng góp | (t50 + 2.17)(ref) / (t50 + 2.17)(bin) |
+| B | Mọi giây của program (kể cả 0 rpm) có hiệu quả như nhau | P-time(ref) / P-time(bin) – kém thực tế, chỉ để tham chiếu |
+
+| Bin slurry life | P-time (min) | t50 suy ra (min) | PR_rel A | PR_rel C | PR_rel B (tham chiếu) | **Dải ước lượng (A–C)** |
+|---|---|---|---|---|---|---|
+| 1 | 6.5 | 3.68 | 0.86 | 0.92 | 0.92 | 0.86–0.92 |
+| 2–6 | 6.0 | 3.18 | 1.00 | 1.00 | 1.00 | 1.00 (ref) |
+| 7–11 | 6.5 | 3.68 | 0.86 | 0.92 | 0.92 | 0.86–0.92 |
+| 12–19 | 7.0 | 4.18 | 0.76 | 0.84 | 0.86 | 0.76–0.84 |
+| 20–24 | 7.5 | 4.68 | 0.68 | 0.78 | 0.80 | 0.68–0.78 |
+| 25–30 | 8.0 | 5.18 | 0.61 | 0.73 | 0.75 | 0.61–0.73 |
+
+**Diễn giải:**
+1. Đây là **ước lượng theo giả định**, không phải dữ liệu. PR giảm ở bin 25–30 so với bin 2–6 nằm trong khoảng **~27–39%** tùy kịch bản. Thêm vào đó, SR thực tế cuối life thấp hơn target (W37), nên PR thực có thể còn thấp hơn [SH].
+2. Kịch bản A ứng với cách Session 01 tính bù code 50 khi coi removal của step cố định là hằng số. Kịch bản C hợp lý hơn về vật lý: cùng slurry suy giảm thì PR của code 32 cũng giảm. Không chọn được giữa A và C khi chưa có removal từng step.
+3. Bin 1 có điều kiện riêng (slurry mới, off cooling; `01` §2.3) ⇒ PR_rel < 1 ở bin 1 không nhất thiết là suy giảm slurry.
+4. Công thức để Session 01 tính bù khi có số đo: t50(bin) = [SR_target − R_fixed(bin)] / PR50(bin), với R_fixed(bin) = removal của các step cố định ở bin đó.
+
+### 7.3 Dữ liệu cần để thay ước lượng bằng số đo
+- **SR theo batch** (đã nêu §3.3), kèm thời gian code 50 thực tế theo batch.
+- **Removal của step cố định:** chạy program chỉ gồm step cố định (không có code 50) trên disk đánh dấu ở 2 mốc slurry life (đầu và cuối). Hoặc dùng dữ liệu simulation có sẵn nếu có (ví dụ `Data Simulation Test.xlsx`, `02` §1, chưa đọc).
+- Đây là test thuộc phạm vi program ⇒ **chuyển Session 01**. Session 02 không đề xuất chạy.
+
+### 7.4 Ghi chú về deck v20
+- Người dùng xác nhận **H10-GG597B (deck `RS-F New Polishing program v20`) KHÔNG phải HPG1**.
+- ⇒ Mọi dữ liệu, defect (Z-channel, scratch HLAO) và Cond 1–4 trong deck v20 **không phải bằng chứng cho HPG1**.
+- Trong tài liệu Session 1/02, deck v20 chỉ được nhắc ở:
+  - S1 Rank 5 (nonionic polymer, "liên quan OSA/Z-channel HLAO");
+  - bảng taxonomy Round 1 §9.3.
+- Cả hai chỗ chỉ là liên hệ chủ đề, không dùng số liệu. Đối với HPG1, Rank 5 giữ nguyên ưu tiên thấp, và **liên hệ với v20 không được dùng làm lý do ưu tiên**.
