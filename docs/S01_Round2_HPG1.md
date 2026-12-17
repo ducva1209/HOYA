@@ -204,7 +204,35 @@
 | D12 | "Polishing time (ave): HPG1 ~7.02 min" | Cùng con số với bảng D20, không nói rõ gồm step nào |
 
 - **Hệ quả cho logic bù:** nếu "Time mài gốc" gồm cả M32 2:00 (và các bước 0:10), thì tỷ lệ PR_rel do S02 suy ra bị **giảm nhẹ** (phần cố định làm loãng tỷ lệ). Ngoài ra t_code50_new phải trừ đúng phần cố định.
-- **Đến khi người dùng xác nhận:** chạy logic §4 theo **cả hai giả định** — (G1) Time mài gốc = chỉ code 50; (G2) Time mài gốc = tổng thời gian ở tải chính (code 00 + 50 + 32) — rồi báo cáo kết quả của từng giả định.
+- ~~Chạy theo hai giả định G1/G2~~ → **Người dùng xác nhận (qua Master, 2026-12-17): "Time mài gốc" = thời gian của toàn bộ program.** Bỏ G1.
+
+**Tính lại theo xác nhận này** (chỉ phép tính số học trên các số của D20; các giả định ghi rõ bên dưới)
+
+Tổng thời gian các bước cố định trong D20 = 0:10 + 0:01 + 0:10 + 0:10 + 2:00 + 0:10 + 0:04 + 0:03 + 0:01 = **2:49**. Trong đó:
+- các bước có quay (rpm > 0): 03, 04, 06, 07, 08 = 2:34;
+- các bước ở 650 kg: 04 + 06 = 2:10.
+
+| Bin slurry life | Time mài gốc (D20) | Code 50 = tổng − 2:49 | Thời gian ở 650 kg = code 50 + 2:10 | PR_rel* (mốc bin 2–6) | PR_rel S02 (tính trên tổng) |
+|---|---|---|---|---|---|
+| 1 | 6:30 | 3:41 | 5.85 min | 0.91 | 0.92 |
+| 2–6 | 6:00 | 3:11 | 5.35 min | 1.00 | 1.00 |
+| 7–11 | 6:30 | 3:41 | 5.85 min | 0.91 | 0.92 |
+| 12–19 | 7:00 | 4:11 | 6.35 min | 0.84 | 0.86 |
+| 20–24 | 7:30 | 4:41 | 6.85 min | 0.78 | 0.80 |
+| 25–30 | 8:00 | 5:11 | 7.35 min | 0.73 | 0.75 |
+
+\* PR_rel* = 5.35 / (thời gian ở 650 kg). **[Hypothesis]**, chỉ đúng nếu cả ba giả định sau cùng đúng:
+- (a) SR đạt cùng target ở mọi bin.
+- (b) Removal ở các bước tải thấp (100/170 kg, tổng 0:24) không đáng kể so với các bước 650 kg.
+- (c) PR không đổi trong một chu kỳ.
+
+Khi tính trên thời gian ở 650 kg, mức suy giảm PR theo slurry life **lớn hơn một chút** so với khi tính trên tổng (bin 25–30: 0.73 so với 0.75). Điều này đúng với dự đoán trước đó: phần cố định làm loãng tỷ lệ.
+
+**Logic bù (cập nhật):**
+- t_code50_new(bin, stratum) = [SR_target − SR_fixed] / PR_treat(bin, stratum).
+- SR_fixed = removal của các bước cố định có quay; theo giả định (b) xấp xỉ bằng PR_treat × 2:10.
+- **Tổng program mới** = t_code50_new + 2:49.
+- Ràng buộc §4 (P-time tối thiểu, SR trong cửa sổ ở mọi bin, HMS Wq/SectorMax OD/OD rough) áp dụng lên **tổng program**.
 
 **Rủi ro:**
 - PR_treat có thể thay đổi **độ dốc** theo slurry life → không dùng một % chung.
@@ -222,4 +250,4 @@
 5. Ngày áp dụng: weight 600 kg slurry #1; speed 15/8 theo pad life (HPG1); end step 8/10 (HPG1).
 6. Có MC/giai đoạn HPG1 nào chạy một speed duy nhất cho mọi pad life không (cho §2.3 (d))?
 7. Có GR&R Microxam #208/#209/#301/#303 không?
-8. "Time mài gốc" trong bảng P-time của D20 (6.5/6/6.5/7/7.5/8 min) là thời gian của **chỉ code 50**, hay là tổng code 00 + 50 + 32 (2:00 @ 650 kg) + các bước cố định khác?
+8. ~~"Time mài gốc" trong D20 gồm những step nào?~~ → **Đã xác nhận: thời gian toàn bộ program** (§4).
