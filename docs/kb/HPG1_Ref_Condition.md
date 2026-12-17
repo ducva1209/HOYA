@@ -75,8 +75,14 @@
 - Bảng P-time theo loại -P/-P1/-PR, PO (= -P/-P1 + 1 min) và -PK/-PK1. Trung bình 3.45 / 3.95 / 4.45 / 5.5 min.
   - Việc gán cột ↔ loại chưa rõ trong text trích xuất, cần người dùng xác nhận.
 
-## 4. Điểm cần người dùng xác nhận (không tự giả định)
-1. **Speed P7/P8 mâu thuẫn trong D20.**
+## 4. Xác nhận của người dùng (2026-12-17)
+- **Speed Ref HPG1 theo pad life:** pad life < 40 h → **15/11**; pad life > 40 h → **15/8** (Lower/Upper).
+  - Theo bảng program trong D20: P7 = 15/11 và P8 = 15/8. Nhãn ở header D20 có vẻ bị đảo; ghi nhận, không sửa file gốc.
+  - Khớp với action đã áp dụng trong W15 (D09): 15/11 6 min cho pad life 0–40 h, 15/8 6.5 min cho > 40 h.
+  - Ranh giới đúng 40 h chưa được nêu (W15 ghi 0–40 h / > 40 h).
+
+## 5. Điểm còn chờ người dùng xác nhận
+1. ~~**Speed P7/P8 mâu thuẫn trong D20.**~~ (đã xác nhận ở §4)
    - Header ghi P7 = 15/8, P8 = 15/11.
    - Bảng program lại ghi P7 main = 15/11, P8 main = 15/8.
    - Tên file là "(15,11)". Ref chuẩn hiện tại là P7 hay P8, và 15/11 hay 15/8?

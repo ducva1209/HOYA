@@ -70,12 +70,12 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 |---|---|---|
 | Documents reviewed | Round 0: D01–D12 + D18 đã trích xuất (Master); chờ Session 01 phân tích | Round 1 xong (`docs/S02_Round1_Additive.md` @ claude/session1-additive 5411ba2): D13, D14 (chỉ OCR – bản gốc bị network chặn), D18, D20; D15–D17 chưa truy cập |
 | Key findings | *Chưa tổng hợp – chờ báo cáo round 1* | (HOYA data, n nhỏ 1–2 MC, không thống kê) Ultrasonic mức 6 & circulation 0.1 µm: Prate +5–11%, AOI/OSA tốt hơn; hiệu ứng circulation giảm 8.6%→5.1% khi lên 2 MC |
-| Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref HPG1 = D20 (đã chỉ định); mâu thuẫn P7/P8 15/8 vs 15/11 trong D20 chờ xác nhận | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
+| Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref HPG1 = D20; speed: pad life < 40 h 15/11, > 40 h 15/8 (người dùng xác nhận) | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
 | Research gaps | *Chờ round 1* | D13 confounding nhiệt độ/bay hơi; đơn vị ultrasonic chưa rõ; chưa phân biệt silica aggregate vs BaSO4 (giả thuyết); patent pH ≥ 8 vs HOYA pH 2 |
 | New research ideas | *Chờ round 1* | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
 | Proposed experiments | *Chưa đề xuất* | *Chưa đề xuất* |
 | Priority | — | R1 P1, R2 P1, R3 P2, R4 P2, R5 P3 (đề xuất của Session 02 – Master chưa duyệt) |
-| Research status | 🟡 Round 1 đang chạy; Ref = D20, chờ xác nhận speed P7/P8 | 🟢 Round 1 xong; chờ D15–D17, spec ultrasonic, trạng thái roll-out D18, PDF patent |
+| Research status | 🟡 Round 1 đang chạy; Ref = D20, speed theo pad life đã xác nhận | 🟢 Round 1 xong; chờ D15–D17, spec ultrasonic, trạng thái roll-out D18, PDF patent |
 
 ## 5. Mẫu tổng hợp cuối mỗi round
 1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
@@ -85,5 +85,5 @@ Mỗi research idea phải có: Title, Background, Mechanism, Hypothesis, Experi
 ## 6. Open items (cần người dùng)
 1. Convert sang .pptx/Google Slides: **D15 W3 (SO4→NO3), D16 W42 (NaNO3 5MC), D17 181001 (new slurry recipe)**.
 2. D19 "New technology to up FP polishing rate": gửi bản có text hoặc ảnh slide.
-3. ~~Program Ref chuẩn?~~ → Người dùng chỉ định Ref HPG1 = D20/D21 (`docs/kb/HPG1_Ref_Condition.md`). Còn chờ xác nhận: speed P7/P8 (header vs program mâu thuẫn), PC2508C-X3 vs PC2506C, pH 2 vs 2–4.
+3. ~~Program Ref chuẩn?~~ → Người dùng chỉ định Ref HPG1 = D20/D21 (`docs/kb/HPG1_Ref_Condition.md`). Speed đã xác nhận: pad life < 40 h → 15/11, > 40 h → 15/8. Còn chờ: PC2508C-X3 vs PC2506C, pH 2 vs 2–4.
 4. D12: xác nhận bảng nào là Current / New ở bước 8 (8/10 vs 4/8).
