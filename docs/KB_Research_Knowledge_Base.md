@@ -90,3 +90,29 @@ Mỗi research idea phải có: Title, Background, Mechanism, Hypothesis, Experi
 5. (Session 02, addendum §8 @ 385f0ba) Kết quả bảng Test 2 trong D20 ("GD7S + PC2508C-X3", 4 MC) và TDS của PC2508C-X3 / PC2506C.
 6. "Circulator stop 10 s" + outlet 0.1 µm trong Ref D20: circulation D18 đã được áp dụng vào Ref chưa (nếu rồi, hiệu ứng D18 đã nằm trong baseline)?
 7. Nhiệt độ inlet joban/slurry tank 17.0 °C ghi "VB": có áp dụng cho V1 không?
+
+## 7. Thỏa thuận liên session (Round 1)
+Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. Đây là đề xuất, Master ghi nhận; chưa phải kết luận.
+- **Giao diện D18:**
+  - Session 02 phụ trách cơ chế slurry: pha bị filter giữ lại, PSD, tương tác PC2508C-X3 với filter 0.04 µm.
+  - Session 01 phụ trách hệ quả lên edge/FPSR, và bù time/weight để giữ FPSR.
+  - Dòng dữ liệu: S02 cung cấp PR theo slurry life → S01 tính FPSR.
+- **Covariate aging (đề xuất):**
+  - Tier 0 (có sẵn): slurry #, removal tích lũy, pH trước refill, thời gian từ khi pha hoặc dừng tuần hoàn.
+  - Tier 1: conductivity / LPC / turbidity / solid %.
+  - Tier 2: ICP / SO4 / silica hòa tan / SEM-EDX.
+  - Không dùng PR làm covariate cho chính PR.
+  - Mô hình đề xuất: Y ~ Treatment + aging + pad_stratum (< 40 h / > 40 h) + Treatment×aging + (1|MC).
+- **Mapping defect ↔ nguồn (mức bằng chứng):**
+
+  | Defect | Nguồn nghi ngờ | Dữ liệu | Mức bằng chứng |
+  |---|---|---|---|
+  | OSA rubbing / dính joban | program | D11/D12 | nhiều line |
+  | OSA scratch theo slurry life | slurry | D18 | 1–2 MC |
+  | AOI map risky, NW/MW | slurry | D13/D18 | n nhỏ |
+  | OD rough / SectorMax OD | program / pad | D08–D10 | slurry chỉ là association |
+
+  Định nghĩa Z-channel: chờ Session 01.
+- **HPG1 vs GD7S:**
+  - Khác nhau về thành phần kính (GD7S chưa có dữ liệu thành phần), additive nền PC2508C-X3 (GD7S có hay không: chưa xác nhận), P-time và độ nhạy ExDO.
+  - Kết quả lab chỉ dùng chung khi Ref giống nhau. Kết quả trên máy không chuyển giữa các item.
