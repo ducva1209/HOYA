@@ -68,14 +68,14 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 
 | Category | FP Program (Session 01) | Additive Slurry FP (Session 02) |
 |---|---|---|
-| Documents reviewed | Round 0: D01–D12 + D18 đã trích xuất (Master); chờ Session 01 phân tích | Round 0: D13, D14, D18 trích xuất; D15–D17 chưa truy cập; chờ Session 02 phân tích |
-| Key findings | *Chưa tổng hợp – chờ báo cáo round 1* | *Chưa tổng hợp – chờ báo cáo round 1* |
+| Documents reviewed | Round 0: D01–D12 + D18 đã trích xuất (Master); chờ Session 01 phân tích | Round 1 xong (`docs/S02_Round1_Additive.md` @ claude/session1-additive 5411ba2): D13, D14 (chỉ OCR – bản gốc bị network chặn), D18, D20; D15–D17 chưa truy cập |
+| Key findings | *Chưa tổng hợp – chờ báo cáo round 1* | (HOYA data, n nhỏ 1–2 MC, không thống kê) Ultrasonic mức 6 & circulation 0.1 µm: Prate +5–11%, AOI/OSA tốt hơn; hiệu ứng circulation giảm 8.6%→5.1% khi lên 2 MC |
 | Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref HPG1 = D20 (đã chỉ định); mâu thuẫn P7/P8 15/8 vs 15/11 trong D20 chờ xác nhận | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
-| Research gaps | *Chờ round 1* | *Chờ round 1* |
-| New research ideas | *Chờ round 1* | *Chờ round 1* |
+| Research gaps | *Chờ round 1* | D13 confounding nhiệt độ/bay hơi; đơn vị ultrasonic chưa rõ; chưa phân biệt silica aggregate vs BaSO4 (giả thuyết); patent pH ≥ 8 vs HOYA pH 2 |
+| New research ideas | *Chờ round 1* | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
 | Proposed experiments | *Chưa đề xuất* | *Chưa đề xuất* |
-| Priority | — | — |
-| Research status | 🟡 Đã giao tài liệu, đang chờ phân tích + chờ người dùng trả lời câu hỏi Ref program | 🟡 Đã giao tài liệu, chờ phân tích + chờ file .ppt convert |
+| Priority | — | R1 P1, R2 P1, R3 P2, R4 P2, R5 P3 (đề xuất của Session 02 – Master chưa duyệt) |
+| Research status | 🟡 Round 1 đang chạy; Ref = D20, chờ xác nhận speed P7/P8 | 🟢 Round 1 xong; chờ D15–D17, spec ultrasonic, trạng thái roll-out D18, PDF patent |
 
 ## 5. Mẫu tổng hợp cuối mỗi round
 1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
