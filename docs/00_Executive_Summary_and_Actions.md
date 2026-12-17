@@ -104,18 +104,24 @@
 ---
 
 ## A. TOP 5 IMMEDIATE ACTIONS — TOPIC A
-1. **Xác nhận abrasive FP (CeO2/SiO2), pH vận hành, solid content và dispersant đã có sẵn trong slurry thương mại** (hỏi supplier slurry). → Quyết định toàn bộ hướng Topic A.
-2. **Lấy TDS/SDS/CoA của Actos** và điền checklist A1.2-9 (thành phần, active %, Mw, ionic form, tạp chất). Nếu supplier không cung cấp Mw → FTIR + GPC outsource.
-3. **Kiểm kê thiết bị đo & chạy repeatability** (PSD, viscometer, pH, conductivity, zeta nếu có) với slurry REF → σ_measurement.
-4. **Dose titration** SHMP (và Actos) theo mg active/g abrasive để tìm D_sat; dùng làm cơ sở range screening (A3.2).
-5. **Kiểm tra nước pha & ion đa hóa trị** (Ca2+, Mg2+ trong DI/nước bù; ion leach từ glass trong slurry đã dùng) — yếu tố gây flocculation với SHMP/PAA.
+> Cập nhật sau khi đọc dữ liệu RS-F (01, 02). Slurry RS-F gần như chắc chắn là colloidal SiO2 (SIH-18PH / DGS-G0901) ở pH 2–4, có citric/Na3PO4 buffer, Na2SO4, chỉnh pH bằng H2SO4 [D/H]. Vấn đề thực tế đang là **PR/SR giảm theo slurry life** dẫn tới ski-jump cuối đời slurry. Cơ chế nghi ngờ là Ba/Ca/Mg từ glass HPG1 tạo kết tủa và gây pad clogging [H]. Vì vậy Topic A được định hướng lại: **phụ gia để giữ slurry ổn định theo slurry life**, chứ không chỉ để dispersion.
+
+| # | Action | Mục đích / quyết định đầu ra | Cần gì | Mức bằng chứng hiện tại |
+|---|---|---|---|---|
+| A1 | **Thu TDS/SDS/CoA** của SIH-18PH, DGS-G0901, PC2506C (đang dùng cho H10-N105Z), Actos; lấy **kết quả đánh giá citric acid mới** tại RS-F | Xác nhận abrasive, dispersant/stabilizer có sẵn, pH vận hành. Quyết định vai trò phụ gia cần tìm: dispersant hay anti-scale/sequestrant | Supplier, Purchasing, file Judgment citric acid | [H] abrasive = SiO2 → cần [D] |
+| A2 | **Đặc trưng hóa slurry aging trên dây chuyền** (chỉ lấy mẫu, không đổi điều kiện) tại nhiều mốc slurry life trải đều 1 → 30. Đo pH, conductivity, PSD (D50/D90/tail), solid %, ICP (Ba, Ca, Mg, Al, Na…), SO4²⁻, filterability; ghép với PR/SR và ExDO của cùng batch | Kiểm chứng: thay đổi nào của slurry đi cùng điểm gãy ở slurry #20. Tạo baseline định lượng cho Topic A | Lab nội bộ hoặc outsource ICP | [D] xu hướng ExDO/SR; [E] tính chất slurry |
+| A3 | **Bằng chứng pad clogging:** đọc `15. SEM&EDX.xlsx`; SEM/EDX pad ở đầu và cuối đời slurry, so sánh HPG1 với GD7S | Xác nhận hoặc bác bỏ giả thuyết BaSO4 "stuck pore" trước khi chọn phụ gia | SEM/EDX | [H] |
+| A4 | **MSA cho phép đo slurry** (repeatability của PSD, pH, conductivity, ICP, turbidity) trên slurry REF | Biết σ_measurement để xác định cỡ mẫu và hiệu ứng tối thiểu phát hiện được trong lab screening | Thiết bị lab | [K] phương pháp |
+| A5 | **Thiết kế lab screening có điều kiện** (chỉ chạy khi A1–A3 cho thấy cơ chế ion/kết tủa): ứng viên citric (ref), SHMP, Actos, PC2506C; nền = slurry thực ở pH/buffer hiện hành và filtrate slurry đã dùng. Liều dựa trên **D_sat (mg/g abrasive)** và **tỷ lệ mol so với ion đo ở A2**, không đặt nồng độ tùy ý. Response: turbidity, PSD, pH drift, filterability, độ ổn định theo thời gian. **H2O2 không đưa vào screening** vì không có cơ chế với SiO2/glass; chỉ kiểm tra H2O2 tồn dư từ carrier ngâm H2O2 [K/H] | Chọn 1–2 ứng viên cho test máy kiểu A-B-A | Kết quả A1–A4 | [K] PAA ở pH 2–4 phần lớn proton hóa → hiệu quả có thể thấp; [E] |
 
 ## B. TOP 5 IMMEDIATE ACTIONS — TOPIC B
-1. **Chốt recipe đo ExDO/Dub off (Microxam) và phương pháp đo stock removal (FPSR)** — FPSR đã xác định là FP stock removal (µm), ExDO là Ex OD Dub-off (nm); còn thiếu định nghĩa hình học và cách tính SR.
-2. **Gage R&R cho ExDO/DO** — nếu %GRR cao, ưu tiên cải thiện đo trước DOE.
-3. **Phân tích per-batch ExDO vs FPSR** (`Sum HPG1.xlsm`, `Tendency ExDO.xlsx`): mixed model, mediation slurry life → SR → ExDO, điểm gãy slurry #20; kiểm chứng cửa sổ 0.70–0.85 µm bằng tolerance interval.
-4. **Lặp test "600 kg + time bù giữ SR" trên ≥ 3 MC** (TOST) để xác nhận FPSR là driver; dùng các mức đã chạy an toàn (600–650 kg, 4.5–5.5 min).
-5. **Phase 2 – ski-jump cuối đời slurry:** mở rộng slurry refresh 4.5 L @#15 lên ≥ 3 MC, đo ion Ba/Ca/Mg, SO4²⁻, PSD theo slurry life, SEM/EDX pad.
+| # | Action | Mục đích / quyết định đầu ra | Cần gì | Mức bằng chứng hiện tại |
+|---|---|---|---|---|
+| B1 | **Chốt định nghĩa đo + Gage R&R:** lấy recipe Microxam của ExDO/Dub off/ROR (bán kính tham chiếu, fit, đơn vị) và cách tính stock removal (FPSR). Chạy Gage R&R cho ExDO | Biết bao nhiêu phần của Std quá trình 9–12 nm đến từ phép đo. Nếu %GRR cao thì cải thiện đo trước khi làm DOE | QA/QC, Microxam #208/#209 | [D] FPSR = FP stock removal (µm), ExDO = Ex OD Dub-off (nm) |
+| B2 | **Phân tích dữ liệu per-batch sẵn có** (`Sum HPG1.xlsm`, `Tendency ExDO.xlsx`, `Data 1 line ExDO giam weight.xlsx`): mixed model `ExDO ~ SR + slurry_life + pad_life + weight + (1\|MC)`; mediation slurry life → SR → ExDO; segmented regression quanh slurry #20; tolerance interval cho từng bin FPSR | Định lượng ExDO–FPSR; kiểm chứng cửa sổ 0.70–0.85 µm; tách hiệu ứng MC/pad | Data thô, không cần giờ máy | [D] xu hướng; [E] định lượng |
+| B3 | **Lặp test "600 kg + time bù để SR = Ref"** trên ≥ 3 MC × ≥ 1 pad life, ghép cặp MC/thời gian với Ref; đánh giá ExDO bằng **TOST/non-inferiority**. Chỉ dùng các mức đã chạy an toàn (600–650 kg, 4.5–5.5 min) | Nếu tương đương: FPSR là biến điều khiển chính, pressure không cần tối ưu riêng | 3 MC, chất lượng theo QC flow của Ins | [D] 1 MC → cần lặp lại |
+| B4 | **Theo dõi roll-out 600 kg ở slurry #1:** SPC ExDO (side A/B), Cpk theo bin slurry life/pad life; kiểm tra **Ra/Rq** so với spec (W37 ghi Test cao hơn Ref); chốt một con số SR giảm (6.6% hay 7.6%) | Xác nhận lợi ích Cpk 0.52 → 0.63 ở quy mô lớn, không phát sinh rủi ro mới | Data sản xuất | [D] |
+| B5 | **Phase 2 – ski-jump cuối đời slurry:** mở rộng slurry refresh (4.5 L, refresh @#15) từ 1 MC lên ≥ 3 MC. Song song kiểm tra bảng bù time theo slurry life hiện hành có giữ FPSR trong 0.70–0.85 µm hay không | Chọn giải pháp giữ FPSR ổn định theo slurry life: refresh slurry hoặc schedule weight/time | Kết nối A2 (slurry aging) | [D] 1 MC |
 
 ## C. DANH SÁCH DỮ LIỆU BẠN CẦN CUNG CẤP
 
@@ -141,15 +147,22 @@
 
 ## D. ĐỀ XUẤT TRÌNH TỰ TRIỂN KHAI
 
-```
-Phase 0 (Data & definition)      : A-1, A-2, A-3 | B-1, B-3              — không cần máy
-Phase 1 (Measurement & history)  : A-4           | B-2, B-4, B-5         — offline
-Phase 2 (Lab / Safety)           : A-5, A-6, A-7 | B-6                   — lab + ít giờ máy
-Phase 3 (Machine screening)      : A-8, A-9      | B-7                   — KHÔNG chạy đồng thời trên cùng máy
-Phase 4 (Optimization)           : A-10          | B-8
-Phase 5 (Validation & release)   : kết hợp: program tối ưu (B) ± phụ gia (A) → B-9, B-10
-```
-**Nguyên tắc:** không thay đổi đồng thời phụ gia và program trên cùng máy trong giai đoạn screening (confounding). Nếu cuối cùng muốn kết hợp, chạy một factorial nhỏ (additive × program) ở giai đoạn validation.
+Mỗi phase có **gate**: chỉ chuyển phase khi tiêu chí gate đạt. Không gán ngày cụ thể vì chưa có kế hoạch nguồn lực và lịch máy.
+
+| Phase | Nội dung | Topic A | Topic B | Cần máy? | Gate để sang phase sau |
+|---|---|---|---|---|---|
+| **0. Definition & data** | Thu tài liệu, định nghĩa, dữ liệu sẵn có | A1 (TDS/SDS, kết quả citric) | B1 (recipe Microxam, cách tính SR) | Không | Có định nghĩa ExDO/SR chính thức; xác nhận abrasive và thành phần slurry |
+| **1. Measurement & offline analysis** | MSA, phân tích lịch sử, bằng chứng cơ chế | A3 (SEM/EDX), A4 (MSA slurry) | B1 (Gage R&R), B2 (mixed model, cửa sổ FPSR) | Không | %GRR ExDO chấp nhận được; có mô hình ExDO–FPSR; xác định cơ chế slurry aging là ưu tiên hay không |
+| **2. Production monitoring (sampling only)** | Lấy mẫu trên dây chuyền, không đổi điều kiện | A2 (slurry aging theo slurry life) | B4 (theo dõi roll-out 600 kg) | Chỉ lấy mẫu | Xác định yếu tố slurry đi cùng điểm gãy #20; lợi ích 600 kg ổn định |
+| **3. Lab screening** | Thử phụ gia trong lab | A5 (nếu Phase 1–2 xác nhận cơ chế ion/kết tủa) | — | Không | ≥ 1 ứng viên cải thiện ổn định slurry rõ hơn σ_measurement, không có rủi ro defect/residue trong lab |
+| **4. Machine tests** | Test trên MC, **không chạy test A và B trên cùng MC cùng lúc** | Test A-B-A phụ gia, khóa program | B3 (TOST 600 kg + time bù), B5 (slurry refresh ≥ 3 MC) | Có | Đạt tiêu chí Go/No-Go (ExDO, SR/PR, HMS Wq, defect, Ra/Rq) |
+| **5. Optimization & validation** | Chọn giải pháp giữ FPSR theo slurry life; nếu cả A và B đạt thì chạy factorial nhỏ (additive × program) | Kết hợp | Schedule weight/time hoặc refresh | Có | Cpk ExDO tiến tới 1.33; validation đa MC, đa pad life |
+| **6. Release** | 4M change, cập nhật QC flow, SPC | — | — | — | Roll-out theo bậc 10% → 20% → 50% → 100% (như kế hoạch 4M hiện có) |
+
+**Nguyên tắc:**
+1. Topic B đi trước vì đã có dữ liệu và roll-out đang chạy. Topic A bắt đầu song song ở Phase 0–2 vì không tốn giờ máy.
+2. Phụ gia không thay đổi program; program không thay đổi slurry khi screening, để tránh confounding.
+3. Mọi mức test đều lấy từ điều kiện đã chạy an toàn hoặc từ D_sat/ion đo được; mức mới cần safe limits từ maintenance/maker.
 
 ## E. CÁC RỦI RO KỸ THUẬT CẦN KIỂM SOÁT
 
