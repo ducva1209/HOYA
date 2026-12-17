@@ -50,6 +50,9 @@ Quy tắc độc lập & trao đổi chéo:
 | D18 | W40 FP – New circulation slurry concept (update 2MC) | pptx | Tuần hoàn liên tục qua filter 1 / 0.1 µm | **Common** | ✅ |
 | D19 | New technology to up FP polishing rate | pptx | (connector trả về rỗng – có thể toàn ảnh) | Common (tạm) | ⚠️ Không có text |
 
+| D20 | 20250701 HPG1 condition (15,11) – folder `1dBOiceLMrabQqmQv4tiBtmd6dBrjOlkI` | xlsx | **Điều kiện HPG1 chuẩn (Ref)** RS-F V1 Hamai: 650/170 kg, 2/−3, P7/P8, slurry recipe, filter, dressing | **Common** (Ref cho cả 2 session) | ✅ Đã đọc – có mâu thuẫn P7/P8 cần xác nhận |
+| D21 | 20250605 HPG1 condition – cùng folder | xlsx | Repolish P3, bảng P-time theo pad life/loại | Common | ✅ Đã đọc |
+
 Chi tiết trích xuất: [`docs/kb/Drive_1RSz_Document_Digest.md`](kb/Drive_1RSz_Document_Digest.md).
 Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `docs/02_RS-F_ExDO_FPSR_Report_Review.md`, `docs/S1_Additive_SiO2_FP_Slurry.md`, `docs/input/RS-F_New_Polishing_program_v20.pptx`.
 
@@ -67,7 +70,7 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 |---|---|---|
 | Documents reviewed | Round 0: D01–D12 + D18 đã trích xuất (Master); chờ Session 01 phân tích | Round 0: D13, D14, D18 trích xuất; D15–D17 chưa truy cập; chờ Session 02 phân tích |
 | Key findings | *Chưa tổng hợp – chờ báo cáo round 1* | *Chưa tổng hợp – chờ báo cáo round 1* |
-| Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref program chưa thống nhất (câu hỏi Session 01) | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
+| Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref HPG1 = D20 (đã chỉ định); mâu thuẫn P7/P8 15/8 vs 15/11 trong D20 chờ xác nhận | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
 | Research gaps | *Chờ round 1* | *Chờ round 1* |
 | New research ideas | *Chờ round 1* | *Chờ round 1* |
 | Proposed experiments | *Chưa đề xuất* | *Chưa đề xuất* |
@@ -82,5 +85,5 @@ Mỗi research idea phải có: Title, Background, Mechanism, Hypothesis, Experi
 ## 6. Open items (cần người dùng)
 1. Convert sang .pptx/Google Slides: **D15 W3 (SO4→NO3), D16 W42 (NaNO3 5MC), D17 181001 (new slurry recipe)**.
 2. D19 "New technology to up FP polishing rate": gửi bản có text hoặc ảnh slide.
-3. (Từ Session 01) Program Ref chuẩn là bản trong deck v20 (550 kg, 4/15) hay file 13.Aug.2026 (650/170 kg)?
+3. ~~Program Ref chuẩn?~~ → Người dùng chỉ định Ref HPG1 = D20/D21 (`docs/kb/HPG1_Ref_Condition.md`). Còn chờ xác nhận: speed P7/P8 (header vs program mâu thuẫn), PC2508C-X3 vs PC2506C, pH 2 vs 2–4.
 4. D12: xác nhận bảng nào là Current / New ở bước 8 (8/10 vs 4/8).
