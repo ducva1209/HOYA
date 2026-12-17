@@ -51,7 +51,7 @@
 | 10 | 55 | 0:01 | 100 | 0/0 | 0/0 |
 | 11 | 30 | 0:00 | 100 | 0/0 | 0/0 |
 
-- P-time theo slurry life ("Time mài gốc", tất cả pad life):
+- Thời gian M code 50 theo slurry life ("Time mài gốc", tất cả pad life; xem đính chính §5 và bảng hiện hành §6):
   - Slurry 1: 6.5 min; slurry 2–6: 6; slurry 7–11: 6.5; slurry 12–19: 7; slurry 20–24: 7.5; slurry 25–30: 8.
   - Trung bình 7.02 min.
 - Bảng Test (trong cả D20 và D21):
@@ -89,4 +89,25 @@
 2. **Additive:** file này ghi **PC2508C-X3**, còn `docs/01_RS-F_Data_Review.md` ghi **PC2506C 0.5% (N105Z)**. Hai mã này có phải hai chất khác nhau không?
 3. **pH:** file này chỉnh về **pH 2**, còn dữ liệu RS-F trước đó ghi pH 2–4. Giải pháp dùng cho HPG1 là pH 2?
 4. **Liên quan câu hỏi Ref của Session 01:** file chuẩn ghi 650 kg main / 170 kg sub, Revo/Rota 2/−3. Điều này khớp với nhóm "file 13.Aug.2026 (650/170 kg)", không khớp với deck v20 (550 kg). Deck v20 nên được xem là điều kiện test, không phải Ref?
-- **"Time mài gốc"** (bảng P-time theo slurry life, trung bình 7.02 min) = **thời gian toàn bộ program** (người dùng xác nhận 2026-12-17), không chỉ main step code 50.
+- ~~"Time mài gốc" = thời gian toàn bộ program~~ (ghi nhầm, commit 028f083). **Đính chính (người dùng xác nhận 2026-12-17): "Time mài gốc" = CHỈ thời gian main step M code 50.** Tổng program = code 50 + các step cố định (2:49 theo D20).
+
+## 6. Program & time table HPG1 hiện tại (ảnh người dùng gửi 2026-12-17) – Ref hiện hành
+- Nguồn: ảnh chụp bảng program + "Mass HPG1" do người dùng gửi; ưu tiên hơn D20 khi khác nhau. Không sửa D20/D21 gốc.
+- Program:
+  - P1/P2: step 03–07 = 15/11 (khác D20: step 03 ở D20 là 15/8); step 08 = 100 kg 8/10.
+  - P3: step 03–07 = 15/8; step 08 = 8/10.
+  - Chung: 01 0:10 100 kg Revo/Rota 2/−3; 04 code 00 0:10 650 kg; 05 code 50 650 kg (thời gian theo bảng); 06 code 32 2:00 650 kg; 07 code 09 0:10 170 kg; 08 code 11 0:04 100 kg.
+- Bảng thời gian code 50 (min) theo pad life × slurry life:
+
+  | Slurry | ≤20 h | 20–40 h | >40 h |
+  |---|---|---|---|
+  | 1 | 4.5 | 4.5 | 4.5 |
+  | 2–6 | 6 | 5.5 | 6.5 |
+  | 7–11 | 6.5 | 6 | 7 |
+  | 12–19 | 7 | 6.5 | 7.5 |
+  | 20–24 | 7.5 | 7 | 8 |
+  | 25–30 | 8 | 7.5 | 8.5 |
+  | Trung bình | 6.95 | 6.47 | 7.43 |
+
+- Khác D20 (một bảng chung 6.5/6/6.5/7/7.5/8, TB 7.02) và khác cột thứ ba của D21 (TB 5.5). Chưa rõ thời điểm chuyển từ D20 sang bảng này.
+- Còn mở: mốc 3.5 / 4.5 / 5.5 min trong `docs/02` §3.4 là code 50 hay tổng program (câu hỏi của Session 01).

@@ -75,7 +75,7 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 | New research ideas | P1 offline: mediation qua SR, SectorMax OD theo pad life, side A/B removal; P2 tách A×B 2×2; P3 Revo/Rota, multi-step (đề xuất – chưa duyệt) | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
 | Proposed experiments | Phase A offline: P1-1 (trên dữ liệu HPG1), P1-3; Phase C: P2-1 (HPG1, sau safe check) | Phase A: R1 lấy mẫu HPG1; Phase B: R2 lab, R3 lab (gate) |
 | Priority | (Master đề xuất cho HPG1) P1-1 P1, P1-3 P1, P1-2 P2, P2-1 P2 | (Master đề xuất cho HPG1) R1 P1, R2 P1 (lab), R3 P2, R4 P3, R5 P3 |
-| Research status | 🟢 Round 2 đã push (`docs/S01_Round2_HPG1.md` @ 8cc627a, đã cập nhật theo "Time mài gốc = toàn bộ program") | 🟢 Round 2 xong (`docs/S02_Round2_HPG1.md` @ c0f7a43): protocol R1 (lọc offline theo life, tiêu chí BaSO4 ≥ 3/4), R2 lab (A0–A3 tách nhiệt vs dispersion), PR_rel theo bin từ P-time D20 [suy diễn] |
+| Research status | 🟢 Round 2 đã push (`docs/S01_Round2_HPG1.md` @ 2924602, "Time mài gốc = chỉ M code 50"; thay 8cc627a) | 🟢 Round 2 xong (`docs/S02_Round2_HPG1.md` @ c0f7a43): protocol R1 (lọc offline theo life, tiêu chí BaSO4 ≥ 3/4), R2 lab (A0–A3 tách nhiệt vs dispersion), PR_rel theo bin từ P-time D20 [suy diễn] |
 
 ## 5. Mẫu tổng hợp cuối mỗi round
 1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
@@ -117,7 +117,7 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
   - Khác nhau về thành phần kính (GD7S chưa có dữ liệu thành phần), additive nền PC2508C-X3 (GD7S có hay không: chưa xác nhận), P-time và độ nhạy ExDO.
   - Kết quả lab chỉ dùng chung khi Ref giống nhau. Kết quả trên máy không chuyển giữa các item.
 8. ~~Item mục tiêu?~~ → **HPG1** (người dùng chốt 2026-12-17). Tổng hợp Round 1: `docs/R1_Round1_Master_Synthesis.md`.
-9. (Session 02 Round 2) ~~"Time mài gốc" gồm step nào?~~ → **Toàn bộ program** (người dùng 2026-12-17; tương ứng giả định G2 của Session 01). Còn mở: T_ref cho lab ultrasonic (17 °C tank "VB" hay 23.5 °C)? TDS PC2508C-X3 (có chứa sulfonate không → ảnh hưởng tiêu chí S trong EDX)? 10 thông số thiết bị ultrasonic D13 (W, kHz, kiểu, vị trí, chế độ, vật liệu, item…).
+9. (Session 02 Round 2) ~~"Time mài gốc" gồm step nào?~~ → ~~Toàn bộ program~~ → **CHỈ M code 50** (người dùng đính chính 2026-12-17; Session 01 commit 2924602). Còn mở: mốc 3.5/4.5/5.5 min ở `docs/02` §3.4 là code 50 hay tổng program? Còn mở: T_ref cho lab ultrasonic (17 °C tank "VB" hay 23.5 °C)? TDS PC2508C-X3 (có chứa sulfonate không → ảnh hưởng tiêu chí S trong EDX)? 10 thông số thiết bị ultrasonic D13 (W, kHz, kiểu, vị trí, chế độ, vật liệu, item…).
 10. ~~"H10-GG597B" có phải GO597B (HPG1)?~~ → **Không** (người dùng 2026-12-17). Background HLAO của deck v20 **không** phải dữ liệu HPG1.
 11. (Session 01 Round 2) Cần export **Sum HPG1.xlsm** (32 MB) sang CSV, có SR theo batch, để làm P1-1. Cần quy ước side A/B ↔ upper/lower khi đo Microxam để làm P1-3.
 
@@ -127,7 +127,15 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
 - **Thời gian các step cố định trong D20:**
   - tổng 169 s (2:49 ≈ 2.82 min);
   - trong đó ở 650 kg là 130 s (2:10; step 04 + code 32).
-- **Code 50 theo bin slurry life:** 3:41 / 3:11 / 3:41 / 4:11 / 4:41 / 5:11. Cách tính = P-time D20 − 2:49.
+- ⚠️ **Đính chính 2026-12-17:** "Time mài gốc" = chỉ M code 50 (không phải toàn bộ program). Dòng "code 50 = P-time − 2:49" và kịch bản A/C bên dưới dựa trên định nghĩa cũ → **superseded**, giữ lại để truy vết.
+  - Code 50 (D20) = 6.5 / 6 / 6.5 / 7 / 7.5 / 8 min; tổng program = code 50 + 2:49; thời gian ở 650 kg = code 50 + 2:10.
+  - Session 01 (2924602): PR_rel trên thời gian 650 kg = 0.94 / 1.00 / 0.94 / 0.89 / 0.84 / 0.80 [Hypothesis]. Session 02: PR_rel trên code 50 = 0.92 / 1 / 0.92 / 0.86 / 0.80 / 0.75 [Hypothesis].
+  - Bảng code 50 hiện hành theo 3 tier pad life: `docs/kb/HPG1_Ref_Condition.md` §6 → phép bù phải tính lại theo từng tier.
+- **PR_rel đo thực tế (raw `Sum_HPG1_V7.xlsm`, sheet P.rate, nhóm "1.Ref / a.Original", không push file raw):**
+  - Đã kiểm tra trên các dòng mẫu: P.rate = FP SR / "Polishing time" (vd 1.1/8.633 = 0.1274). "Polishing time" ≈ bảng code 50 (4.55 ≈ 4.5 ở slurry 1) → P.rate là SR tổng chia thời gian code 50, nên không phải PR thuần của code 50.
+  - Chuẩn hóa về bin 2–6 (bin 1 / 2–6 / 7–11 / 12–19 / 20–24 / 25–30): ≤20 h 1.15/1/0.88/0.83/0.78/0.74; 20–40 h 1.17/1/0.90/0.82/0.80/0.71; >40 h 1.22/1/0.93/0.87/0.83/0.74.
+  - Giới hạn: 1 MC (2PL-254); 20260701–20261113; SR độ phân giải 0.1 µm; đếm theo slip (không theo batch); SR trung bình 0.85–0.96 µm (> target 0.8). Chưa kiểm định thống kê.
+- *(Superseded)* **Code 50 theo bin slurry life:** 3:41 / 3:11 / 3:41 / 4:11 / 4:41 / 5:11. Cách tính = P-time D20 − 2:49.
 - **PR_rel (mốc = bin slurry 2–6):** chỉ là ước lượng; mọi kịch bản đều giả định SR đạt target ở mọi bin, nhưng W37 cho thấy cuối life SR không đạt → suy giảm thật có thể lớn hơn.
 
   | Kịch bản | Giả định | PR_rel 6 bin |
