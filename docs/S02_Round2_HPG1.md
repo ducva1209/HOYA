@@ -365,8 +365,63 @@ Nếu bảng code 50 bù **đúng** sự suy giảm PR để giữ SR không đ�
 
 ### 8.6 Lưu ý về repo
 - Repo `ducva1209/hoya` hiện **public** (kiểm tra qua GitHub API ngày 2026-12-17). Theo yêu cầu của Master, Session 02 **không push** thêm cho đến khi người dùng quyết định visibility.
-- Commit này chỉ nằm local trên branch `claude/session1-additive`.
+- Cập nhật: người dùng cho phép push kết quả tổng hợp lên repo public (2026-12-17). Không commit raw file, worker ID hay dữ liệu cấp slip.
 
 ### 8.7 Ghi chú bổ sung
 - Người dùng xác nhận qua Master (2026-12-17): các mốc 3.5 / 4.5 / 5.5 min trong `02` §3.4 là **thời gian code 50**.
 - ⇒ Các so sánh weight/time của Phase 1 (slurry #1) dùng cùng hệ thời gian với bảng code 50 ở §8.2. Ví dụ: hướng 2 (4.5 → 3.5 min) là giảm code 50 khoảng 22% [CF – phép chia số liệu `02`].
+
+---
+
+## 9. Addendum — Phát biểu lại mục tiêu additive HPG1 sau kết quả W50 của Session 01
+
+### 9.1 Dữ kiện mới (S01, qua Master; S01 gắn nhãn [Hypothesis]; báo cáo S01 chưa push)
+- **12 MC, 650 → 600 kg:**
+  - FPSR −0.034 µm [−0.050; −0.017];
+  - ExDO +0.43 nm [−0.20; +1.06], không có ý nghĩa thống kê.
+  - Ở mức disk, ExDO gần như không đổi theo FPSR (độ dốc +0.5 nm/µm).
+- **Phase 3 (4 MC, pad < 50 h), slurry #20–30, thêm 1.5 min code 50:**
+  - FPSR 0.861 → 1.005 µm, nhưng ExDO vẫn **giảm** 14.18 → 10.43 nm;
+  - NG LSL 1.34 → 3.66%;
+  - cùng kỳ, các MC khác có ExDO 12.33 nm.
+  - ⇒ Thêm thời gian **không** chữa được ski-jump cuối life. ExDO cuối life có thành phần **shape** không đi qua FPSR.
+- Phù hợp với §8.4 (3): bảng code 50 đã bù gần đủ SR, nhưng ExDO vẫn giảm sau #20.
+
+### 9.2 Mục tiêu additive HPG1 (phát biểu lại, đề xuất; program khóa ở Ref §8.2)
+| # | Biến đầu ra | Vai trò | Cơ sở |
+|---|---|---|---|
+| Y1 | **ExDO ở slurry #20–30**: trung bình, Std, **NG LSL (ski-jump)**; phân tầng theo pad life | **Mục tiêu chính** (superiority) | Program không sửa được (S01 Phase 3); slurry là factor chính trong simulation W37 (`02` §3.3) |
+| Y2 | **PR tuyệt đối theo bin** và **tổng thời gian code 50 trên một life** | Mục tiêu chính thứ hai (capacity) | PR giảm ~26–29% (§8.3), được bù bằng +33% thời gian |
+| Y3 | AOI map risky, OSA, NW/MW, Ra/Rq, HMS/SectorMax OD | Non-inferiority (hoặc cải thiện) | D13, D18; taxonomy Round 1 §9.3 |
+| Y4 | ExDO ở slurry #1–19 | Non-inferiority | Không làm xấu phần đầu life |
+| Y5 | LPC, pH drift, filterability 0.1 / 0.04 µm | Điều kiện kèm | S1 §9.5 |
+
+Margin Go/No-Go do PE manager chốt (S1 §10.5). Session 02 không đặt số.
+
+### 9.3 Cơ chế slurry-side khả dĩ gây "shape" cuối life — giả thuyết có nguồn
+> Phần "pad/áp lực → edge profile" thuộc Session 01. Session 02 chỉ nêu phía slurry làm thay đổi trạng thái pad hoặc môi trường tiếp xúc.
+
+| ID | Giả thuyết | Chuỗi cơ chế | Nguồn hỗ trợ | Mức | Cách phân biệt |
+|---|---|---|---|---|---|
+| SH-1 | **Pad clogging do pha rắn tích lũy** (BaSO4 và/hoặc silica aggregate) | Ba/Ca/Mg leach + SO4 (Na2SO4, H2SO4 refill) → kết tủa, và/hoặc aggregate 0.1–1 µm → kẹt pore pad → bề mặt/độ nén pad đổi theo life → phân bố áp lực gần mép đổi (phần sau: S01) | W37 (`02` §3.9, giả thuyết HOYA); D14 Summary (acid-side elution → gel; patent, không có data); D18 (filter 0.1 µm cải thiện, 1–2 MC); L7 (cation đa hóa trị mất ổn định silica, (B)) | [SH] | R1: Ba+S/aggregate trong cặn và trên pad (C5) theo life; SEM pad đầu/cuối life |
+| SH-2 | **Trạng thái slurry quyết định, pad thứ yếu**, đảo ngược được bằng slurry mới | Nếu nguyên nhân nằm trong slurry, thay slurry mới thì ExDO hồi phục | W37 simulation: slurry mới không dressing so với slurry cũ có clean/dressing → "slurry là factor chính" (`02` §3.3); refresh @#15 → ExDO variation tốt hơn, "solved ExDO drop at end-of-life" (`02` §3.8, 1 MC) | Hiện tượng: [CF – báo cáo HOYA, n nhỏ]; cơ chế: [SH] | R6 (§9.4) |
+| SH-3 | **Hóa học dung dịch thay đổi theo life** (pH drift, ionic strength) làm removal **không đồng đều theo bán kính** | Slurry đi từ lỗ cấp ra mép; tiêu thụ H⁺ và ion tích lũy tăng theo removal tích lũy, trong khi refill cố định 5 mL/batch (D20) | Chỉ suy luận cơ chế; không có dữ liệu pH theo life | [SH yếu] | pH/conductivity theo life (R1 aliquot A) ghép với ExDO |
+| SH-4 | **Màng slurry/ma sát thay đổi** theo life | Hạt lớn/debris/viscosity đổi độ dày màng slurry ở mép | D11 (giả thuyết màng mỏng → dính joban; GD7S); D13/D18 ghi viscosity Δ ⇒ ít ủng hộ | [SH yếu] | Viscosity/LPC theo life (R1); log torque máy nếu có |
+
+**Nhận định:** SH-1 và SH-2 có hỗ trợ trực tiếp nhất. SH-2 là **điều kiện cần** để additive có ý nghĩa với Y1: nếu ski-jump cuối life chỉ do pad tích lũy và không đảo ngược được, hướng xử lý là dressing/pad (S01), không phải additive.
+
+### 9.4 Thí nghiệm phân biệt (khung; không có thông số mới)
+- **R6 – Slurry swap tại #20 (Data-backed, P1, cần giờ máy, phối hợp S01):**
+  - Cùng MC, cùng pad (pad < 50 h, khớp Phase 3), khi đến slurry #20:
+    - nhánh A: tiếp tục slurry cũ đến #30;
+    - nhánh B: thay slurry mới (đúng công thức Ref, có PC2508C-X3), chạy bảng code 50 Ref theo đúng số batch.
+  - Crossover giữa MC. Đo Y1, Y2 và lấy mẫu R1.
+  - B hồi phục ExDO → SH-2 đúng → mục tiêu additive cho Y1 hợp lệ.
+  - Đây là mở rộng có kiểm soát của refresh @#15 (`02` §3.8, 1 MC). Chỉ dùng thao tác đã chạy (thay slurry mới).
+- **R1** (§1) cung cấp dấu hiệu cơ chế cho SH-1, SH-3, SH-4 tại #20–30.
+- **Gate:** chỉ chuyển sang lab screening additive cho Y1 khi R6 hoặc R1 cho thấy thành phần slurry-side đảo ngược được.
+
+### 9.5 Cross-topic → Session 01
+1. R6 cần giờ máy và trùng vùng với Phase 3 của S01 → đề nghị xếp lịch chung, không chạy song song trên cùng MC.
+2. Đề nghị S01 cung cấp ExDO theo bin slurry life của **cùng MC 2PL-254** (giai đoạn P.rate §8.3), để ghép PR và ExDO.
+3. Phần "pad state → áp lực → edge" của SH-1 thuộc S01. S02 chỉ cung cấp bằng chứng pha rắn/pad clogging (R1, C5).
