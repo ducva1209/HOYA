@@ -89,3 +89,4 @@
 2. **Additive:** file này ghi **PC2508C-X3**, còn `docs/01_RS-F_Data_Review.md` ghi **PC2506C 0.5% (N105Z)**. Hai mã này có phải hai chất khác nhau không?
 3. **pH:** file này chỉnh về **pH 2**, còn dữ liệu RS-F trước đó ghi pH 2–4. Giải pháp dùng cho HPG1 là pH 2?
 4. **Liên quan câu hỏi Ref của Session 01:** file chuẩn ghi 650 kg main / 170 kg sub, Revo/Rota 2/−3. Điều này khớp với nhóm "file 13.Aug.2026 (650/170 kg)", không khớp với deck v20 (550 kg). Deck v20 nên được xem là điều kiện test, không phải Ref?
+- **"Time mài gốc"** (bảng P-time theo slurry life, trung bình 7.02 min) = **thời gian toàn bộ program** (người dùng xác nhận 2026-12-17), không chỉ main step code 50.

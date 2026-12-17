@@ -117,7 +117,7 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
   - Khác nhau về thành phần kính (GD7S chưa có dữ liệu thành phần), additive nền PC2508C-X3 (GD7S có hay không: chưa xác nhận), P-time và độ nhạy ExDO.
   - Kết quả lab chỉ dùng chung khi Ref giống nhau. Kết quả trên máy không chuyển giữa các item.
 8. ~~Item mục tiêu?~~ → **HPG1** (người dùng chốt 2026-12-17). Tổng hợp Round 1: `docs/R1_Round1_Master_Synthesis.md`.
-9. (Session 02 Round 2) "Time mài gốc" trong D20 gồm những step nào? T_ref cho lab ultrasonic (17 °C tank "VB" hay 23.5 °C)? TDS PC2508C-X3 (có chứa sulfonate không → ảnh hưởng tiêu chí S trong EDX)? 10 thông số thiết bị ultrasonic D13 (W, kHz, kiểu, vị trí, chế độ, vật liệu, item…).
+9. (Session 02 Round 2) ~~"Time mài gốc" gồm step nào?~~ → **Toàn bộ program** (người dùng 2026-12-17; tương ứng giả định G2 của Session 01). Còn mở: T_ref cho lab ultrasonic (17 °C tank "VB" hay 23.5 °C)? TDS PC2508C-X3 (có chứa sulfonate không → ảnh hưởng tiêu chí S trong EDX)? 10 thông số thiết bị ultrasonic D13 (W, kHz, kiểu, vị trí, chế độ, vật liệu, item…).
 10. ~~"H10-GG597B" có phải GO597B (HPG1)?~~ → **Không** (người dùng 2026-12-17). Background HLAO của deck v20 **không** phải dữ liệu HPG1.
 11. (Session 01 Round 2) Cần export **Sum HPG1.xlsm** (32 MB) sang CSV, có SR theo batch, để làm P1-1. Cần quy ước side A/B ↔ upper/lower khi đo Microxam để làm P1-3.
 
