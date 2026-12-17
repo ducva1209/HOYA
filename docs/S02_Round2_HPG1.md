@@ -366,3 +366,7 @@ Nếu bảng code 50 bù **đúng** sự suy giảm PR để giữ SR không đ�
 ### 8.6 Lưu ý về repo
 - Repo `ducva1209/hoya` hiện **public** (kiểm tra qua GitHub API ngày 2026-12-17). Theo yêu cầu của Master, Session 02 **không push** thêm cho đến khi người dùng quyết định visibility.
 - Commit này chỉ nằm local trên branch `claude/session1-additive`.
+
+### 8.7 Ghi chú bổ sung
+- Người dùng xác nhận qua Master (2026-12-17): các mốc 3.5 / 4.5 / 5.5 min trong `02` §3.4 là **thời gian code 50**.
+- ⇒ Các so sánh weight/time của Phase 1 (slurry #1) dùng cùng hệ thời gian với bảng code 50 ở §8.2. Ví dụ: hướng 2 (4.5 → 3.5 min) là giảm code 50 khoảng 22% [CF – phép chia số liệu `02`].
