@@ -237,3 +237,7 @@ Không suy diễn nội dung từ tên file. Khi có D15 (W3 SO4→NO3), D16 (W4
 1. PC2508C-X3: TDS/SDS, chức năng; có phải cùng họ với PC2506C không. Kết quả test "GD7S + PC2508C-X3" trong D20/D21.
 2. "Circulator stop 10 s" có phải là kết quả áp dụng D18 không? Những MC nào đang chạy tuần hoàn liên tục?
 3. Slurry tank 17.0 °C (ghi "VB") có áp dụng cho V1 HPG1 không?
+
+### 8.4 Cập nhật từ Master (người dùng xác nhận)
+- Ref HPG1 speed: pad life < 40 h → 15/11; pad life > 40 h → 15/8 **[CF – người dùng xác nhận qua Master]**.
+- Hệ quả: khi phân tích hoặc thiết kế test slurry treatment (D13, D18, R1, R2, R5), **phân tầng theo pad life < 40 h / > 40 h**, vì speed đổi theo pad life và là covariate của PR, AOI và OSA. Trong machine test, ghép cặp Test/Ref trong cùng tầng pad life.
