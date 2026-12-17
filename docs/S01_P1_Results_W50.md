@@ -17,7 +17,61 @@
 
 ---
 
-## 1. Tóm tắt
+## 0. Cập nhật sau trả lời của người dùng (2026-12-17) – thay thế các điểm tương ứng ở §1–§5
+
+| Câu hỏi | Trả lời | Hệ quả |
+|---|---|---|
+| Dữ liệu 600 kg MP (12 MC) gồm slurry nào? | **Chỉ slurry #1** | Không có pha loãng. Kết quả §2 là hiệu ứng đúng ở slurry #1: FPSR −0.034 µm, **ExDO không giảm** (+0.43 nm [−0.20; +1.06]) |
+| Side A/B có cố định theo mặt trên/dưới không? | **Disk có thể bị lật ngẫu nhiên** | Side A/B không gắn với platen → **P1-3 không kiểm định được** bằng dữ liệu Microxam hiện có. Kết quả §3 không có giá trị cho giả thuyết L − U = 2·Revo. P1-3 **đóng**, trừ khi có cách đánh dấu mặt disk |
+| Bin pad "40"? | 40–49 h; 15/8 áp cho pad > 40 h | Bin 40 thuộc nhóm 15/8 (không còn cần cho P1-3) |
+| Các period P2-* / Ref-late / P3? | **Chỉ dùng Ref** (các test biến động nhiều) | Phân tích Phase 3 làm lại **chỉ trên Ref** (§0.1). So sánh Ref vs P3 ở §1 mục 3 chỉ còn là số liệu tham khảo của báo cáo W50, **không** dùng để kết luận |
+
+### 0.1 Ref-only (4 MC 246/254/255/256, 01-Aug → 14-Sep-2026): ExDO và FPSR theo slurry life [Fact]
+
+| Pad | Slurry | ExDO (nm, sheet 6.3) | N side | FPSR (µm, sheet 6.2) | N slip |
+|---|---|---|---|---|---|
+| < 50 h | #1 | 23.35 | 324 | 0.899 | 614 |
+| < 50 h | #2–5 | 20.57 | 84 | 0.917 | 1,899 |
+| < 50 h | #6–19 | 17.18 | 114 | 0.856 | 5,604 |
+| < 50 h | #20–30 | 14.18 | 224 | 0.861 | 3,686 |
+| ≥ 50 h | #1 | 25.19 | 176 | 0.811 | 218 |
+| ≥ 50 h | #2–5 | 22.55 | 14 | 0.918 | 702 |
+| ≥ 50 h | #6–19 | 20.73 | 56 | 0.900 | 1,654 |
+| ≥ 50 h | #20–30 | 19.02 | 120 | 0.890 | 1,442 |
+
+**Mô hình** (MixedLM, random intercept theo MC; đơn vị disk, chỉ disk có slurry #):
+
+| Đại lượng | Ước lượng | 95% CI | n |
+|---|---|---|---|
+| ExDO theo slurry # (nm / batch), pad < 50 h | **−0.22** | [−0.36; −0.08] | 160 disk |
+| ExDO theo slurry #, pad ≥ 50 h | +0.02 | [−0.18; +0.22] | 100 disk |
+| FPSR theo slurry # (µm / batch), mọi pad | −0.0016 | [−0.0020; −0.0012] | 15,819 slip |
+| Độ dốc slurry # của ExDO, có / không có FPSR (subset join được FPSR) | −0.14 / −0.13 | [−0.33; +0.05] / [−0.31; +0.06] | 119 disk |
+
+**Diễn giải**
+- [Fact] Trong Ref, ở pad < 50 h, ExDO giảm khoảng 9 nm từ slurry #1 đến #20–30 (23.35 → 14.18), trong khi FPSR chỉ thay đổi 0.899 → 0.861 µm (−4%). Bảng thời gian code 50 đã bù gần đủ để giữ FPSR, khớp với S02.
+- [Hypothesis] Mức FPSR giảm này quá nhỏ để giải thích ~9 nm ExDO. Ngay cả khi dùng hệ số thô từ báo cáo 4M (`02` §3.6: ~1.9 nm cho ~6–7% SR), chỉ giải thích được khoảng 1 nm. Đưa FPSR vào model cũng không làm đổi độ dốc theo slurry # (−0.13 → −0.14).
+- ⇒ **ExDO giảm theo slurry life ở Ref không đi qua FPSR.** Đây là thành phần "shape" do trạng thái slurry/pad, xuất hiện rõ ở pad < 50 h. Ở pad ≥ 50 h không thấy xu hướng này.
+- Giới hạn: 4 MC; Ref chỉ ~6 tuần; ExDO theo slurry # được lấy mẫu không đều (tập trung ở #1, #10, #20, #30); FPSR phân giải 0.1 µm.
+
+### 0.2 Kết luận P1 (bản cập nhật)
+1. **Ở slurry #1, giảm weight 650 → 600 kg không làm giảm ExDO trong dữ liệu MP 12 MC** [Fact, trước/sau theo thời gian, có điều chỉnh item]. Kết quả này khác báo cáo 4M (10 MC, −1.9 nm) → cần đối chiếu cách chọn dữ liệu của báo cáo 4M.
+2. **FPSR đo được ở mức disk không dự báo ExDO** (độ dốc ≈ 0) [Fact; có thể bị kéo về 0 do phân giải 0.1 µm].
+3. **ExDO giảm theo slurry life ở Ref độc lập với FPSR** [Fact (Ref) → Hypothesis (cơ chế)]. Hiện tượng rõ ở pad < 50 h.
+4. **P1-3 đóng:** side A/B không gắn với platen.
+
+### 0.3 Hệ quả cho các bước tiếp theo
+- Không dùng FPSR làm biến điều khiển duy nhất cho ExDO. Logic bù code 50 (Round 2 §4/§6) giữ vai trò **giữ SR/chất lượng surface**, **không** phải để giữ ExDO.
+- Đòn bẩy cho ski-jump cuối slurry life cần nhắm vào **shape**, theo hai hướng:
+  - (a) Program cuối chu kỳ (yếu tố A – sub step, áp lực), đặc biệt ở pad < 50 h và slurry #20–30.
+  - (b) Trạng thái slurry/pad (S02: refresh, circulation, cơ chế clogging).
+  
+  ⇒ **P2-1 (yếu tố A) được giữ, phạm vi thu hẹp về slurry #20–30, pad < 50 h.** Vẫn cần safe check S1–S8 trước khi chạy.
+- Cần thêm dữ liệu Ref dài hơn (nhiều tháng, nhiều MC), với ExDO theo **mọi** slurry #, để xác nhận độ dốc −0.22 nm/batch và tương tác với pad life.
+
+---
+
+## 1. Tóm tắt (bản gốc, trước khi có trả lời – xem §0 cho các điểm đã thay đổi)
 
 1. **P1-1: giảm weight 650 → 600 kg (12 MC) – không thấy ExDO giảm** [Fact]. Đây là trên dữ liệu MP, đơn vị disk, có điều chỉnh item và MC.
    - FPSR: −0.034 µm [−0.050; −0.017].
