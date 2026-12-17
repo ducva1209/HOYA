@@ -599,5 +599,5 @@ Xem Part 13: (1) TDS/SDS; (2) slurry aging + ICP trên production; (3) SEM/EDX p
 
 ---
 
-**SESSION 1 COMPLETED.
-READY TO START SESSION 2.**
+**SESSION 1 v1 COMPLETED — xem báo cáo cuối `S1_Final_HPG1_Additive_Report.md`.**
+(Session 2 chạy riêng.)
