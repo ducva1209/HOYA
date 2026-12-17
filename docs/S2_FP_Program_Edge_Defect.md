@@ -17,6 +17,12 @@ Viết tắt nguồn: **DK#** = slide # của deck v20; **02**, **01**, **B**, *
 
 ## 1. Xác nhận phạm vi Session 2
 
+> **Cập nhật 2026-12-17 (người dùng chốt):**
+> - Item mục tiêu của Session 2 = **HPG1**.
+> - Ref program = **D20** `20250701 HPG1 condition (15,11).xlsx`: RS-F V1 Hamai; 650 kg main → M32 650 kg 2:00 → M09 170 kg → code 11 100 kg 8/10; Revo/Rota 2/−3; speed 15/11 khi pad < 40 h, 15/8 khi pad > 40 h. Trích xuất: `docs/kb/HPG1_Ref_Condition.md` (branch Master).
+> - Deck v20 / Cond 1–4 là dữ liệu **H10-GD7S tại HLAO** (Ref riêng R1 = 550 kg, 4/15) → chỉ dùng làm bằng chứng tham khảo khác item.
+> - Các mục M1, M2 ở §3.1 đã được trả lời theo hướng này. Chi tiết: `S01_Round1_FP_Program.md` §0.
+
 ### 1.1 Chủ đề và mục tiêu
 | Hạng mục | Nội dung | Nguồn / mức |
 |---|---|---|

@@ -307,7 +307,10 @@ Ký hiệu: ↑/↓ = thay đổi so với Ref của báo cáo đó; O/Δ/X/◊ 
 
 ## 5. Tóm tắt điểm cần người dùng xác nhận (bổ sung cho `S2` §3.1)
 1. ~~Ref program~~ → đã chốt: **D20 (HPG1)**. Còn mở:
-   - Session 2 tối ưu cho **HPG1** (Ref D20) hay **H10-GD7S HLAO** (deck v20, Ref R1)? Hai item có Ref program khác nhau.
+   - ~~Session 2 tối ưu cho HPG1 hay H10-GD7S HLAO?~~ → **Người dùng chốt (2026-12-17): HPG1, Ref D20.**
+     - Deck v20 (GD7S, Ref R1) và D06–D11 (GD7S) chỉ được dùng làm bằng chứng tham khảo **khác item**.
+     - P2-1 thiết kế theo nhánh HPG1, với A0/B0 lấy từ D20.
+     - Cond 4 chưa từng chạy trên HPG1 → cần safe check trước.
    - HLAO thuộc V1 hay V2?
    - Ranh giới đúng tại 40 h.
 2. Nguồn số liệu DK6 (ExDO NG 43.82% → 10.49%, Dub off Std 10.72 → 6.80, GG597B-L1P): test **FP** sub step hay **PP** sub step (D06) đo tại FP?
