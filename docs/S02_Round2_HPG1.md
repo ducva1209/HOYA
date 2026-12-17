@@ -1,0 +1,240 @@
+# Round 2 — Additive Slurry FP, item HPG1 (Session 02; branch `claude/session1-additive`)
+
+> Ngày 2026-12-17. **Item mục tiêu: HPG1** (người dùng chốt qua Master).
+> Baseline = Ref D20 (`docs/kb/HPG1_Ref_Condition.md`):
+> - SIH-18PH 19%; citric 0.65% + Na3PO4 0.65%; Na2SO4 10% dùng 0.50%; **PC2508C-X3 15 mL/tank 9 kg** (đang dùng, người dùng xác nhận);
+> - pH 2 (H2SO4 5%; refill 5 mL/batch); life 30 B (9 L); flow 1.6 ± 0.3 L/min;
+> - filter tại máy inlet 1 µm (1000 batch) / outlet 0.1 µm (4000 batch); "circulator stop 10 s";
+> - speed pad < 40 h 15/11, > 40 h 15/8.
+>
+> Chỉ hệ SiO2. Polishing program **khóa**. Không tạo số liệu. Không đặt nồng độ, năng lượng hay mức thông số mới. Mọi lượng chưa có nguồn ghi là **"theo SOP lab / cần xác nhận"**.
+> Nhãn: **[CF]** CONFIRMED FINDING · **[SH]** SCIENTIFICALLY SUPPORTED HYPOTHESIS · **[EV]** EXPERIMENTAL VALIDATION REQUIRED.
+> Ưu tiên theo đề xuất của Master: R1 P1; R2 P1 (lab); R3 P2 (gate); R4 P3 cho HPG1 (pH 2); R5 P3.
+
+---
+
+## 0. Tóm tắt
+1. **R1 không dùng được filter outlet 0.1 µm của máy làm mẫu theo slurry life.** Filter đó thay mỗi 4000 batch, tức tích lũy hơn 100 slurry life [CF – D20]. Cặn trên đó chỉ cho thành phần **tích phân**.
+   - Mẫu theo slurry life phải lấy bằng **lọc offline** một thể tích slurry tại mỗi điểm #1…#30 qua màng 0.1 µm ở lab.
+   - "Ref" của R1 là **trục slurry life trong chính điều kiện D20** (#0 slurry tươi → #30), kèm các đối chứng: blank slurry tươi (có PC2508C-X3), blank nước rửa, và item không chứa Ba (nếu xác nhận được thành phần glass).
+2. **Tiêu chí BaSO4** gồm 4 điều kiện, cần ≥ 3/4:
+   - (i) Ba và S đồng vị trí trên cùng hạt sau khi rửa bỏ sulfate tan;
+   - (ii) hình thái tinh thể, không phải cầu silica;
+   - (iii) Ba trong cặn tăng theo slurry life;
+   - (iv) tích hoạt độ ion {Ba²⁺}{SO4²⁻} của dịch lọc đạt hoặc vượt Ksp(BaSO4).
+   - XRD barite nếu đủ khối lượng cặn là xác nhận độc lập.
+   - **Tiêu chí aggregation silica:** cặn chủ yếu Si/O, hình cầu dính kết, LPC/PSD tail tăng theo life, không có Ba đồng vị trí.
+3. **Bẫy cần tránh:** PC2508C-X3 chưa có TDS. Nếu đây là polymer chứa sulfonate thì **S trong EDX không đặc hiệu cho BaSO4** ⇒ bắt buộc có blank slurry tươi chứa PC2508C-X3.
+4. **R2 lab** có 4 arm:
+   - Ref;
+   - US mức 6 có làm mát giữ nhiệt độ;
+   - US mức 6 không làm mát (lặp lại D13);
+   - **gia nhiệt không US** đến đúng nhiệt độ mà arm "US không làm mát" đạt được.
+   - Bù nước theo **khối lượng**, xác nhận bằng % solid. Cần 10 thông tin thiết bị (§2.5) trước khi chạy.
+5. **PR theo slurry life cho HPG1:**
+   - Nguồn duy nhất có số theo bin là bảng **P-time theo slurry life trong D20** (6.5 / 6 / 6.5 / 7 / 7.5 / 8 min).
+   - Chỉ số PR tương đối suy ra từ bảng này **chỉ hợp lệ** nếu SR được giữ không đổi và P-time là thời gian polish chính. Cả hai điều kiện chưa được xác nhận, và W37 cho thấy SR **không** giữ được ở cuối life.
+   - ⇒ Bảng §3 là **đầu vào tạm** cho Session 01. Cần raw SR/P-time theo batch để thay thế.
+
+---
+
+## 1. Protocol R1 — Phân biệt silica aggregation và BaSO4/ion theo slurry life (HPG1)
+
+### 1.1 Mục tiêu và câu hỏi
+- Q1: Pha rắn 0.1–1 µm tích lũy theo slurry life của HPG1 là gì (silica aggregate, BaSO4, glass debris, khác)?
+- Q2: Ion leach (Ba, Ca, Mg, Al, Na, K, Si) và SO4²⁻ tăng như thế nào theo slurry life? Có đạt điều kiện bão hòa BaSO4 không?
+- Q3: Thay đổi slurry (Q1, Q2) có đi trước hoặc cùng lúc với điểm gãy ExDO/SR sau slurry #20 (`02` §3.2) không?
+- Đây là nghiên cứu **quan sát** (chỉ lấy mẫu, không đổi program/slurry); không tốn giờ máy.
+
+### 1.2 Thiết kế lấy mẫu
+| Hạng mục | Đề xuất | Cơ sở |
+|---|---|---|
+| Item / điều kiện | HPG1, đúng Ref D20 | Item mục tiêu |
+| Điểm slurry life | **#0** (slurry tươi đã pha, trước batch 1), **#1, 5, 10, 15, 20, 25, 30** | #1–30 theo yêu cầu Master; #0 là blank nội tại |
+| Thời điểm trong batch | Lấy **ngay sau khi batch kết thúc**, trước refill H2SO4 của batch kế tiếp; ghi thời gian | Tránh lẫn ảnh hưởng của refill; refill làm thay đổi pH và SO4 |
+| Vị trí lấy | Tank slurry tại máy (điểm lấy cố định, ghi rõ trước hay sau filter outlet) | Cần quy ước cố định; sau filter 0.1 µm thì pha rắn > 0.1 µm đã bị giữ một phần ⇒ **ưu tiên lấy trước filter (tank return)** |
+| Tầng pad life | Ít nhất 1 slurry life ở pad < 40 h và 1 ở pad > 40 h | Speed đổi theo pad life (covariate, Round 1 §8.4) |
+| Lặp lại | ≥ 2 MC × ≥ 2 slurry life mỗi tầng pad (cỡ pilot; σ chưa biết) | n cuối cùng tính lại sau pilot (S1 §8.7) |
+| Ghi kèm | MC, pad ID và pad life (h), slurry life #, P-time, SR batch, refill acid (mL), pH đo, nhiệt độ slurry, thời điểm pha, tổng thời gian dừng tuần hoàn | Aging covariate (Round 1 §9.2) |
+
+**Đối chứng (vì filter 0.1 µm đã có trong Ref):**
+| Đối chứng | Vai trò |
+|---|---|
+| C0 – Slurry #0 (tươi, đủ thành phần D20 gồm PC2508C-X3) | Nền: Si, Na, S (từ Na2SO4/H2SO4 và có thể từ PC2508C-X3), P (phosphate) có sẵn. **Mọi tín hiệu theo life so với C0** |
+| C1 – Dung dịch nền không có silica (buffer + Na2SO4 + PC2508C-X3, pH 2), lọc giống mẫu | Blank màng lọc và cặn muối khô. Phát hiện S/Na/P do muối kết tinh khi sấy |
+| C2 – Màng lọc mới chưa dùng | Blank màng (nền nguyên tố của vật liệu màng) |
+| C3 – (Tùy chọn) Item không chứa Ba, cùng hệ slurry | Đối chứng âm cho Ba. **Chỉ dùng khi có thành phần glass** của item đó (GD7S chưa có thành phần; D20 Test 2 cho thấy slurry GD7S khác HPG1 ở PC2508C-X3) |
+| C4 – (Tích phân) Cặn trên filter outlet 0.1 µm và inlet 1 µm của máy khi thay theo lịch | Thành phần tích lũy dài hạn; không phân giải theo life; có đủ khối lượng cho XRD |
+| C5 – Pad: pad mới và pad hết life (≤ 70 h) cùng MC | SEM/EDX pore clogging (giả thuyết W37) |
+
+### 1.3 Xử lý mẫu và phép đo
+Mỗi điểm lấy mẫu được chia thành các phần (aliquot) xử lý ngay:
+
+| Aliquot | Xử lý ngay tại chỗ | Phép đo | Ghi chú |
+|---|---|---|---|
+| A – Nguyên mẫu | Không xử lý; nắp kín; nhiệt độ ổn định; **không đông lạnh** (đông lạnh làm keo tụ colloidal silica [CF – kiến thức chuẩn]) | pH, conductivity (đo ngay); PSD (DLS) + **LPC > 0.5 / > 1 µm**; % solid (sấy khối lượng); turbidity | PSD/LPC đo trong khoảng thời gian cố định sau lấy mẫu, ghi lại (cùng cho mọi mẫu) |
+| B – Dịch không chứa hạt | **Tách rắn ngay**: ly tâm (điều kiện theo SOP lab) rồi lọc qua màng nhỏ nhất lab có (0.04 µm hoặc ultrafiltration) | ICP-OES/MS: Ba, Ca, Mg, Al, Na, K, Si (+ Fe, Ni, Cr nếu cần cho R2); **IC: SO4²⁻**, PO4, citrate (nếu có); **silica hòa tan** (molybdate) | Tách ngay vì leach và kết tủa vẫn tiếp diễn sau khi lấy mẫu [SH]. Silica molybdate-reactive đo sớm (đổi theo polymer hóa) |
+| C – Cặn trên màng | Lọc **thể tích V_f cố định** (ghi lại) qua màng 0.1 µm; **rửa bằng nước DI** để loại muối tan (Na2SO4, phosphate, citrate); sấy nhẹ | SEM (hình thái) + **EDX mapping** (Ba, S, Si, O, Ca, Mg, Al, Na, P); khối lượng cặn/V_f | Rửa DI không hòa tan BaSO4 (Ksp ~10⁻¹⁰ [CF]); hòa tan được Na2SO4 và phần lớn muối nền. Thể tích rửa giữ cố định cho mọi mẫu; so sánh với blank C1 |
+| D – Lưu | Giữ một phần A và B | Phân tích lại hoặc bổ sung | Ghi điều kiện lưu |
+
+**Lượng mẫu:** theo yêu cầu tối thiểu của từng phép đo trong SOP lab (ICP, IC, DLS/LPC, molybdate, SEM), nhân với số lặp phép đo, cộng dự phòng. Lấy một lần duy nhất tại mỗi điểm rồi chia aliquot.
+- Lưu ý: tổng thể tích lấy trên toàn life là một phần của 9 L slurry. Lượng lấy ra **làm giảm thể tích tuần hoàn**, nên phải được Session 01/production chấp nhận và ghi lại.
+- Nếu thể tích lấy đáng kể, đây là confounding với PR [SH]. Phương án: chỉ lấy trên MC dành cho nghiên cứu, và đánh dấu các batch này trong dữ liệu.
+
+### 1.4 Phân tích và tiêu chí quyết định
+| Bằng chứng | BaSO4 / ion | Silica aggregation | Glass debris |
+|---|---|---|---|
+| EDX cặn (sau rửa) | **Ba và S đồng vị trí** trên cùng hạt; tỷ lệ nguyên tử Ba:S gần nhau (EDX bán định lượng) | Chủ yếu Si/O; không có Ba đồng vị trí | Si/O kèm Ba/Ca/Mg/Al **phân bố cùng nhau, không có S** (thành phần glass) |
+| SEM hình thái | Tinh thể có cạnh/góc, khác hạt cầu | Cụm hạt cầu dính kết | Mảnh vỡ góc cạnh, kích thước rộng |
+| Theo slurry life | Ba (và S, sau khi trừ C0/C1) trong cặn tăng | LPC/PSD tail tăng; khối lượng cặn Si/O tăng | Khối lượng cặn tăng theo removal tích lũy |
+| Dịch lọc (aliquot B) | Ba hòa tan thấp/không tăng tương ứng với lượng leach, trong khi SO4 dư; **IAP ≥ Ksp** | Si hòa tan có thể tăng; ion không đổi tính chất | Ion tăng theo removal |
+| Xác nhận độc lập | **XRD barite** trên cặn tích phân C4 (nếu đủ khối lượng); pad C5 có Ba+S trong pore | — | — |
+
+- **Tính bão hòa:** từ Ba²⁺ (ICP) và SO4²⁻ (IC) của aliquot B, tính chỉ số bão hòa SI = log(IAP/Ksp) bằng chương trình speciation (ví dụ PHREEQC) có hệ số hoạt độ cho ionic strength cao. Thành phần nền (Na, phosphate, citrate) lấy từ đo thực tế. Không giả định số.
+- **Quy tắc kết luận (đề xuất):**
+  - **BaSO4 xác nhận:** ≥ 3/4 tiêu chí (EDX đồng vị trí, hình thái, tăng theo life, SI ≥ 0), hoặc XRD barite dương tính.
+  - **Aggregation chiếm ưu thế:** cặn Si/O tăng theo life, LPC tăng, không có Ba+S đồng vị trí.
+  - **Cả hai:** báo cáo tỷ lệ bán định lượng.
+  - Mọi kết luận ghi **[CF – HOYA HPG1]** chỉ sau khi đủ ≥ 2 MC.
+- **Liên kết với PR/ExDO:** mixed model `SR ~ marker(t) + pad_stratum + (1|MC)` cho từng marker (LPC, Ba trong cặn, SI, Si hòa tan); kiểm tra marker có đổi trước hoặc tại slurry #20 (segmented regression, `02` §5.1).
+
+### 1.5 Rủi ro và hạn chế
+- EDX bán định lượng; hạt < 0.5 µm khó phân giải ⇒ dùng mapping và nhiều trường nhìn, ghi số trường.
+- **S không đặc hiệu** nếu PC2508C-X3 chứa S ⇒ C0/C1 bắt buộc; ưu tiên TDS/SDS PC2508C-X3.
+- Ba cũng có trong glass debris ⇒ phân biệt bằng S đồng vị trí và hình thái.
+- Lấy mẫu trước filter outlet có thể chưa đại diện cho phần tiếp xúc pad. Có thể bổ sung mẫu tại điểm cấp lên joban nếu tiếp cận được.
+- EHS: chỉ lấy mẫu slurry sản xuất, **không spike Ba** (S1 §8.1).
+
+---
+
+## 2. Protocol lab R2 — Ultrasonic mức 6 có kiểm soát nhiệt độ và nước
+
+### 2.1 Mục tiêu
+Tách hiệu ứng **dispersion thật** của ultrasonic khỏi (a) tăng nhiệt độ và (b) bốc hơi (tăng % solid) đã đi kèm trong D13 (25 → 31 °C; mức 9 "slurry dry") [CF – D13].
+
+### 2.2 Vật liệu
+- **M2 (chính):** slurry HPG1 đã dùng ở slurry #20–30 theo D20 (lấy cùng đợt R1, aliquot A). Lý do: vấn đề AOI/PR nằm ở cuối life.
+- **M1:** slurry HPG1 tươi #0 (đủ thành phần D20, gồm PC2508C-X3).
+- Một lô M2 lớn được chia đều cho các arm (giảm biến động giữa mẫu).
+
+### 2.3 Các arm (mức US chỉ dùng mức 6 đã chạy trong D13; không đặt mức mới)
+| Arm | Ultrasonic | Nhiệt độ | Nước | Mục đích |
+|---|---|---|---|---|
+| A0 – Ref | Không | Giữ ở T_ref | Bù theo khối lượng | Baseline |
+| A1 – US + làm mát | Mức 6 | Giữ ở T_ref (bể ổn nhiệt/áo làm mát) | Bù theo khối lượng | **Hiệu ứng dispersion thuần** |
+| A2 – US không làm mát | Mức 6 | Tự do; ghi đường T(t) | Bù theo khối lượng | Lặp lại D13 (trừ phần bốc hơi) |
+| A3 – Gia nhiệt không US | Không | Theo **đường T(t) đo được ở A2** | Bù theo khối lượng | **Hiệu ứng nhiệt thuần** |
+| (A4 – tùy chọn) US không làm mát, không bù nước | Mức 6 | Tự do | Không bù | Ước lượng phần do bốc hơi |
+
+- **T_ref:** dùng nhiệt độ slurry thực tế tại máy theo D20 (cần xác nhận: tank 17.0 °C ghi "VB" có áp dụng V1 không; RO mixing 23.5 ± 0.5 °C). **Không tự đặt.**
+- **Bù nước theo khối lượng:** cân bình trước xử lý (m0); sau mỗi khoảng thời gian cân lại, thêm nước DI (cùng loại dùng pha slurry) đến m0, khuấy đều. Xác nhận bằng **% solid** (sấy) trước/sau: chênh lệch so với A0 phải nằm trong sai số đo (từ MSA).
+- **Thời gian/năng lượng xử lý:** quy đổi từ máy sang lab theo **năng lượng trên thể tích** (J/L) và **thời gian lưu** của slurry trong vùng sóng ở máy (§2.5). Nếu không quy đổi được, lab chỉ cho kết quả định tính.
+
+### 2.4 Phép đo và đánh giá
+| Thời điểm | 0 | trong xử lý (log liên tục T) | cuối xử lý | sau xử lý + lưu (cùng mốc S1 §8.6, đến 48 h) |
+|---|---|---|---|---|
+| T (°C) | ● | ● | ● | ● |
+| Khối lượng, % solid | ● | (cân mỗi khoảng) | ● | ● |
+| pH, conductivity | ● | | ● | ● |
+| PSD (DLS) + **LPC > 0.5 / > 1 µm** | ● | | ● | ● (để xem aggregate có tái hình thành không) |
+| Turbidity, viscosity | ● | | ● | ● |
+| Filterability 0.1 µm (và 0.04 µm nếu có) | ● | | ● | |
+| ICP Fe, Ni, Cr, Ti (+ vật liệu đầu dò) | ● | | ● | |
+| Silica hòa tan | ● | | ● | |
+
+- **Lặp lại:** ≥ 3 lần xử lý độc lập/arm; thứ tự arm ngẫu nhiên; A0 chạy mỗi ngày.
+- **Phân tích:** mixed model `Y ~ Arm × Time + (1|Run) + (1|Day)`; Dunnett so với A0.
+  - Hiệu ứng dispersion = A1 − A0.
+  - Hiệu ứng nhiệt = A3 − A0.
+  - Kiểm tra cộng tính: A2 ≈ A1 + A3 − A0.
+- **Đi tiếp lên máy** khi:
+  - A1 cải thiện LPC/PSD so với A0 có ý nghĩa và **kéo dài** đến mốc lưu phù hợp thời gian tuần hoàn;
+  - không tăng kim loại;
+  - filterability không xấu hơn.
+  - Machine test sau đó dùng paired MC/crossover (S1 Part 10), có kiểm soát nhiệt độ slurry, phân tầng pad life, và Session 01 tính bù P-time.
+
+### 2.5 Thông tin thiết bị cần (trước khi chạy)
+| # | Thông tin | Dùng để |
+|---|---|---|
+| 1 | Model/nhà sản xuất thiết bị ultrasonic D13 | Tra spec |
+| 2 | Ý nghĩa "3 / 6 / 9" (mV, V, % công suất, nấc?) và quan hệ với **công suất điện/âm (W)** | Quy đổi về đại lượng vật lý |
+| 3 | **Tần số (kHz)** | Cavitation phụ thuộc tần số |
+| 4 | Kiểu: bể (bath), đầu dò (probe/horn) hay inline flow cell | Mật độ năng lượng |
+| 5 | Vị trí lắp: tank slurry hay đường ống; thể tích vùng chịu sóng | J/L, thời gian lưu |
+| 6 | Chế độ: liên tục hay ngắt quãng; thời gian bật mỗi batch | Liều năng lượng |
+| 7 | Vật liệu đầu dò/bể tiếp xúc slurry | Chọn kim loại cần ICP |
+| 8 | Có làm mát không; nhiệt độ slurry trong D13 đo ở đâu | Diễn giải 25 → 31 °C |
+| 9 | Số batch / pad life / slurry life mỗi điều kiện trong D13; cột nhiệt độ ứng với Ref/Test nào | Đánh giá cỡ mẫu |
+| 10 | Item thực tế của D13 (HPG1 hay GD7S?) | Chuyển giao kết quả (Round 1 §9.4) |
+
+---
+
+## 3. PR theo slurry life — dữ liệu sẵn có cho HPG1 (đầu vào cho Session 01)
+
+### 3.1 Số liệu có nguồn [CF]
+| Nguồn | Nội dung | Item / process | Ghi chú |
+|---|---|---|---|
+| **D20** | P-time ("Time mài gốc", tất cả pad life): slurry 1: **6.5 min**; 2–6: **6**; 7–11: **6.5**; 12–19: **7**; 20–24: **7.5**; 25–30: **8**; trung bình **7.02** | **FP HPG1** (Ref) | Là **thời gian được đặt** để đạt target SR, không phải PR đo |
+| D21 | Bảng P-time "Mass HPG1" 3 cột (đọc được "Pad life ≤ 20h", "> 20h", cột thứ 3 không rõ); trung bình 6.95 / 6.47 / 5.5 min | FP HPG1 | Gán cột chưa rõ → **không dùng** cho tới khi xác nhận |
+| `02` §3.2 | ExDO ổn định đến slurry #20 rồi giảm nhanh; SR giảm theo slurry life | FP HPG1 (W37) | Không có số SR theo bin trong repo |
+| `02` §3.8 | Refresh slurry mới sau batch #15 (4.5 L): SR +3.9% / +5.5%; PR +4.1% | FP HPG1, 1 MC | Hiệu ứng "làm mới" slurry |
+| `02` §3.6 | Weight 650 → 600 kg (slurry 1): SR −6.1% (small test); −6.6% / −7.6% (10 MC); PR −6.7% / −7.6% | FP HPG1 | Hai báo cáo cho hai số khác nhau |
+| `02` §3.5 | SR slurry #1 cao hơn target 14.9% (điều kiện tại thời điểm báo cáo) | FP HPG1 | Không chắc còn đúng với Ref D20 |
+| D18 / D13 | Prate +5.1~8.6% (circulation) / +8.75~10.95% (ultrasonic) | FP; **item chưa xác nhận** | Chưa dùng cho HPG1 khi chưa biết item |
+
+### 3.2 Chỉ số PR tương đối **suy ra** từ D20 (không phải dữ liệu đo)
+**Điều kiện để chỉ số hợp lệ (đều chưa xác nhận):**
+- (a) SR thực tế ở mọi bin bằng target;
+- (b) "Time mài gốc" là thời gian của phần polish quyết định removal;
+- (c) phần thời gian cố định của các step khác không đổi.
+
+Khi đó PR_rel(bin) = P-time(bin ref) / P-time(bin).
+
+| Bin slurry life | P-time D20 (min) | PR_rel (ref = bin 2–6) | PR_rel (ref = slurry 1) |
+|---|---|---|---|
+| 1 | 6.5 | 0.923 | 1.000 |
+| 2–6 | 6.0 | 1.000 | 1.083 |
+| 7–11 | 6.5 | 0.923 | 1.000 |
+| 12–19 | 7.0 | 0.857 | 0.929 |
+| 20–24 | 7.5 | 0.800 | 0.867 |
+| 25–30 | 8.0 | 0.750 | 0.813 |
+
+**Diễn giải và hạn chế:**
+1. Đây chỉ là phép chia số liệu D20, **không phải PR đo**. W37 cho thấy SR **giảm** cuối life ⇒ P-time hiện tại chưa bù đủ ⇒ PR thực ở bin 20–30 có thể **thấp hơn** chỉ số trên [SH].
+2. Slurry 1 có điều kiện riêng (off cooling, nhiệt độ plate trước slurry #1 23.5 °C) ⇒ dùng bin 2–6 làm tham chiếu hợp lý hơn.
+3. Nếu "Time mài gốc" gồm cả step cố định (code 32 2:00 ở 650 kg trong D20), tỷ lệ suy giảm PR của **phần code 50** sẽ lớn hơn bảng trên. Cần Session 01 xác nhận P-time gồm những step nào.
+
+### 3.3 Dữ liệu cần để thay bảng suy ra bằng PR đo
+| Trường | Độ phân giải | Ghi chú |
+|---|---|---|
+| SR (µm) mỗi batch, phương pháp đo SR (`02` §2.1 còn thiếu) | batch | Để tính PR = SR / thời gian polish chính |
+| P-time thực tế từng step (code 50 biến thiên; code 32; step cố định) | batch | Tách thời gian chính |
+| Slurry life #, pad life (h), MC, weight, speed (15/11 hay 15/8) | batch | Covariate; phân tầng pad < 40 / > 40 h |
+| Nhiệt độ plate/slurry | batch | Covariate |
+| Đánh dấu batch có can thiệp (refresh, circulation, test) | batch | Loại hoặc mô hình hóa |
+
+Mô hình đề xuất: `PR ~ s(slurry_life) + pad_stratum + (1|MC)`, cho ra **PR(bin) có khoảng tin cậy**. Session 01 dùng PR(bin) để tính P-time code 50 giữ FPSR 0.70–0.85 µm.
+
+---
+
+## 4. Trạng thái các idea (HPG1)
+| Mã | Ưu tiên (Master đề xuất) | Trạng thái Round 2 |
+|---|---|---|
+| R1 | P1 | Protocol §1. Chờ: TDS PC2508C-X3; thiết bị lab (ICP, IC, DLS/LPC, SEM-EDX, XRD); MC được chỉ định |
+| R2 | P1 (lab) | Protocol §2. Chờ: thông tin thiết bị §2.5; T_ref |
+| R3 (SO4 → NO3) | P2 | Gate: R1 xác nhận Ba+S; đọc D15–D17; EHS cho NaNO3/HNO3. Patent D14 đã xác minh: tiêu chí "muối với ion eluted dễ tan" chỉ thỏa với nitrate khi glass có Ba (Round 1 §3) |
+| R4 (Si(OH)4) | P3 cho HPG1 | Silica hòa tan vẫn đo trong R1 (aliquot B), chi phí thấp |
+| R5 (circulation × additive) | P3 | Sau R1–R2 |
+
+## 5. Cross-topic → Session 01 (qua Master)
+1. Bảng §3.2 là đầu vào **tạm**. Cần xác nhận "Time mài gốc" của D20 gồm những step nào (chỉ code 50, hay code 50 + code 32 + step cố định).
+2. R1 lấy mẫu slurry tại máy làm giảm thể tích tuần hoàn. Cần thống nhất MC, quy trình lấy mẫu, và đánh dấu batch trong dữ liệu ExDO/SR.
+3. Đề nghị Session 01 khi gom raw data HPG1 (P1-1, P1-3) lấy kèm các trường §3.3, để hai session dùng chung một bộ dữ liệu.
+
+## 6. Cần người dùng / Master
+1. TDS/SDS **PC2508C-X3** (có chứa S/sulfonate không? Mw, active %).
+2. Thiết bị lab sẵn có: ICP, IC (SO4), DLS, LPC, SEM-EDX, XRD, máy ly tâm, ultrafiltration; SOP lượng mẫu tối thiểu.
+3. Thông tin ultrasonic §2.5 (10 mục).
+4. T_ref slurry: tank 17.0 °C "VB" có áp dụng cho V1 HPG1 không?
+5. Thành phần glass HPG1 (và một item không chứa Ba, nếu có) để thiết kế đối chứng C3.
+6. Raw data SR/P-time theo batch HPG1 (§3.3).
