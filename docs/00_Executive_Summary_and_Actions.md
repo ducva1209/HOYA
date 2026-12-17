@@ -1,0 +1,188 @@
+# R&D FP — Executive Summary, Implementation Plan & Actions
+
+**Đề tài:** A. Study Additive Slurry FP · B. Optimize FP Program → Edge Quality
+**Bộ tài liệu:**
+- `00_Executive_Summary_and_Actions.md` (file này) — Executive Summary, Practical Implementation Plan, Management Report Outline, Top 5 Actions, dữ liệu cần cung cấp, trình tự triển khai, rủi ro, tài liệu tham khảo
+- [`A_Additive_Slurry_FP.md`](A_Additive_Slurry_FP.md) — Topic A Technical Review (A0–A6)
+- [`B_FP_Program_Edge_Quality.md`](B_FP_Program_Edge_Quality.md) — Topic B Technical Review (B0–B7)
+
+**Ký hiệu bằng chứng:** **[K]** kiến thức khoa học đã xác lập · **[L]** có bằng chứng tài liệu/patent [R#] · **[H]** giả thuyết kỹ thuật cần kiểm chứng · **[E]** đề xuất cần xác nhận bằng thí nghiệm.
+
+> **Phạm vi trung thực:** Tài liệu không chứa dữ liệu thí nghiệm của HOYA, không giả định điều kiện sản xuất HOYA, không đưa giá trị thông số test cụ thể. Mọi giá trị cần được xác định từ dữ liệu bạn cung cấp (mục C) và từ pre-test.
+
+---
+
+## 1. EXECUTIVE SUMMARY
+
+### Phát hiện khoa học quan trọng
+1. **Biến quyết định của Topic A là loại abrasive FP (CeO2 hay colloidal SiO2).** SHMP và PAA hấp phụ mạnh lên CeO2 nhưng yếu lên SiO2 ở pH trung tính–kiềm [K]. Nếu FP dùng colloidal SiO2, cơ sở để kỳ vọng cải thiện dispersion từ hai phụ gia này yếu hơn nhiều.
+2. **Trade-off trung tâm "dispersion ↔ polishing rate":** với ceria, removal glass dựa trên phản ứng bề mặt Ce–O–Si ("chemical tooth") [L R1, R2]. Phụ gia hấp phụ lên ceria để tạo dispersion (phosphate, carboxylate) có thể **che chắn chính các site này** và tạo lực đẩy tĩnh điện hạt–glass → **dispersion tốt hơn nhưng RR có thể giảm** [H, phù hợp với dữ liệu CMP R5, R7]. ⇒ Mục tiêu là "dispersion đủ ở dose tối thiểu", không phải tối đa.
+3. **H2O2 không có cơ chế trực tiếp cho glass FP:** glass silicate không có "đích oxy hóa"; tác động duy nhất là thay đổi redox bề mặt ceria — tài liệu còn mâu thuẫn về hướng tác động [L R5, R6]; H2O2 lại không bền trong slurry ceria [K]. ⇒ ưu tiên thấp nhất.
+4. **Edge formation trong DSP = contact mechanics (pad sinking, tập trung ứng suất cạnh) × kinematics (phân bố vận tốc tương đối)** [K][L R12, R13]. Quan hệ pressure–dub-off **không đơn điệu** [L R13] → cần DOE, không thể suy ra từ lý thuyết.
+5. **Kinematics:** khi tốc độ tự quay của carrier bằng tốc độ platen, vận tốc tương đối đồng đều trên carrier [K]; trong DSP không thể thỏa cho cả hai platen → mặt trên/dưới có thể khác profile. FPSR (nếu là tỷ số tốc độ) có thể tác động **hình dạng** removal với ảnh hưởng capacity nhỏ hơn pressure/time [H] — có thể mô phỏng trước khi test máy, **sau khi có định nghĩa FPSR**.
+6. **Pressure, time, speed đều thay đổi lượng removal** → phải tách hiệu ứng "lượng" và "hình dạng" (DO chuẩn hóa theo removal hoặc giữ removal target cố định).
+
+### Hướng nghiên cứu tiềm năng
+- A: Dose-response của SHMP và Actos (sau khi có TDS) theo cơ sở **mg active/g abrasive**, có REF-pH và REF-IS để tách hiệu ứng pH/ionic strength.
+- B: Historical data mining (mixed model) → screening DOE 2^(4−1) Res IV có center points và blocking → RSM 2–3 factor → validation đa máy/đa pad life.
+- B: Mô hình kinematics FPSR (offline, chi phí thấp) để sàng lọc mức FPSR trước khi test.
+
+### Rủi ro kỹ thuật chính
+- Phụ gia làm giảm RR → mất capacity; tạo defect/residue mới; flocculation do Ca2+ hoặc overdose; thủy phân SHMP theo slurry life.
+- Kết luận sai từ correlation lịch sử (reverse causality, confounding pad life/machine).
+- Sai số đo ExDO/DO lớn hơn hiệu ứng cần phát hiện (chưa có MSA).
+- Thay đổi FPSR/speed vượt giới hạn cơ khí, gây vỡ disk/carrier.
+
+### Đề xuất ưu tiên
+1. Xác nhận abrasive FP + dispersant có sẵn trong slurry + định nghĩa DO/ExDO/FPSR (không tốn chi phí, chặn rủi ro định hướng sai).
+2. MSA cho ExDO/DO song song với historical data analysis.
+3. Lab screening SHMP + Actos (H2O2 chỉ lab, chỉ khi abrasive là CeO2).
+4. Screening DOE FP program sau khi có current condition và safe limits.
+
+---
+
+## 2–3. TECHNICAL REVIEW
+- **Topic A** (Scientific background, mechanisms, literature, comparison matrix, lab screening matrix, evaluation methodology, polishing test plan, recommendation): xem [`A_Additive_Slurry_FP.md`](A_Additive_Slurry_FP.md).
+- **Topic B** (Polishing mechanisms, parameter effects, FPSR, historical data, DOE, quality evaluation, optimization): xem [`B_FP_Program_Edge_Quality.md`](B_FP_Program_Edge_Quality.md).
+
+---
+
+## 4. PRACTICAL IMPLEMENTATION PLAN
+
+### Topic A
+| # | Task | Objective | Required input | Method | Expected output | Priority | Dependency |
+|---|---|---|---|---|---|---|---|
+| A-1 | Thu thập thông tin slurry FP hiện hành | Biết abrasive, dispersant có sẵn, pH, solid content | TDS/SDS slurry, spec, hỏi supplier | Review tài liệu | Baseline chemistry sheet | **P1** | — |
+| A-2 | Thu thập TDS/SDS/CoA Actos, SHMP, H2O2 | Xác định active, Mw, ionic form, tạp chất | Tài liệu supplier | Review + checklist A1.2-9 | Bảng thông tin phụ gia; quyết định go/no-go từng phụ gia | **P1** | — |
+| A-3 | Kiểm tra năng lực đo | Biết có PSD, zeta, viscometer, GPC/FTIR không | Danh sách thiết bị lab | Khảo sát | Measurement plan (in-house/outsource) | P1 | — |
+| A-4 | MSA/repeatability đo PSD & sedimentation | Biết σ_measurement | Slurry REF | Đo lặp 3 mẫu × 3 lần | σ để tính cỡ mẫu | P1 | A-3 |
+| A-5 | Dose titration (pre-screen) | Tìm D_sat | A-1, A-2, A-4 | Dãy dose log; zeta/D90/η | D_sat cho từng phụ gia | P2 | A-4 |
+| A-6 | Lab screening chính | So sánh phụ gia vs REF/REF-pH/REF-IS | D_sat | Thiết kế A3, đo theo thời gian 7 ngày | Bảng dữ liệu + ANOVA/Dunnett | P2 | A-5 |
+| A-7 | Đánh giá & chọn 1–2 ứng viên | Ra quyết định | A-6 | Scoring matrix A4.5 | Ứng viên + dose | P2 | A-6 |
+| A-8 | Machine pilot | Xác nhận an toàn | A-7, phê duyệt sản xuất | 1 batch giám sát | Go/No-go cho A-B-A | P3 | A-7 |
+| A-9 | A-B-A machine test | Đánh giá polishing performance | A-8 | Thiết kế A5 | RR, roughness, edge, defect, variation | P3 | A-8 |
+| A-10 | Slurry life test | Đánh giá suy giảm phụ gia | A-9 | Theo dõi slurry tuần hoàn | Khuyến nghị dosing/replenish | P3 | A-9 |
+
+### Topic B
+| # | Task | Objective | Required input | Method | Expected output | Priority | Dependency |
+|---|---|---|---|---|---|---|---|
+| B-1 | Chốt định nghĩa DO, ExDO, edge profile, FPSR | Tránh hiểu sai | Spec đo, manual máy | Review + hỏi maker/QA | Glossary chính thức | **P1** | — |
+| B-2 | MSA (Gage R&R) ExDO/DO | Biết khả năng phân biệt | Thiết bị đo, mẫu | Crossed Gage R&R | %GRR, ndc; σ_measurement | **P1** | B-1 |
+| B-3 | Thu thập current condition & safe limits | Biết vùng thử nghiệm cho phép | Program hiện hành, maker spec | Review + maintenance | Bảng giới hạn an toàn | **P1** | — |
+| B-4 | Historical data analysis | Sinh giả thuyết, ước lượng σ | Dữ liệu mục C | B4 (cleaning, mixed model) | Danh sách factor nghi ngờ, σ_batch, variance components | P1 | B-1 |
+| B-5 | Mô hình kinematics FPSR | Dự đoán ảnh hưởng FPSR lên phân bố vận tốc | Kích thước & tốc độ máy (B3.1) | Mô phỏng quỹ đạo, v_rel | Đường cong removal dự đoán theo FPSR | P2 | B-1, B-3 |
+| B-6 | OFAT safety check | Xác nhận level an toàn | B-3 | Run đơn lẻ ở mức cực | Xác nhận level DOE | P2 | B-3 |
+| B-7 | Screening DOE | Factor quan trọng | B-2, B-4, B-6 | 2^(4−1) Res IV + center, blocking | Pareto of effects | P2 | B-6 |
+| B-8 | Optimization DOE (RSM) | Operating window | B-7 | FCCD/BBD | Response surface, desirability | P3 | B-7 |
+| B-9 | Validation đa máy/đa pad life/đa giai đoạn | Robustness | B-8 | B7.3 | Cpk, control chart | P3 | B-8 |
+| B-10 | Change control & SOP | Chuẩn hóa | B-9 | 4M change | Program mới + SOP | P4 | B-9 |
+
+---
+
+## 5. MANAGEMENT REPORT OUTLINE (cho Production Engineering Manager)
+
+| Mục | Nội dung chính (mỗi mục 1 slide/trang) |
+|---|---|
+| **1. Background** | Vấn đề hiện tại (dữ liệu thực: DO/ExDO trend, NG rate, variation giữa máy; slurry stability issue nếu có). Tác động kinh tế (yield, capacity, chi phí slurry). |
+| **2. Objective** | A: đánh giá phụ gia cải thiện stability/defect mà không giảm RR quá δ. B: xác định operating window cải thiện ExDO/DO, giảm variation, giữ capacity. Chỉ tiêu định lượng (do quản lý chốt). |
+| **3. Technical Hypothesis** | A: H-A1 phụ gia hấp phụ trên ceria cải thiện dispersion; H-A2 tồn tại cửa sổ dose trước khi RR giảm; H-A3 H2O2 không có lợi ích cơ chế. B: H-B1 DO chi phối bởi pad sinking × pressure; H-B2 FPSR/speed ratio thay đổi phân bố vận tốc cạnh; H-B3 có interaction với pad life. Mỗi giả thuyết ghi rõ mức bằng chứng [K/L/H]. |
+| **4. Test Method** | A: lab screening (A3) → A-B-A machine test (A5). B: historical analysis → MSA → screening DOE → RSM → validation. Sơ đồ timeline, tài nguyên (máy, giờ máy, lot). |
+| **5. Evaluation Criteria** | A: tiêu chí lab (A4.5) + Go/No-Go (A5.3). B: Cpk, NG rate, variance components, non-inferiority RR/capacity (B6–B7). |
+| **6. Expected Outcome** | Deliverables (không phải kết quả giả định): quyết định go/no-go phụ gia; operating window + mô hình; đánh giá trade-off quality–capacity. |
+| **7. Risk & Mitigation** | Bảng rủi ro (mục E). |
+| **8. Next Action** | Top 5 actions mỗi topic; yêu cầu hỗ trợ (dữ liệu, giờ máy, đo outsource, phê duyệt test). |
+
+> Có thể dựng deck theo format báo cáo PE nội bộ (skill `hoya-pe-report`) khi đã có dữ liệu thực.
+
+---
+
+## A. TOP 5 IMMEDIATE ACTIONS — TOPIC A
+1. **Xác nhận abrasive FP (CeO2/SiO2), pH vận hành, solid content và dispersant đã có sẵn trong slurry thương mại** (hỏi supplier slurry). → Quyết định toàn bộ hướng Topic A.
+2. **Lấy TDS/SDS/CoA của Actos** và điền checklist A1.2-9 (thành phần, active %, Mw, ionic form, tạp chất). Nếu supplier không cung cấp Mw → FTIR + GPC outsource.
+3. **Kiểm kê thiết bị đo & chạy repeatability** (PSD, viscometer, pH, conductivity, zeta nếu có) với slurry REF → σ_measurement.
+4. **Dose titration** SHMP (và Actos) theo mg active/g abrasive để tìm D_sat; dùng làm cơ sở range screening (A3.2).
+5. **Kiểm tra nước pha & ion đa hóa trị** (Ca2+, Mg2+ trong DI/nước bù; ion leach từ glass trong slurry đã dùng) — yếu tố gây flocculation với SHMP/PAA.
+
+## B. TOP 5 IMMEDIATE ACTIONS — TOPIC B
+1. **Chốt định nghĩa và phương pháp đo DO, ExDO, edge profile, FPSR** (manual máy, maker, QA).
+2. **Gage R&R cho ExDO/DO** — nếu %GRR cao, ưu tiên cải thiện đo trước DOE.
+3. **Trích xuất historical data** (danh sách mục C) và chạy phân tích B4: variance components (machine vs batch), pad-life trend, mixed model.
+4. **Lập bảng current condition + safe limits** cho pressure, time, speed, FPSR với maintenance/maker.
+5. **Xây mô hình kinematics** (v_rel theo B1.3) cho máy FP với các mức FPSR khả dĩ → dự đoán phân bố vận tốc vùng OD/ID edge trước khi tốn giờ máy.
+
+## C. DANH SÁCH DỮ LIỆU BẠN CẦN CUNG CẤP
+
+**Topic A — Slurry & phụ gia**
+- Slurry FP: loại abrasive, supplier/grade, solid content, D50/D90 nominal, pH, dispersant/additive có sẵn, độ pha loãng thực tế, slurry life policy (thay mới/tuần hoàn/bổ sung).
+- TDS/SDS/CoA: Actos, SHMP (grade, purity), H2O2 (nồng độ, stabilizer).
+- Lý do kỹ thuật ban đầu để chọn 3 phụ gia này (vấn đề đang muốn giải quyết: sedimentation trong tank? scratch? RR không ổn định?).
+- Dữ liệu sự cố liên quan slurry: sedimentation trong tank/đường ống, filter clogging, scratch/defect trend.
+- Chất lượng nước DI/nước bù (conductivity, Ca/Mg nếu có).
+- Danh sách thiết bị đo lab.
+- Spec chấp nhận: RR, roughness, defect, viscosity giới hạn hệ cấp slurry.
+- Quy định EHS về phosphate/oxidizer trong nước thải.
+
+**Topic B — FP program & edge**
+- Định nghĩa & phương pháp đo DO, ExDO, edge profile; thiết bị đo; spec.
+- Machine: maker/model, số máy, cấu hình gear, kích thước (B3.1), định nghĩa FPSR.
+- Program hiện hành (theo step): pressure/weight, time, tốc độ các trục, FPSR; lịch sử thay đổi program.
+- Pad: loại, độ dày, hardness/compressibility, pad life policy, dressing method & frequency.
+- Carrier: vật liệu, độ dày, carrier life.
+- Historical data (mục B4): date, machine ID/type, product, pressure, time, speed, FPSR, pad life, slurry life, carrier life, dressing history, stock removal (input); ExDO, DO, edge profile, NG rate, capacity (output); incoming edge/shape từ công đoạn trước nếu có.
+- Safe limits thiết bị, giới hạn production (giờ máy cho test, số lot có thể dùng), mục tiêu capacity.
+
+## D. ĐỀ XUẤT TRÌNH TỰ TRIỂN KHAI
+
+```
+Phase 0 (Data & definition)      : A-1, A-2, A-3 | B-1, B-3              — không cần máy
+Phase 1 (Measurement & history)  : A-4           | B-2, B-4, B-5         — offline
+Phase 2 (Lab / Safety)           : A-5, A-6, A-7 | B-6                   — lab + ít giờ máy
+Phase 3 (Machine screening)      : A-8, A-9      | B-7                   — KHÔNG chạy đồng thời trên cùng máy
+Phase 4 (Optimization)           : A-10          | B-8
+Phase 5 (Validation & release)   : kết hợp: program tối ưu (B) ± phụ gia (A) → B-9, B-10
+```
+**Nguyên tắc:** không thay đổi đồng thời phụ gia và program trên cùng máy trong giai đoạn screening (confounding). Nếu cuối cùng muốn kết hợp, chạy một factorial nhỏ (additive × program) ở giai đoạn validation.
+
+## E. CÁC RỦI RO KỸ THUẬT CẦN KIỂM SOÁT
+
+| # | Rủi ro | Topic | Cơ chế | Kiểm soát |
+|---|---|---|---|---|
+| 1 | RR giảm → mất capacity | A | Site blocking, đẩy tĩnh điện, viscosity | Dose tối thiểu quanh D_sat; non-inferiority test |
+| 2 | Flocculation / scratch | A | Overdose, Ca2+, bridging (PAA Mw cao), thủy phân SHMP | REF-IS, kiểm tra nước, PSD theo thời gian, D90/D99 |
+| 3 | Hard cake trong tank/đường ống | A | Dispersion tốt → sediment đặc | Redispersion test; kiểm tra tank agitation |
+| 4 | Residue/defect sau cleaning | A | Phosphate/polymer hấp phụ trên glass | Đánh giá cleaning downstream trong A5 |
+| 5 | Không bền hóa học | A | SHMP thủy phân; H2O2 phân hủy (gas) | Stock pha mới, slurry life test, residual H2O2 |
+| 6 | EHS | A | Phosphate trong nước thải; H2O2 oxidizer | Xác nhận EHS trước test máy |
+| 7 | Kết luận sai từ dữ liệu lịch sử | B | Reverse causality, confounding | Chỉ dùng để sinh giả thuyết; DOE để xác nhận |
+| 8 | Sai số đo che lấp hiệu ứng | B | %GRR cao | MSA trước DOE |
+| 9 | Hư hỏng máy/vỡ disk/carrier | B | Speed/FPSR/pressure ngoài giới hạn | Safe limits + OFAT safety check |
+| 10 | Kết quả không chuyển giao giữa máy/pad life | B | Machine-specific, pad aging | Blocking; validation V2–V3 |
+| 11 | Cải thiện DO nhưng removal không đủ | B | Giảm time/pressure | Theo dõi removal tối thiểu & defect từ công đoạn trước |
+| 12 | Confounding A × B | A+B | Thay đổi đồng thời | Trình tự D |
+
+---
+
+## TÀI LIỆU THAM KHẢO
+
+> Các DOI/đường dẫn dưới đây đã được tra cứu qua web search trong quá trình soạn; những mục ghi "cần xác minh" là thông tin chưa xác nhận đầy đủ (DOI suy ra từ URL, hoặc chưa đọc full text). **Khuyến nghị đọc full text trước khi trích dẫn trong báo cáo chính thức.**
+
+| # | Tài liệu | DOI / Link | Ghi chú |
+|---|---|---|---|
+| R1 | L.M. Cook, "Chemical processes in glass polishing", J. Non-Cryst. Solids 120 (1990) 152–171 | 10.1016/0022-3093(90)90200-6 | Mô hình chemical tooth |
+| R2 | T. Hoshino, Y. Kurata, Y. Terasaki, K. Susa, "Mechanism of polishing of SiO2 films by CeO2 particles", J. Non-Cryst. Solids 283 (2001) 129–136 | 10.1016/S0022-3093(01)00364-7 | Si–O–Ce, removal dạng lump |
+| R3 | "The Effect of Sodium Hexametaphosphate on the Dispersion and Polishing Performance of Lanthanum–Cerium-Based Slurry", Materials 17(19) (2024) 4901 | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11477672/ (DOI dự kiến 10.3390/ma17194901 — cần xác minh) | SHMP tăng |zeta|, cơ chế complexation; K9 glass |
+| R4 | A. Sehgal, Y. Lalatonne, J.-F. Berret, M. Morvan, "Precipitation–redispersion of cerium oxide nanoparticles with poly(acrylic acid): toward stable dispersions", Langmuir 21 (2005) 9359–9364 | 10.1021/la0513757 · arXiv: cond-mat/0507238 | PAA–ceria phụ thuộc pH |
+| R5 | C.M. Netzband, K. Dunn, ECS J. Solid State Sci. Technol. (2019) — Ce3+/Ce4+ và removal SiO2 | 10.1149/2.0311910jss | Surfactant giảm Ce3+/Ce4+; H2O2 tác động phụ thuộc nồng độ; Ce3+ không quyết định RR (cần đọc full text) |
+| R6 | "Photo-oxidative degradation of polyacids derived ceria nanoparticle modulation for chemical mechanical polishing", Scientific Reports (2021) | https://www.nature.com/articles/s41598-021-03866-9 (DOI 10.1038/s41598-021-03866-9 suy ra từ URL — cần xác minh) | Polyacid Mw thấp hơn, Ce3+ cao hơn → RR cao hơn |
+| R7 | "Effects of abrasive particle size and molecular weight of polyacrylic acid in ceria slurry on removal selectivity of SiO2/Si3N4 films in STI CMP", J. Mater. Res. | Cambridge Core (DOI chưa xác minh) | Mw PAA cao giảm lượng removal |
+| R8 | ICPT 2022 presentation (Session G3) — PAA adsorption trên ceria | https://nccavs-usergroups.avs.org/wp-content/uploads/2023/01/ICPT22-Session-G3-Muskan.pdf | Tài liệu hội nghị, không peer-reviewed |
+| R9 | F.W. Preston, "The theory and design of plate glass polishing machines", J. Soc. Glass Technol. 11 (1927) 214–256 | (không có DOI) | Preston equation |
+| R10 | Một patent CMP composition trong kết quả tìm kiếm USPTO ghi nhận "hydrogen peroxide does suffer from poor long term stability when mixed with slurry mixtures" — chưa xác định chắc số patent (ứng viên trong kết quả: US 6,313,039; US 7,276,180; US 7,033,942) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6313039 | **Cần đọc full text để xác định đúng patent trước khi trích dẫn** |
+| R11 | J. Luo, D.A. Dornfeld, "Material removal mechanism in chemical mechanical polishing: theory and modeling", IEEE Trans. Semicond. Manuf. 14(2) (2001) 112–133 | 10.1109/66.920723 | Mô hình removal, giới hạn Preston |
+| R12 | Chen et al., "Numerical Analysis in Double-Sided Polishing: Mechanism Exploration of Edge Roll-Off", Materials 17 (2024) 4761 | 10.3390/ma17194761 | FEM edge roll-off DSP (silicon wafer) |
+| R13 | Nhóm US patents về glass substrate cho magnetic disk liên quan dub-off/roll-off và pad (kết quả USPTO: US 8,092,280; US 8,979,611; US 7,927,186) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8092280 · .../8979611 · .../7927186 | Mô tả glass lún vào pad kéo dài vùng tiếp xúc cạnh → tăng dub-off; áp suất cục bộ cao tại cạnh; khoảng áp suất đề xuất. **Cần đọc full text để gán đúng nội dung cho từng số patent** |
+| R14 | Zhang, Yang, Qiu, Int. J. Adv. Manuf. Technol. 118 (2022) 3983–3993 — kinematics DSP, speed ratio | 10.1007/s00170-021-08186-w | SiC; phương trình kinematics, tỷ số tốc độ gear |
+| R15 | Satake, Seguchi, Enomoto, "Kinetic analysis of workpiece rotation behavior during double-sided polishing", CIRP Annals 74(1) (2025) 435–439 | https://ir.library.osaka-u.ac.jp/repo/ouka/all/102603/CIRPAnn_74_1_435.pdf (DOI cần xác minh) | Sự tự xoay workpiece trong carrier |
+| — | Sách tham khảo nền: J. Israelachvili, *Intermolecular and Surface Forces*; P.C. Hiemenz & R. Rajagopalan, *Principles of Colloid and Surface Chemistry*; D.H. Napper, *Polymeric Stabilization of Colloidal Dispersions*; D.C. Montgomery, *Design and Analysis of Experiments* | — | DLVO, electrosteric, bridging/depletion; DOE, RSM, desirability |
+
+**Từ khóa tra cứu bổ sung đề xuất** (chưa có nguồn xác minh trong tài liệu này): "phosphate adsorption ceria isoelectric point", "ceria slurry dispersant glass hard disk substrate patent", "hydrogen peroxide ceria oxide CMP removal rate", "double side polishing glass substrate magnetic disk edge shape carrier", "pad compressibility edge roll-off glass".
