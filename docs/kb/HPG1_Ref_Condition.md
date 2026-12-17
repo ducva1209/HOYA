@@ -111,3 +111,8 @@
 
 - Khác D20 (một bảng chung 6.5/6/6.5/7/7.5/8, TB 7.02) và khác cột thứ ba của D21 (TB 5.5). Chưa rõ thời điểm chuyển từ D20 sang bảng này.
 - Mốc 3.5 / 4.5 / 5.5 min trong `docs/02` §3.4 = **thời gian code 50** (người dùng xác nhận 2026-12-17).
+
+## 7. Xác nhận bổ sung (người dùng, 2026-12-17)
+- 2PL-246/254/255/256 hiện chạy program **Ref** (không còn P3 của Phase 3).
+- Ref hiện hành ở **slurry #1** trên 4 MC này: **600 kg, code 50 −0.5 min** so với bảng §6. Khác D20 (650 kg).
+- Chưa có: ngày chuyển P3 → Ref của từng MC.
