@@ -73,9 +73,9 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 | Technical issues | Mâu thuẫn W19 vs W20 (Revo/Rota 4/4); Ref HPG1 = D20; speed: pad life < 40 h 15/11, > 40 h 15/8 (người dùng xác nhận) | 3 file .ppt về NO3/recipe chưa đọc được; patent ở pH kiềm |
 | Research gaps | *Chờ round 1* | D13 confounding nhiệt độ/bay hơi; đơn vị ultrasonic chưa rõ; chưa phân biệt silica aggregate vs BaSO4 (giả thuyết); patent pH ≥ 8 vs HOYA pH 2 |
 | New research ideas | P1 offline: mediation qua SR, SectorMax OD theo pad life, side A/B removal; P2 tách A×B 2×2; P3 Revo/Rota, multi-step (đề xuất – chưa duyệt) | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
-| Proposed experiments | *Chưa đề xuất* | *Chưa đề xuất* |
-| Priority | — | R1 P1, R2 P1, R3 P2, R4 P2, R5 P3 (đề xuất của Session 02 – Master chưa duyệt) |
-| Research status | 🟢 Round 1 xong; chờ người dùng: item mục tiêu (HPG1 vs GD7S HLAO) | 🟢 Round 1 xong; chờ D15–D17, spec ultrasonic, trạng thái roll-out D18, PDF patent |
+| Proposed experiments | Phase A offline: P1-1 (trên dữ liệu HPG1), P1-3; Phase C: P2-1 (HPG1, sau safe check) | Phase A: R1 lấy mẫu HPG1; Phase B: R2 lab, R3 lab (gate) |
+| Priority | (Master đề xuất cho HPG1) P1-1 P1, P1-3 P1, P1-2 P2, P2-1 P2 | (Master đề xuất cho HPG1) R1 P1, R2 P1 (lab), R3 P2, R4 P3, R5 P3 |
+| Research status | 🟢 Round 1 xong; Round 2 (trọng tâm HPG1) đã giao | 🟢 Round 1 xong; Round 2 (protocol R1/R2 cho HPG1) đã giao |
 
 ## 5. Mẫu tổng hợp cuối mỗi round
 1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
@@ -116,4 +116,4 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
 - **HPG1 vs GD7S:**
   - Khác nhau về thành phần kính (GD7S chưa có dữ liệu thành phần), additive nền PC2508C-X3 (GD7S có hay không: chưa xác nhận), P-time và độ nhạy ExDO.
   - Kết quả lab chỉ dùng chung khi Ref giống nhau. Kết quả trên máy không chuyển giữa các item.
-8. (Session 01) Program mới tối ưu cho HPG1 (Ref D20) hay H10-GD7S HLAO (deck v20 = GD7S, Ref R1)?
+8. ~~Item mục tiêu?~~ → **HPG1** (người dùng chốt 2026-12-17). Tổng hợp Round 1: `docs/R1_Round1_Master_Synthesis.md`.
