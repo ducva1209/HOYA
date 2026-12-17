@@ -75,7 +75,7 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 | New research ideas | P1 offline: mediation qua SR, SectorMax OD theo pad life, side A/B removal; P2 tách A×B 2×2; P3 Revo/Rota, multi-step (đề xuất – chưa duyệt) | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
 | Proposed experiments | Phase A offline: P1-1 (trên dữ liệu HPG1), P1-3; Phase C: P2-1 (HPG1, sau safe check) | Phase A: R1 lấy mẫu HPG1; Phase B: R2 lab, R3 lab (gate) |
 | Priority | (Master đề xuất cho HPG1) P1-1 P1, P1-3 P1, P1-2 P2, P2-1 P2 | (Master đề xuất cho HPG1) R1 P1, R2 P1 (lab), R3 P2, R4 P3, R5 P3 |
-| Research status | 🟢 Round 1 xong; Round 2 (trọng tâm HPG1) đã giao | 🟢 Round 2 xong (`docs/S02_Round2_HPG1.md` @ c0f7a43): protocol R1 (lọc offline theo life, tiêu chí BaSO4 ≥ 3/4), R2 lab (A0–A3 tách nhiệt vs dispersion), PR_rel theo bin từ P-time D20 [suy diễn] |
+| Research status | 🟡 Round 2 viết xong (`docs/S01_Round2_HPG1.md`), **chưa push – chờ người dùng duyệt trong Session 01** | 🟢 Round 2 xong (`docs/S02_Round2_HPG1.md` @ c0f7a43): protocol R1 (lọc offline theo life, tiêu chí BaSO4 ≥ 3/4), R2 lab (A0–A3 tách nhiệt vs dispersion), PR_rel theo bin từ P-time D20 [suy diễn] |
 
 ## 5. Mẫu tổng hợp cuối mỗi round
 1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
@@ -118,3 +118,7 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
   - Kết quả lab chỉ dùng chung khi Ref giống nhau. Kết quả trên máy không chuyển giữa các item.
 8. ~~Item mục tiêu?~~ → **HPG1** (người dùng chốt 2026-12-17). Tổng hợp Round 1: `docs/R1_Round1_Master_Synthesis.md`.
 9. (Session 02 Round 2) "Time mài gốc" trong D20 gồm những step nào? T_ref cho lab ultrasonic (17 °C tank "VB" hay 23.5 °C)? TDS PC2508C-X3 (có chứa sulfonate không → ảnh hưởng tiêu chí S trong EDX)? 10 thông số thiết bị ultrasonic D13 (W, kHz, kiểu, vị trí, chế độ, vật liệu, item…).
+10. (Session 01 Round 2) "H10-GG597B" trong deck v20 có phải GO597B (HPG1) không? Nếu đúng, phần background HLAO của deck là dữ liệu HPG1.
+11. (Session 01 Round 2) Cần export **Sum HPG1.xlsm** (32 MB) sang CSV, có SR theo batch, để làm P1-1. Cần quy ước side A/B ↔ upper/lower khi đo Microxam để làm P1-3.
+
+> **Cảnh báo dữ liệu (Session 01, Round 2):** sheet ExDO_V1 trong `Tendency ExDO.xlsx` ghi **2 dòng/disk (side A/B)**, còn V2 ghi 1 dòng/disk. Do đó N của V1 là số side-value, không phải số disk → các so sánh V1/V2 trong `docs/02_RS-F_ExDO_FPSR_Report_Review.md` §3.1 cần kiểm tra lại. Header "ExDO (um)" thực tế là nm.
