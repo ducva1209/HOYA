@@ -75,7 +75,7 @@ Tài liệu trước đó (vẫn hiệu lực): `docs/01_RS-F_Data_Review.md`, `
 | New research ideas | P1 offline: mediation qua SR, SectorMax OD theo pad life, side A/B removal; P2 tách A×B 2×2; P3 Revo/Rota, multi-step (đề xuất – chưa duyệt) | R1 phân tích filter cake/ICP/PSD theo slurry life; R2 ultrasonic có kiểm soát nhiệt độ; R3 SO4→NO3 (gate R1 + D15–17); R4 Si(OH)4 theo pH; R5 circulation × additive |
 | Proposed experiments | Phase A offline: P1-1 (trên dữ liệu HPG1), P1-3; Phase C: P2-1 (HPG1, sau safe check) | Phase A: R1 lấy mẫu HPG1; Phase B: R2 lab, R3 lab (gate) |
 | Priority | (Master đề xuất cho HPG1) P1-1 P1, P1-3 P1, P1-2 P2, P2-1 P2 | (Master đề xuất cho HPG1) R1 P1, R2 P1 (lab), R3 P2, R4 P3, R5 P3 |
-| Research status | 🟢 Round 2 đã push (`docs/S01_Round2_HPG1.md` @ 5903ad7; bản này còn chạy cả G1/G2 – chờ cập nhật theo G2 = toàn bộ program) | 🟢 Round 2 xong (`docs/S02_Round2_HPG1.md` @ c0f7a43): protocol R1 (lọc offline theo life, tiêu chí BaSO4 ≥ 3/4), R2 lab (A0–A3 tách nhiệt vs dispersion), PR_rel theo bin từ P-time D20 [suy diễn] |
+| Research status | 🟢 Round 2 đã push (`docs/S01_Round2_HPG1.md` @ 8cc627a, đã cập nhật theo "Time mài gốc = toàn bộ program") | 🟢 Round 2 xong (`docs/S02_Round2_HPG1.md` @ c0f7a43): protocol R1 (lọc offline theo life, tiêu chí BaSO4 ≥ 3/4), R2 lab (A0–A3 tách nhiệt vs dispersion), PR_rel theo bin từ P-time D20 [suy diễn] |
 
 ## 5. Mẫu tổng hợp cuối mỗi round
 1. Executive Summary · 2. Key Technical Findings (Fact có nguồn) · 3. Research Ideas & Opportunities (gắn nhãn Data-backed / Hypothesis / New idea) · 4. Proposed Experimental Plan · 5. Cross-topic Opportunities · 6. Next Actions per session.
@@ -122,3 +122,24 @@ Nguồn: `docs/S02_Round1_Additive.md` §9 @ claude/session1-additive 3444d2c. �
 11. (Session 01 Round 2) Cần export **Sum HPG1.xlsm** (32 MB) sang CSV, có SR theo batch, để làm P1-1. Cần quy ước side A/B ↔ upper/lower khi đo Microxam để làm P1-3.
 
 > **Cảnh báo dữ liệu (Session 01, Round 2):** sheet ExDO_V1 trong `Tendency ExDO.xlsx` ghi **2 dòng/disk (side A/B)**, còn V2 ghi 1 dòng/disk. Do đó N của V1 là số side-value, không phải số disk → các so sánh V1/V2 trong `docs/02_RS-F_ExDO_FPSR_Report_Review.md` §3.1 cần kiểm tra lại. Header "ExDO (um)" thực tế là nm.
+
+## 8. Interface PR ↔ P-time (Round 2, HPG1; hai session thống nhất số học – tất cả là [Hypothesis])
+- **Thời gian các step cố định trong D20:**
+  - tổng 169 s (2:49 ≈ 2.82 min);
+  - trong đó ở 650 kg là 130 s (2:10; step 04 + code 32).
+- **Code 50 theo bin slurry life:** 3:41 / 3:11 / 3:41 / 4:11 / 4:41 / 5:11. Cách tính = P-time D20 − 2:49.
+- **PR_rel (mốc = bin slurry 2–6):** chỉ là ước lượng; mọi kịch bản đều giả định SR đạt target ở mọi bin, nhưng W37 cho thấy cuối life SR không đạt → suy giảm thật có thể lớn hơn.
+
+  | Kịch bản | Giả định | PR_rel 6 bin |
+  |---|---|---|
+  | A | Removal của step cố định không đổi | 0.86 / 1.00 / 0.86 / 0.76 / 0.68 / 0.61 |
+  | C | PR suy giảm đồng đều ở mọi step 650 kg (Session 01 dùng kịch bản này) | 0.91–0.92 / 1.00 / 0.91–0.92 / 0.84 / 0.78 / 0.73 |
+
+  ⇒ Ở bin 25–30, PR giảm khoảng 27–39%.
+- **Công thức bù:**
+  - t50(bin) = [SR_target − R_fixed(bin)] / PR50(bin)
+  - Tổng program = t50 + 2:49.
+  - Các ràng buộc (HMS Wq, SectorMax OD theo pad stratum, SR trong cửa sổ ở mọi bin) áp lên tổng program.
+- **Dữ liệu cần:**
+  - SR theo batch;
+  - removal của các step cố định ở đầu và cuối life (có thể nằm trong `Data Simulation Test.xlsx`, chưa đọc).
