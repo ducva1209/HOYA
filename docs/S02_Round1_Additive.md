@@ -18,10 +18,12 @@
    - (a) silica aggregation hoặc hạt cứng (giả thuyết của D13/D18);
    - (b) ion leach → BaSO4 → pad clogging (giả thuyết W37).
    - Filter 0.1 µm và refresh đều loại được cả hai loại hạt, nên các test hiện có không phân biệt được (a) và (b) **[SH]**.
-4. **D14: chưa xác minh được bản gốc.** Google Patents, Justia, USPTO và FreePatentsOnline đều bị chặn bởi network policy của session này. Phần phân tích D14 chỉ dựa trên các điểm OCR mà Master đánh dấu "đọc được tương đối chắc".
-   - Patent ở **pH ≥ 8**.
-   - Cơ chế khuếch đại RR bằng muối (nén double layer khi glass và silica đều mang điện âm mạnh) có **đòn bẩy nhỏ ở pH 2–4** vì silica đã ở gần IEP **[SH]**.
-   - Lý do khoa học mạnh hơn để thay SO4 bằng NO3 trong hệ HOYA là **loại nguồn sulfate cho BaSO4**, không phải tăng RR như patent **[SH]**.
+4. **D14 đã xác minh bản gốc (§3)**. Các điểm OCR trong digest có sai lệch:
+   - NaNO3/Na2SO4 **không nằm trong claim** được cấp; claim chỉ bảo hộ polyamine + acid ở pH ≥ 8.
+   - Claim 6 là ζ glass "−90 mV **or more**", không phải "≤ −90 mV".
+   - Patent mô tả vấn đề *slurry silica acid + glass chứa kiềm thổ → elution → gel hóa*, trùng điều kiện HOYA. Đây là hỗ trợ (A, patent, không có data) cho giả thuyết W37 **[SH]**.
+   - Lợi ích RR của muối chỉ có dữ liệu ở pH 9–10, không chuyển được sang pH 2.
+   - Với HPG1 có Ba, chỉ nitrate thỏa tiêu chí "muối với ion eluted dễ tan" của chính patent ⇒ lý do cho SO4 → NO3 vẫn là tránh BaSO4 **[SH]**.
 5. Đề xuất 5 research idea (§5). Ưu tiên cao nhất:
    - **R1**: thí nghiệm phân biệt cơ chế bằng SEM/EDX filter cake cộng ICP/PSD theo slurry life. Dùng mẫu thu từ hệ circulation 0.1 µm đang chạy, không tốn thêm giờ máy.
    - **R2**: lặp lại ultrasonic có kiểm soát nhiệt độ và solid %.
@@ -84,32 +86,70 @@
 
 ---
 
-## 3. D14 — Patent US 8,349,042 B2 (NaNO3 / Na2SO4)
+## 3. D14 — Patent US 8,349,042 B2 (đã xác minh bản gốc)
 
-### 3.1 Trạng thái xác minh
-- **CHƯA XÁC MINH được bản gốc.** Trong session này, `patents.google.com`, `patents.justia.com`, `ppubs.uspto.gov` và `freepatentsonline.com` đều bị network policy chặn (HTTP 403 từ proxy). Web search không trả về nội dung của US8349042; chỉ có một bảng trích dẫn ghi tên "Polishing liquid and polishing method", ngày 2013-01-08.
-- ⇒ Assignee, claim và các số ví dụ dưới đây **chỉ lấy từ digest OCR của Master** và giữ nhãn "cần xác minh". Không dùng các số rate của patent làm cơ sở thiết kế.
-- Cách xử lý: người dùng cho phép host `patents.google.com` cho environment, hoặc upload/paste bản PDF/claims gốc.
+### 3.1 Trạng thái xác minh [CF – bản gốc Google Patents, đọc ngày 2026-12-17]
+- **Nguồn:** https://patents.google.com/patent/US8349042B2/en (host được người dùng cho phép).
+- **Bibliographic:**
+  - Title: *Polishing liquid and polishing method*.
+  - Assignee: Asahi Glass Co Ltd. Inventor: Katsuaki Miyatani.
+  - Priority JP 2008-256322 (2008-10-01). Continuation của PCT/JP09/066810. Nộp 2011-03-29; cấp 2013-01-08.
+- **Sửa các điểm OCR trong digest:**
 
-### 3.2 Các điểm OCR (digest) dùng tạm
-- Colloidal silica, cỡ hạt trung bình ≥ 40 nm; **pH ≥ 8**; potential bề mặt glass khi tiếp xúc slurry ≤ −90 mV.
-- "Potential adjusting component": muối (NaNO3, Na2SO4…) và/hoặc acid + polyether polyamine.
-- Ví dụ (OCR): NaNO3 0.1 mol/L → 0.102 µm/min; Na2SO4 → 0.088; không muối → 0.072.
+| Điểm trong digest (OCR) | Bản gốc | Ghi chú |
+|---|---|---|
+| Muối NaNO3/Na2SO4 nằm trong claim | **Không.** 8 claim được cấp chỉ bảo hộ hệ **polyether polyamine / polyalkylene polyamine + acid** (HCl, H2SO4, HNO3, HNO2, amidosulfuric), tỷ lệ mol acid/polymer 0.6–1.4, pH ≥ 8 (claim 1). Polymer 0.0001–0.5 mol/L (cl. 2); hạt ≤ 100 nm (cl. 3); pH 9–10 (cl. 4); đối tượng là silicate glass/quartz (cl. 7); glass substrate cho magnetic disk (cl. 8) | Muối NaNO3/Na2SO4 chỉ có trong **mô tả và ví dụ** (aspect (1) trong Summary), không nằm trong claim được cấp |
+| Potential bề mặt glass "≤ −90 mV" | **"−90 mV or more"** (cl. 6), tức kém âm hơn −90 mV; ưu tiên ≥ −50 mV | OCR đảo dấu bất đẳng thức |
+| pH ≥ 8 | Đúng: pH ≥ 8, ưu tiên 9–10 | — |
+| NaNO3 0.1 mol/L → 0.102 µm/min; Na2SO4 → 0.088; không muối → 0.072 | Đúng (Example 1, Example 2, Comparative Example 1; ST-XL 50 nm, 12 mass%) | Xem §3.2 |
 
-### 3.3 Khả năng chuyển sang HOYA FP pH 2–4 (chỉ nêu cơ sở có nguồn)
-| Khía cạnh | Ở patent (pH ≥ 8) | Ở HOYA FP (pH 2–4) | Nhãn |
+### 3.2 Nội dung chính [CF – trích bản gốc]
+- **Vấn đề nêu trong patent (Summary):** slurry colloidal silica chỉnh về **phía acid**, khi polish glass chứa oxide kiềm hoặc kiềm thổ (≥ 1 mol%), có thể làm các thành phần này bị **eluted**. Khi đó pH slurry lệch khỏi vùng metastable, colloidal silica coagulate và gel hóa, dẫn đến defect như "polishing không tiến triển".
+  - ⇒ Đây là mô tả **trực tiếp** của cơ chế mà W37 nghi ngờ ở HOYA FP (acid pH 2, glass HPG1 có Ba/Ca/Mg). Patent không đưa số liệu thực nghiệm cho nhận định này.
+- **Cơ chế đề xuất của patent:** thêm electrolyte → ζ potential của bề mặt glass (ζS) kém âm hơn → giảm lực đẩy điện giữa hạt và glass → hạt tiếp xúc glass nhiều hơn → RR tăng. ζ potential của colloidal silica "scarcely changes", tức dispersion không bị ảnh hưởng (FIG. 1, NaNO3, pH 9).
+- **Lý do chọn NaNO3/Na2SO4 (nguyên văn ý):**
+  - dễ tăng ζS mà giữ ζ của silica;
+  - muối tạo bởi ion kiềm/kiềm thổ eluted với anion của muối "easily soluble in water".
+- **Khoảng muối:** 0.01–0.4 mol/L. Trên 0.4 mol/L, ζ của silica giảm và có xu hướng coagulate.
+- **Điều kiện ví dụ:**
+  - Glass: silicate float glass Na2O 5%, K2O 8%, MgO 11% (mol%); **không chứa Ba**.
+  - ζS đo trên **soda lime glass** bằng latex 204 nm (Otsuka ELSZ).
+  - Máy Speedfam FAM12B, 12 kPa, 40 rpm, 20 min.
+- **Ví dụ (rate µm/min; ζS mV):**
+
+| Ví dụ | Silica (D, %) | Additive | pH | Rate | ζS |
+|---|---|---|---|---|---|
+| Ex 1 | ST-XL 50 nm, 12% | NaNO3 0.1 mol/L | 9.41 | 0.102 | −48.93 |
+| Ex 2 | ST-XL 50 nm, 12% | Na2SO4 0.1 mol/L | 9.27 | 0.088 | −13.56 |
+| Comp 1 | ST-XL 50 nm, 12% | — | 9.89 | 0.072 | −165.56 |
+| Ex 3 | ST-ZL 80 nm, 12% | NaNO3 0.01 mol/L | 9.30 | 0.054 | −88.09 |
+| Ex 4 | ST-ZL 80 nm, 12% | NaNO3 0.1 mol/L (văn bản ghi "NaSO4 content" – lỗi trong bản gốc) | 9.13 | 0.070 | −48.93 |
+| Comp 2 | ST-ZL 80 nm, 12% | — | 9.41 | 0.044 | −165.56 |
+| Comp 3 | ST-50 30 nm, 14% | NaNO3 0.1 mol/L | 9.30 | 0.029 | −48.93 |
+| Comp 4 | ST-50 30 nm, 14% | — | 9.51 | 0.035 | −165.56 |
+| Ex 5 | ST-XL 50 nm, 12% | Polyetheramine Mw 600 + HNO3 (mol 1:1) | 9.23 | 0.109 | −24.30 |
+| Comp 5 | ST-XL 50 nm, 12% | Polyetheramine:HNO3 = 1.5 | 10.5 | — (viscosity tăng, gel hóa) | — |
+
+- **Nhận xét dữ liệu [CF/SH]:**
+  - Mỗi điều kiện chỉ có một giá trị, không có lặp lại hay độ lệch ⇒ không đánh giá được ý nghĩa thống kê.
+  - Na2SO4 cho ζS kém âm hơn NaNO3 (−13.56 vs −48.93 mV) nhưng rate thấp hơn (0.088 vs 0.102) ⇒ ζS không giải thích hết rate; còn yếu tố anion đặc thù chưa giải thích [SH].
+  - Với hạt 30 nm, NaNO3 làm rate **giảm** (0.035 → 0.029); patent đặt điều kiện hạt ≥ 40 nm.
+
+### 3.3 Khả năng chuyển sang HOYA FP (pH 2, HPG1 có Ba) — chỉ nêu cơ sở có nguồn
+| Khía cạnh | Patent | HOYA FP HPG1 (D20) | Đánh giá |
 |---|---|---|---|
-| Điện tích silica và glass | Cả hai mang điện âm mạnh (silanol ion hóa) → lực đẩy hạt–glass lớn | Silica gần IEP (S1 §5.A), mật độ Si–O⁻ thấp → lực đẩy điện tĩnh nhỏ | [CF – kiến thức chuẩn về IEP silica] |
-| Vai trò của muối | Tăng IS → nén double layer → giảm đẩy hạt–glass → RR tăng. Cùng cơ chế với L14 (Choi et al. 2004, oxide CMP: muối làm tăng RR, roughness ít đổi) | Đòn bẩy nhỏ hơn nhiều vì lực đẩy vốn đã yếu; slurry RS-F đã có IS cao (citric, Na3PO4, Na2SO4, H2SO4) | [SH (C)] |
-| Ổn định silica | Ở pH kiềm silica bền nhờ điện tĩnh; muối dư → keo tụ | Ở pH ~2 silica bền nhờ non-DLVO hydration (L5), ít nhạy với muối hóa trị 1. Anion/cation có hiệu ứng đặc thù ion (Hofmeister, L8, L9) | [SH (B)] |
-| Khác biệt NO3⁻ so với SO4²⁻ trong hệ HOYA | — | **Ba(NO3)2 tan tốt, còn BaSO4 rất ít tan** (Ksp ~10⁻¹⁰) ⇒ thay SO4 bằng NO3 loại một nguồn anion cho kết tủa BaSO4. Đây là lý do khoa học trực tiếp cho giả thuyết W37, khác hẳn lý do của patent | [CF – dữ liệu độ tan chuẩn]; tác động lên PR: [EV] |
-| Giới hạn | — | pH đang được chỉnh bằng **H2SO4 5%** (`01`). Chỉ đổi Na2SO4 → NaNO3 vẫn còn SO4²⁻ từ acid chỉnh pH và auto-refill. Cần xem D15–D17 đã xử lý (HNO3 thay H2SO4?) chưa | [CF] về công thức hiện tại |
-| EHS | — | NaNO3 là chất oxy hóa; HNO3 ăn mòn; nitrat/nitơ trong nước thải có thể bị giới hạn xả thải | [SH]; cần EHS review |
+| pH, điện tích | pH 9–10; glass ζS −165 mV khi không có muối → lực đẩy lớn, muối có đòn bẩy | pH 2; silica gần IEP (S1 §5.A) → lực đẩy hạt–glass vốn nhỏ | Cơ chế "giảm lực đẩy bằng muối" có đòn bẩy nhỏ ở pH 2 **[SH]**. Patent không có dữ liệu ở pH acid ⇒ không chuyển được giá trị RR **[CF]** |
+| Nền ion | Nước cất + silica; không có buffer | Đã có citric, Na3PO4, Na2SO4 (0.50% dung dịch 10%), H2SO4, PC2508C-X3 → IS cao | Thêm muối chủ yếu làm tăng IS vốn đã cao **[SH]** |
+| Glass | Na/K/Mg silicate, **không có Ba**; ζS đo trên soda lime | HPG1 chứa Ba/Ca/Mg (W37) | Lập luận "muối của ion eluted với anion dễ tan" **không đúng cho Ba²⁺ + SO4²⁻** (BaSO4 Ksp ~10⁻¹⁰ **[CF]**). Với HPG1, chỉ **nitrate** thỏa điều kiện "muối tạo thành dễ tan" của chính patent **[SH]** |
+| Cỡ hạt | Hiệu quả ở 50–80 nm; 30 nm thì xấu đi | SIH-18PH: D50 chưa biết (chờ TDS) | Cần TDS trước khi so sánh **[EV]** |
+| Hệ polyamine + acid (claim) | pH ≥ 8; amine được proton hóa một phần nhờ acid | Ở pH 2 amine bị proton hóa hoàn toàn → polymer **cationic** → hấp phụ mạnh lên silica/glass mang điện âm yếu → nguy cơ trung hòa điện tích hoặc bridging **[SH – hóa học acid–base của amine]** | **Không đề xuất** đưa hệ polyamine vào FP pH 2 khi chưa có cơ sở riêng. Đồng thời đây là **phạm vi claim của Asahi Glass** (IP) |
+| Vấn đề acid-side elution | Patent nêu là động cơ của sáng chế (không có data) | Đúng điều kiện HOYA | Ủng hộ giả thuyết W37 ở mức **[SH (A, patent – không có data)]** |
 
-**Kết luận D14:**
-- Không chuyển được kết quả RR của patent sang HOYA FP **[EV]**.
-- Lý do khoa học khả dĩ của hướng SO4 → NO3 ở pH acid là **chống kết tủa BaSO4**. Điều này chỉ có giá trị nếu Phase 1 (ICP/SEM-EDX) xác nhận có Ba/S trong cặn **[SH]**.
-
+**Kết luận D14 (cập nhật):**
+1. Patent xác nhận ở mức mô tả (không có dữ liệu) rằng slurry silica acid + glass chứa kiềm thổ có nguy cơ coagulation/gel theo elution. Đây là bằng chứng (A, patent) bổ sung cho giả thuyết W37 **[SH]**.
+2. Lợi ích RR của NaNO3/Na2SO4 trong patent **không chuyển được** sang pH 2 **[CF – patent chỉ có dữ liệu pH 9–10]**.
+3. Lý do khoa học cho SO4 → NO3 ở HPG1 vẫn là **tránh BaSO4**. Chính tiêu chí "muối với ion eluted dễ tan" của patent loại Na2SO4 khi glass có Ba **[SH]**. Hiệu quả thực tế: **[EV]** (R3).
+4. Nồng độ 0.01–0.4 mol/L của patent **không dùng** làm điểm thiết kế cho HOYA (khác pH, khác nền ion). R3 giữ nguyên nguyên tắc thay theo đương lượng công thức hiện hành.
 ---
 
 ## 4. Câu hỏi nghiên cứu chờ D15–D17 (.ppt chưa đọc được)
@@ -203,7 +243,7 @@ Không suy diễn nội dung từ tên file. Khi có D15 (W3 SO4→NO3), D16 (W4
 
 ## 7. Cần người dùng / Master
 1. Convert D15, D16, D17 sang .pptx.
-2. Cho phép host `patents.google.com` cho environment, hoặc upload PDF/claims gốc của US 8,349,042 B2, để xác minh D14.
+2. ~~Xác minh D14~~ — **đã xong** (người dùng cho phép host `patents.google.com`, §3).
 3. Spec thiết bị ultrasonic của D13: công suất W, tần số kHz, vị trí lắp, thể tích xử lý; giải thích "3/6/9" là mV hay V.
 4. D13: số batch/pad life mỗi điều kiện; cột nhiệt độ nào ứng với Ref/Test.
 5. D18: trạng thái roll-out hiện tại của circulation 0.1 µm (MC nào đang chạy) → dùng cho R1.
@@ -215,7 +255,7 @@ Không suy diễn nội dung từ tên file. Khi có D15 (W3 SO4→NO3), D16 (W4
 
 ### 8.1 Baseline slurry HPG1 [CF – D20]
 - SIH-18PH 19% (4.275 kg/lần); Na2SO4 10% dùng 0.50%; citric 0.65% + Na3PO4 0.65%.
-- **Additive PC2508C-X3: 15 mL/tank 9 kg.**
+- **Additive PC2508C-X3: 15 mL/tank 9 kg.** Người dùng xác nhận (2026-12-17): hàng HPG1 **hiện đang dùng** PC2508C-X3 **[CF]**.
 - Chỉnh về **pH 2** bằng H2SO4 5%; refill H2SO4 5% **5 mL/batch**.
 - Life 30 batch (9 L); flow 1.6 ± 0.3 L/min.
 - Filter tại máy: inlet 1 µm, outlet 0.1 µm. Filter additive 0.04 µm.
@@ -234,7 +274,7 @@ Không suy diễn nội dung từ tên file. Khi có D15 (W3 SO4→NO3), D16 (W4
 | 8 | Filter additive 0.04 µm | Mọi additive polymer mới (sulfonate, nonionic) cho HPG1 nếu đi theo đường additive sẽ qua 0.04 µm ⇒ thêm **filterability qua 0.04 µm** vào lab acceptance (bổ sung S1 §9.5) | [CF] về hệ lọc; filterability: [EV] |
 
 ### 8.3 Câu hỏi bổ sung (gửi Master/người dùng)
-1. PC2508C-X3: TDS/SDS, chức năng; có phải cùng họ với PC2506C không. Kết quả test "GD7S + PC2508C-X3" trong D20/D21.
+1. PC2508C-X3 (đang dùng cho HPG1 – đã xác nhận): TDS/SDS, chức năng; có phải cùng họ với PC2506C không. Kết quả test "GD7S + PC2508C-X3" trong D20/D21.
 2. "Circulator stop 10 s" có phải là kết quả áp dụng D18 không? Những MC nào đang chạy tuần hoàn liên tục?
 3. Slurry tank 17.0 °C (ghi "VB") có áp dụng cho V1 HPG1 không?
 
