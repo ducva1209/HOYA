@@ -161,6 +161,17 @@
   5. Rank 4/5 có điều kiện.
 - **SO4 → NO3:** chỉ là phép thử giả thuyết BaSO4 trong lab, sau R1 + EHS. Không phải giải pháp production trực tiếp (nitrat là oxidizer và gây vấn đề nước thải).
 
+### 2.9 Addendum 2026-12-18 – cập nhật từ Session 02 v2 (`docs/S1_Additive_SiO2_FP_Slurry_v2.md`, claude/session1-additive ef73dce)
+> Theo báo cáo của Session 02 (Master chưa tự đối chiếu bản gốc). Thay thế các điểm tương ứng ở §2.1, §2.4, §2.8.
+- **US 9,053,736 B2 (Kao, đọc bản gốc; US hết hiệu lực 2023-07-17):** bảng 11 polymer ở pH 1.5, silica 25 nm 9%, glass aluminosilicate.
+  - Waviness tương đối: NSF Mw 14,000 → 84; butyl-NSF co-condensate → 86/88; styrene–styrenesulfonic → 87. PSS 100, PVS 99, AA/AMPS 100, PAA 103, NSF Mw 1,400 → 100.
+  - Hấp phụ lên colloidal silica chỉ 0–1.1%. Cơ chế patent nêu: hấp phụ lên site Al2O3 của glass; không hiệu quả trên silicate thuần hay Ni–P.
+  - ⇒ **Đính chính:** polysulfonate **không** phải dispersant silica ở pH acid (khác §2.4 Rank 1 "electrosteric cho silica"). Hiệu quả trên HPG1 phụ thuộc HPG1 có Al2O3 hay không [HYP → cần thành phần glass].
+- **Tài liệu mới:** Tiraferri, Maroni, Borkovec, PCCP 2015, DOI 10.1039/c5cp00910c – PSS không hấp phụ lên silica với Na⁺ nhưng hấp phụ khi có counterion đa hóa trị (pH 6) → cảnh báo bridging trong slurry cuối life có Ba/Ca/Mg [HYP].
+- **Shortlist mới (S02 v2):** (1) NSF; (2) styrene–styrenesulfonic copolymer; (3) PC2508C-X3 (dose, cần TDS trước); (4) citric (dose/combo); (5) PVS – chỉ nhánh BaSO4, gate R1. SHMP dự phòng; PSS homopolymer hạ xuống P3.
+- **Dose:** theo isotherm hấp phụ Langmuir lên bột glass HPG1 (phương pháp của patent, đo TOC). Mức 0.01 wt% trong patent chỉ dùng để kiểm tra chéo, không phải đề xuất.
+- **Thông tin cần thêm (P1):** thành phần glass HPG1 (Al2O3, Ba, Ca, Mg).
+
 ---
 
 # 3. TOPIC B – TECHNICAL REVIEW (FP PROGRAM → EDGE QUALITY, HPG1)
