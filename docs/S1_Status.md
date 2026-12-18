@@ -1,5 +1,6 @@
 # Session 1 — Trạng thái (snapshot 2026-12-17)
 
+> **Bản v2 của Session 1 (15 Part, HPG1):** [`S1_Additive_SiO2_FP_Slurry_v2.md`](S1_Additive_SiO2_FP_Slurry_v2.md) (2026-12-18).
 > **Sản phẩm cuối:** [`S1_Final_HPG1_Additive_Report.md`](S1_Final_HPG1_Additive_Report.md) + `templates/S1_HPG1_Data_Templates.xlsx`. Item mục tiêu: **HPG1**. File này chỉ giữ để truy vết.
 
 > Tóm tắt trạng thái của `S1_Additive_SiO2_FP_Slurry.md` (v1), dựa trên `01_RS-F_Data_Review.md` và `02_RS-F_ExDO_FPSR_Report_Review.md`.

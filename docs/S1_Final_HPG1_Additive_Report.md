@@ -177,20 +177,22 @@ Margin Go/No-Go do PE manager chốt trước khi test (S1 §10.5).
 
 ---
 
-## 7. Shortlist additive cho HPG1 (cập nhật)
-| Rank | Ứng viên | Vai trò với Y1/Y2 | Bằng chứng | Gate |
-|---|---|---|---|---|
-| 1 | **Sulfonated anionic polymer** (NSF, PSS, AA/AMPS, PVS) | Duy nhất có cơ sở cho **cả** dispersion (−SO3⁻ ion hóa ở pH 2) **và** ức chế BaSO4 ở pH < 4 → phù hợp SH-1 cả hai nhánh | L-b, L-c [SH] | R1/R6 dương tính; mẫu supplier + TDS/Mw; FTO US 9,053,736; tương thích PC2508C-X3; filterability 0.04 µm |
-| 2 | **Citric acid** (tối ưu dose quanh 0.65% hiện hành) | Buffer pH + chelant yếu (rất yếu ở pH 2) | L2 (HOYA patent) [SH] | Kết quả "đánh giá citric acid mới" |
-| 3 | **PC2508C-X3** (đang dùng) / PC2506C (N105Z) | Chưa rõ | Đang dùng [CF]; cơ chế chưa biết | **TDS cả hai**; kết quả D20 Test 2 "GD7S + PC2508C-X3"; nếu là sulfonate thì nhập vào Rank 1 (tối ưu dose) |
-| 4 | **SHMP** | Sequestrant Ca/Mg; thủy phân nhanh ở pH thấp | [SH] | R1 xác nhận ion; đo ortho-P |
-| 5 | **Nonionic polymer Mw thấp** (PEG/PVP/HEC) | Defect/roughness; nguy cơ bridging ở pH thấp | L4, L10–L13, L20 [SH] | Chỉ khi Y3 được ưu tiên |
-| — | SO4 → NO3 (R3) | Loại nguồn SO4 cho BaSO4. Tiêu chí "muối với ion eluted dễ tan" của patent L-a chỉ thỏa với nitrate khi glass có Ba | [SH] | R1 Ba+S; D15–D17; EHS (NaNO3 oxidizer, HNO3, nitrat trong nước thải). H2SO4 chỉnh pH và refill cũng phải thay |
+## 7. Shortlist additive cho HPG1 (cập nhật v2, 2026-12-18)
+> Chi tiết, ma trận và references: [`S1_Additive_SiO2_FP_Slurry_v2.md`](S1_Additive_SiO2_FP_Slurry_v2.md) Part 3–7.
+> Thay đổi chính: bảng 11 polymer trong bản gốc US 9,053,736 (Kao) cho thấy polysulfonate **không hấp phụ lên silica** ở pH 1.5 (0–1.1%). Chỉ NSF và copolymer styrene–styrenesulfonic giảm waviness trên glass aluminosilicate (qua site Al2O3); PSS homopolymer, PVS, AA/AMPS và PAA không có hiệu quả.
 
-- **Loại:** H2O2, ascorbic/erythorbic acid, KOH, IPA, CEOLUS RC-591, fluorosilicic acid (cấm khi chưa có EHS), EDTA (pH 2–3), hệ polyamine của patent L-a (cationic ở pH 2, và thuộc phạm vi claim).
-- **Không đề xuất nồng độ.** Dose được xác định bằng adsorption titration (D_sat, mg/g SiO2), hoặc tỷ lệ mol với ion đo bằng ICP, hoặc 0.5×/1×/2× mức đang dùng (S1 §8.3).
+| Rank | Ứng viên | Vai trò | Gate |
+|---|---|---|---|
+| 1 | **NSF** (Mw trong vùng hiệu quả của patent) | Bề mặt/edge (Y1, Y3) qua hấp phụ lên glass | Thành phần HPG1 (Al2O3?); isotherm K trên bột glass HPG1; TDS/Mw; IP (family JP/CN) |
+| 2 | **Styrene–styrenesulfonic acid copolymer** | Như #1 | Như #1 |
+| 3 | **PC2508C-X3** – tối ưu dose (đang dùng) | Chưa rõ | TDS; nếu là NSF/St-StS → lên hạng 1 |
+| 4 | **Citric acid** – dose / combo | Buffer; nền cho #1–#2 (patent dùng citric + polymer sulfonate ở pH 2.5) | Kết quả citric mới |
+| 5 | **PVS** | Ức chế BaSO4 ở pH < 4 (Y2, Y1 qua SH-1) | R1 xác nhận Ba+S |
+| — | SHMP (dự phòng) | Sequestrant Ca/Mg | R1; ortho-P |
 
----
+- **Hạ xuống P3:** PSS homopolymer, AA/AMPS, nonionic polymer.
+- **Loại:** H2O2, ascorbic/erythorbic, KOH, IPA, RC-591, fluorosilicic acid, EDTA, polyamine.
+- **Không đề xuất nồng độ.** Dose theo isotherm hấp phụ lên bột glass HPG1 (phương pháp của patent), theo tỷ lệ mol với ion ICP, hoặc 0.5×/1×/2× mức đang dùng.
 
 ## 8. Rủi ro
 | Rủi ro | Kiểm soát |
